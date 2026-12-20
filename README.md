@@ -1,4 +1,4 @@
-# Freddy Fazbear's Pizzeria Restaurant Management System
+# Freddy Fazbear's Pizzeria Restaurant Management System 
 
 Final Project and Final Examination submission
 BSECE 1-1, Group 6, Presenter #1
