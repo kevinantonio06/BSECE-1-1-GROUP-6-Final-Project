@@ -1,8 +1,8 @@
-# Freddy Fazbear's Pizzeria Restaurant Management System 
+1 # Freddy Fazbear's Pizzeria Restaurant Management System 
 
 Final Project and Final Examination submission
 BSECE 1-1, Group 6, Presenter #1
-Date: 2026-12-20     
+Date: 2026-12-20
 
 A six-device, microservice-based restaurant management system for a themed pizza restaurant. It covers the full service cycle: customer self-service ordering, cashier payment, kitchen processing, order status display, inventory and sales reporting, employee time tracking, and ERPNext synchronization.
 
