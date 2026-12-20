@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="config.js?v=20261219"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freddy Fazbear’s Pizzeria – Self-Service Kiosk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F172A; --panel:#1E293B; --panel2:#334155; --line:#334155;
+  --gold:#F97316; --orange:#EA580C; --text:#F8FAFC; --muted:#94A3B8;
+  --display:'Bungee','Arial Black',Impact,sans-serif;
+  --body:'Nunito','Segoe UI',Tahoma,sans-serif;
+}
+:root[data-theme="light"]{
+  --ink:#F8FAFC; --panel:#FFFFFF; --panel2:#F1F5F9; --line:#E2E8F0;
+  --gold:#F97316; --orange:#EA580C; --text:#0F172A; --muted:#64748B;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;
+  height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto 1fr;
+  background-image:radial-gradient(ellipse at 50% -10%,#3a231622 0,transparent 60%)}
+body,.top,.side,.cat,.card,.panel,.mod,.bar,.ticket,.cl-mods,.type-card,.start-btn,.theme-btn,.img-box,.line,.lines,.foot,.menu-wrap{transition:background-color .3s ease-in-out,color .3s ease-in-out,border-color .3s ease-in-out}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- Header ---------- */
+.top{text-align:center;padding:8px 16px 0;border-bottom:3px solid var(--line);position:relative;min-height:56px}
+.brand{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,3.6vw,2.6rem);line-height:1.1;color:var(--gold);letter-spacing:.02em;text-shadow:0 0 18px rgba(249,115,22,.3)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.kiosk-logo{height:clamp(36px,6vw,52px);width:auto;max-width:140px;object-fit:contain}
+.kiosk-logo.missing{width:clamp(36px,6vw,52px);height:clamp(36px,6vw,52px);border:2px dashed var(--gold);border-radius:10px;font-size:.6rem;color:var(--gold);display:grid;place-items:center;text-align:center}
+.cta{display:none}
+.floor{display:none}
+.theme-btn{position:absolute;top:10px;right:14px;z-index:26;background:var(--panel2);border:2px solid var(--line);border-radius:999px;min-width:48px;min-height:48px;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
+
+/* ---------- Landing & order-type screens ---------- */
+.screens{position:relative;min-height:0;height:100%;overflow:hidden}
+.screen{position:absolute;inset:0;display:flex;opacity:0;pointer-events:none;transform:scale(.97);transition:opacity .45s ease,transform .45s ease}
+.screen.on{opacity:1;pointer-events:auto;transform:scale(1)}
+#scrLanding,#scrType{align-items:center;justify-content:center;padding:24px;overflow-y:auto}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;max-width:640px}
+.hero-logo{width:clamp(120px,22vw,220px);height:auto;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
+.hero-title{margin:0;font-family:var(--display);font-weight:400;color:var(--gold);font-size:clamp(1.6rem,5vw,3rem);line-height:1.2}
+.hero-sub{margin:0;color:var(--muted);font-size:clamp(1rem,2vw,1.2rem)}
+.start-btn{margin-top:10px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#150f0b;border:0;border-radius:18px;padding:22px 48px;font-family:var(--display);font-size:clamp(1.1rem,2.6vw,1.5rem);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:pulseBtn 2.4s ease-in-out infinite}
+@keyframes pulseBtn{50%{transform:scale(1.04)}}
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px;width:100%;max-width:560px}
+.type-card{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:30px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;cursor:pointer;min-height:140px}
+.type-card .ic{font-size:2.6rem}
+.type-card:hover,.type-card:focus-visible{border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.start-btn{animation:none}}
+
+/* ---------- Stage: sidebar + menu ---------- */
+#scrMenu{display:grid}
+.stage{display:grid;grid-template-columns:clamp(150px,18vw,230px) 1fr;min-height:0;height:100%;width:100%}
+.side{display:flex;flex-direction:column;gap:10px;padding:16px 12px;background:var(--panel);border-right:3px solid var(--line);overflow-y:auto}
+.cat{display:flex;align-items:center;gap:12px;text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:16px 14px;font-weight:800;font-size:1.1rem;cursor:pointer;min-height:64px}
+.cat .ic{font-size:1.7rem;line-height:1}
+.cat[aria-pressed="true"]{background:var(--gold);color:#150f0b;border-color:var(--gold);box-shadow:0 0 18px rgba(249,115,22,.35)}
+
+.menu-wrap{overflow-y:auto;padding:20px 20px 130px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{--c:var(--gold);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.card[data-cat="sides"]{--c:#EA580C}.card[data-cat="beverages"]{--c:#ffd24a}.card[data-cat="desserts"]{--c:#ff9d6b}
+.img-box{width:100%;height:132px;border-radius:12px 12px 0 0;background:var(--panel2);overflow:hidden;margin:-18px -18px 0}
+.img-box img{width:100%;height:100%;object-fit:cover;display:block}
+.art{display:none}
+.card h3{margin:4px 0 0;font-size:1.1rem;line-height:1.25;font-weight:800;color:var(--text)}
+.card p{margin:0;color:var(--muted);font-size:.85rem;flex:1}
+.price{font-family:var(--display);font-size:1.3rem;color:var(--c)}
+.add{background:var(--c);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer;min-height:46px;font-size:.95rem}
+.add:active{transform:scale(.97)}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:12px}
+
+/* ---------- Floating bottom bar ---------- */
+.bar{position:fixed;z-index:20;left:50%;bottom:14px;transform:translateX(-50%);width:min(960px,calc(100% - 28px));
+  display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 22px;
+  background:var(--panel);border:3px solid var(--gold);border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.7),0 0 24px rgba(249,115,22,.2)}
+.bar.on{display:flex}
+.sum{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sum .n{font-weight:800;font-size:1.1rem}
+.sum .t{font-family:var(--display);font-size:1.3rem;color:var(--gold)}
+.view{background:linear-gradient(135deg,var(--gold),var(--orange));color:#150f0b;border:0;border-radius:14px;padding:0 28px;min-height:60px;font-weight:800;font-size:1.15rem;cursor:pointer}
+
+/* ---------- Modals, ETA, mascot ---------- */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;z-index:55;padding:14px}
+.ov.show{display:grid}
+.mod{background:var(--panel);border:3px solid var(--gold);border-radius:18px;width:min(520px,100%);max-height:94vh;overflow-y:auto;padding:22px}
+.mod h2{margin:0 0 4px;font-family:var(--display);font-weight:400;color:var(--gold);font-size:1.3rem}
+.mod p{color:var(--muted);margin:0 0 10px}
+.thumb-box{display:block;background:var(--panel2);border-radius:8px;overflow:hidden;flex:0 0 auto}
+.thumb-box img{width:100%;height:100%;object-fit:cover;display:block}
+.mod .thumb-box{width:100%;height:140px;border-radius:12px;margin-bottom:10px}
+.idle-count{font-family:var(--display);font-size:3rem;color:var(--urgent,#EF4444);margin:10px 0}
+.idle-acts{display:flex;gap:12px;margin-top:10px}
+.idle-acts button{flex:1}
+.eta{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:800;color:var(--gold)}
+.eta:empty{display:none}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-weight:800;margin-bottom:8px;padding:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:0 12px;min-height:54px;font-weight:800;cursor:pointer}
+.opt input{width:22px;height:22px;accent-color:var(--gold)}
+.opt:has(input:checked){border-color:var(--gold)}
+.mod label.nl{display:block;font-weight:800;margin:14px 0 6px}
+.mod textarea{width:100%;min-height:80px;background:var(--ink);color:var(--text);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical}
+.mrow{display:flex;gap:12px;align-items:center;margin-top:16px}
+.stp{display:flex;align-items:center;gap:8px}
+.stp button{width:52px;height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:1.4rem;font-weight:800;cursor:pointer}
+.stp output{min-width:2ch;text-align:center;font-weight:800;font-size:1.2rem}
+.mrow .pay{flex:1}
+.ghost{background:var(--panel2);border:1px solid var(--line);border-radius:12px;min-height:56px;padding:0 18px;font-weight:800;cursor:pointer}
+.ups{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
+.ups li{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ups .thumb-box{width:46px;height:46px}
+.ups .info{flex:1;font-weight:800}.ups .info small{display:block;color:var(--muted);font-weight:600}
+.ups button{min-height:48px;border-radius:10px;border:0;background:var(--gold);color:#150f0b;font-weight:800;padding:0 16px;cursor:pointer}
+.ups button:disabled{background:var(--line);color:var(--text)}
+.card .eta{align-self:flex-start}
+.add:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(1)}
+.cl-mods{color:var(--muted);font-size:.85rem;grid-column:1/-1;margin-top:-4px}
+
+.mascot{position:fixed;right:10px;bottom:112px;z-index:15;width:104px;text-align:center}
+.mascot svg{width:100%;height:auto;overflow:visible;display:block;cursor:pointer}
+.mascot .zone{cursor:pointer}
+.mascot .bubble{position:absolute;top:-36px;left:50%;transform:translateX(-50%) scale(.6);background:var(--gold);color:#150f0b;font-family:var(--display);font-size:.72rem;padding:5px 10px;border-radius:14px;opacity:0;pointer-events:none;transition:.15s;white-space:nowrap;max-width:220px}
+.mascot.react .bubble{opacity:1;transform:translateX(-50%) scale(1)}
+.mascot.react .wiggle{animation:wiggle .4s}
+@keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@media(max-width:720px){.mascot{width:72px;bottom:100px}}
+@media(prefers-reduced-motion:reduce){.mascot.react .wiggle{animation:none}}
+
+/* ---------- Order panel (slides from right) ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.scrim.show{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:3px solid var(--gold);z-index:40;
+  display:flex;flex-direction:column;transform:translateX(105%);transition:transform .28s}
+.panel.open{transform:none}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.type-switch{display:flex;gap:6px;padding:0 20px 14px}
+.type-switch button{flex:1;background:var(--panel2);border:2px solid var(--line);border-radius:10px;min-height:38px;font-weight:800;font-size:.85rem;cursor:pointer}
+.type-switch button[aria-pressed="true"]{background:var(--gold);color:#fff;border-color:var(--gold)}
+.panel-h h2{margin:0;font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--gold)}
+.x{background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;min-width:48px;min-height:48px}
+.lines{list-style:none;margin:0;padding:6px 20px;overflow-y:auto;flex:1}
+.lines .none{color:var(--muted);padding:20px 0}
+.line{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.line .thumb-box{width:44px;height:44px;grid-row:1/3}
+.line .nm{font-weight:800}.line .unit{color:var(--muted);font-size:.88rem;grid-column:2/-1;margin-top:-6px}
+.cl-mods{grid-column:2/-1}
+.qty{display:flex;align-items:center;gap:10px;grid-column:2/-1}
+.qty button{width:48px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:1.3rem;font-weight:800;cursor:pointer}
+.qty output{min-width:2ch;text-align:center;font-weight:800;font-size:1.1rem}
+.qty .rm{margin-left:auto;width:auto;padding:0 14px;font-size:.9rem;color:var(--muted)}
+.foot{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem}
+.total{display:flex;justify-content:space-between;font-family:var(--display);font-size:1.4rem;margin-top:4px}
+.total span:last-child{color:var(--gold)}
+.pay{background:linear-gradient(135deg,var(--gold),var(--orange));color:#150f0b;border:0;border-radius:14px;padding:16px;font-weight:800;font-size:1.15rem;cursor:pointer;min-height:60px;margin-top:8px}
+.pay:disabled{opacity:.4;cursor:not-allowed}
+.footbtns{display:flex;gap:10px}
+.clear,.voidbtn{background:none;border:1px solid var(--line);border-radius:10px;color:var(--muted);cursor:pointer;min-height:44px;flex:1;font-weight:800}
+.voidbtn{color:#EF4444;border-color:#EF444455}
+
+/* ---------- Confirmation ---------- */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:60;padding:16px}
+.overlay.show{display:grid}
+.ticket{background:var(--panel);border:3px solid var(--gold);border-radius:18px;padding:30px;max-width:420px;width:100%;text-align:center}
+.ticket h2{margin:0}
+.ticket .num{font-family:var(--display);font-size:3.4rem;color:var(--gold);margin:6px 0}
+.ticket p{color:var(--muted);margin:6px 0 18px}
+
+/* ---------- Narrow screens: sidebar becomes a top strip ---------- */
+@media(max-width:720px){
+  .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:3px solid var(--line);padding:10px}
+  .cat{flex:0 0 auto;min-height:52px;padding:10px 14px}
+  .menu-wrap{padding:14px 14px 130px}
+  .view{padding:0 18px}
+  .type-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.panel,.scrim{transition:none}}
+.jumpscare{position:fixed;inset:0;z-index:999;background:#000;display:none;place-items:center;overflow:hidden}
+.jumpscare.show{display:grid;animation:jumpFlash .12s steps(2) 4}
+@keyframes jumpFlash{50%{background:#1a0000}}
+.jumpscare svg{width:min(70vmin,420px);filter:drop-shadow(0 0 50px #ff0000aa);animation:jumpPop .25s ease}
+@keyframes jumpPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.jumpscare.show{animation:none}.jumpscare svg{animation:none}}
+.net{position:fixed;top:0;left:0;right:0;z-index:25;background:#EF4444;color:#150f0b;font-weight:800;text-align:center;padding:6px 10px}.net[hidden]{display:none}
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<style>
+#bearFace{font-size:clamp(56px,9vh,88px);line-height:1;background:none;border:0;padding:4px 12px;cursor:pointer;touch-action:manipulation;user-select:none}
+#bearFace:active{transform:scale(.9)}
+.jumpscare.show{display:block;animation:none;width:100vw;height:100vh;height:100dvh;opacity:1}
+.jumpscare img{display:block;width:100%;height:100%;object-fit:cover}
+.jumpscare.fade{opacity:0;pointer-events:none;transition:opacity .8s ease}
+</style>
+</head>
+<body>
+<div class="net" id="net" hidden>Can’t reach the server. Retrying…</div>
+
+<header class="top">
+  <div class="brand">
+    <h1 class="sr-only">Freddy Fazbear’s Pizzeria</h1>
+    <img src="logo.png" alt="Freddy Fazbear's Pizzeria" class="kiosk-logo" onerror="this.classList.add('missing')">
+  </div>
+  <button class="theme-btn" id="themeBtn" aria-label="Switch to light mode" title="Switch theme">🌙</button>
+</header>
+
+<!-- Landing -->
+<div class="screens">
+<div class="screen" id="scrLanding">
+  <div class="hero">
+    <img src="logo.png" alt="" class="hero-logo" onerror="this.style.display='none'">
+    <h2 class="hero-title">Welcome to<br>Freddy Fazbear’s Pizzeria!</h2>
+    <p class="hero-sub">Tap below to start your order.</p>
+    <button class="start-btn" id="startBtn">🍕 Start Order</button>
+  </div>
+</div>
+
+<!-- Dine-in / Take-out -->
+<div class="screen" id="scrType">
+  <div class="hero">
+    <h2 class="hero-title">Dine In or Take Out?</h2>
+    <div class="type-grid">
+      <button class="type-card" data-type="Dine-in"><span class="ic">🍽️</span>Dine In</button>
+      <button class="type-card" data-type="Take-out"><span class="ic">🥡</span>Take Out</button>
+    </div>
+    <button class="ghost" id="typeBack">Back</button>
+  </div>
+</div>
+
+<!-- Menu -->
+<div class="screen" id="scrMenu">
+  <div class="stage">
+    <nav class="side" id="side" aria-label="Menu categories"></nav>
+    <main class="menu-wrap">
+      <div class="grid" id="menu"></div>
+    </main>
+  </div>
+</div>
+</div> <!-- /.screens -->
+
+<!-- Floating bottom bar -->
+<div class="bar" id="bar" role="region" aria-label="Order summary">
+  <div class="sum"><span class="n" id="barCount">0 items</span><span class="t" id="barTotal">₱0.00</span></div>
+  <button class="view" id="viewBtn" aria-controls="panel">View Order</button>
+</div>
+
+<!-- Sliding order panel -->
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-label="Your order" aria-hidden="true">
+  <div class="panel-h">
+    <h2>Your order</h2>
+    <button class="x" id="closeBtn" aria-label="Close order">×</button>
+  </div>
+  <div class="type-switch" role="group" aria-label="Order type">
+    <button data-switchtype="Dine-in" aria-pressed="false">🍽️ Dine In</button>
+    <button data-switchtype="Take-out" aria-pressed="false">🥡 Take Out</button>
+  </div>
+  <ul class="lines" id="lines"></ul>
+  <div class="foot">
+    <div class="eta" id="eta" style="justify-self:start"></div>
+    <div class="row"><span>Subtotal</span><span id="subtotal">₱0.00</span></div>
+    <div class="row"><span>VAT (12%)</span><span id="vat">₱0.00</span></div>
+    <div class="total"><span>Total</span><span id="total">₱0.00</span></div>
+    <button class="pay" id="pay" disabled>Place Order</button>
+    <div class="footbtns">
+      <button class="clear" id="clear">Clear order</button>
+      <button class="voidbtn" id="voidBtn">Void &amp; start over</button>
+    </div>
+  </div>
+</aside>
+
+<div class="overlay" id="partyOv" role="dialog" aria-modal="true" aria-labelledby="partyTitle">
+  <div class="ticket">
+    <h2 id="partyTitle">How many people are dining?</h2>
+    <div style="display:flex;align-items:center;justify-content:center;gap:22px;margin:18px 0">
+      <button type="button" class="pay" id="partyMinus" aria-label="One fewer person" style="width:64px">−</button>
+      <output class="num" id="partyNum" aria-live="polite">2</output>
+      <button type="button" class="pay" id="partyPlus" aria-label="One more person" style="width:64px">+</button>
+    </div>
+    <p>We will pick the best table for your group.</p>
+    <button class="pay" id="partyOk" style="width:100%">Continue</button>
+  </div>
+</div>
+<div class="overlay" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="ticket">
+    <h2 id="doneTitle">Order placed: pay at the cashier</h2>
+    <div class="num" id="orderNo">#001</div>
+    <p><span class="eta" id="doneEta"></span></p>
+    <p id="doneTable" style="font-weight:800;color:var(--gold)"></p>
+    <p><strong>Please pay at the cashier and give them this number.</strong> Your order goes to the kitchen once it is paid.</p>
+    <button class="pay" id="doneBtn" style="width:100%">Start a new order</button>
+  </div>
+</div>
+
+<!-- Item customization -->
+<div class="ov" id="itemOv" role="dialog" aria-modal="true" aria-labelledby="imName">
+  <div class="mod">
+    <span class="thumb-box" id="imImgBox"><img id="imImg" alt="" onerror="this.style.display='none'"></span>
+    <h2 id="imName"></h2><p id="imDesc"></p><span class="eta" id="imEta"></span>
+    <fieldset><legend>Make it your way</legend><div class="opts" id="imOpts"></div></fieldset>
+    <label class="nl" for="imNote">Special instructions</label>
+    <textarea id="imNote" maxlength="140" placeholder="Anything else we should know? (optional)"></textarea>
+    <div class="mrow">
+      <div class="stp"><button id="imMinus" aria-label="Fewer">−</button><output id="imQty">1</output><button id="imPlus" aria-label="More">+</button></div>
+      <button class="pay" id="imAdd">Add to order</button>
+    </div>
+    <div class="mrow"><button class="ghost" id="imCancel" style="width:100%">Cancel</button></div>
+  </div>
+</div>
+
+<!-- Recommendation pop-up -->
+<div class="ov" id="upOv" role="dialog" aria-modal="true" aria-labelledby="upTitle">
+  <div class="mod">
+    <h2 id="upTitle">Add something extra?</h2>
+    <p>Guests often pair their order with these.</p>
+    <ul class="ups" id="upList"></ul>
+    <p>Est. wait: <span class="eta" id="upEta"></span></p>
+    <div class="mrow"><button class="ghost" id="upBack">Back to menu</button><button class="pay" id="upGo">Place Order</button></div>
+  </div>
+</div>
+
+<!-- Idle warning -->
+<div class="ov" id="idleOv" role="alertdialog" aria-modal="true" aria-labelledby="idleTitle">
+  <div class="mod" style="text-align:center">
+    <h2 id="idleTitle">Are you still there?</h2>
+    <p>Order will reset in <span id="idleCount">30</span> seconds…</p>
+    <div class="idle-count" id="idleCountBig">30</div>
+    <div class="idle-acts">
+      <button class="ghost" id="idleReset">Reset</button>
+      <button class="pay" id="idleResume">Resume Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mascot: "Pepper", a waving pizza slice with three interactive spots -->
+<div class="mascot" id="mascot">
+  <span class="bubble" id="mascotBubble" aria-live="polite"></span>
+  <svg id="bearFace" viewBox="0 0 120 120" role="button" tabindex="0" aria-label="Bear face">
+    <g class="wiggle" style="transform-origin:60px 100px">
+      <g fill="#8a5a32" stroke="#3b2414" stroke-width="3"><circle cx="26" cy="28" r="19"/><circle cx="94" cy="28" r="19"/><circle cx="60" cy="66" r="48"/></g>
+      <circle cx="26" cy="28" r="9" fill="#c99a6b"/><circle cx="94" cy="28" r="9" fill="#c99a6b"/>
+      <circle cx="42" cy="54" r="7" fill="#140d08"/><circle cx="78" cy="54" r="7" fill="#140d08"/>
+      <ellipse cx="60" cy="84" rx="26" ry="20" fill="#d9b48a"/>
+      <ellipse cx="60" cy="74" rx="10" ry="7" fill="#140d08"/>
+      <path d="M60 81v8M48 92q12 9 24 0" fill="none" stroke="#140d08" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Hidden easter egg: 8 rapid clicks on a pizza item -->
+<div class="jumpscare" id="jumpscare" aria-hidden="true">
+  <svg viewBox="0 0 200 200" role="img" aria-label="">
+    <circle cx="100" cy="100" r="95" fill="#1a1109"/>
+    <circle cx="60" cy="80" r="26" fill="#2a1a10"/><circle cx="140" cy="80" r="26" fill="#2a1a10"/>
+    <circle cx="60" cy="80" r="10" fill="#ff2a2a"><animate attributeName="r" values="10;14;10" dur=".3s" repeatCount="indefinite"/></circle>
+    <circle cx="140" cy="80" r="10" fill="#ff2a2a"><animate attributeName="r" values="10;14;10" dur=".3s" repeatCount="indefinite"/></circle>
+    <path d="M40 140 Q100 190 160 140 L150 120 Q100 150 50 120Z" fill="#0d0905"/>
+    <path d="M55 132 L63 118 L71 132 L79 118 L87 132 L95 118 L103 132 L111 118 L119 132 L127 118 L135 132 L143 118 L151 132" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<!-- Embedded menu data: the page renders instantly with no network requests, so no CORS errors -->
+<script type="application/json" id="menu-data">
+[
+ {"item_code":"item_classic_cheese_pizza","item_name":"Classic Cheese Pizza","item_group":"pizza","selling_price_in_php":350,"item_description":"Traditional mozzarella cheese and tomato sauce base.","image":"assets/item_classic_cheese_pizza.jpg"},
+ {"item_code":"item_fazbear_pepperoni_supreme","item_name":"Fazbear Pepperoni Supreme","item_group":"pizza","selling_price_in_php":420,"item_description":"Loaded pepperoni slices with extra melted mozzarella.","image":"assets/item_fazbear_pepperoni_supreme.jpg"},
+ {"item_code":"item_foxys_pirate_sausage_pizza","item_name":"Foxy's Pirate Sausage Pizza","item_group":"pizza","selling_price_in_php":450,"item_description":"Italian sausage ground beef and spicy pepperoni.","image":"assets/item_foxys_pirate_sausage_pizza.jpg"},
+ {"item_code":"item_chicas_veggie_delight","item_name":"Chica's Veggie Delight","item_group":"pizza","selling_price_in_php":380,"item_description":"Bell peppers onions mushrooms and black olives.","image":"assets/item_chicas_veggie_delight.jpg"},
+ {"item_code":"item_bonnies_garlic_breadsticks","item_name":"Bonnie's Garlic Breadsticks","item_group":"sides","selling_price_in_php":125,"item_description":"Warm garlic breadsticks served with marinara dip.","image":"assets/item_bonnies_garlic_breadsticks.jpg"},
+ {"item_code":"item_fazbear_cheesy_fries","item_name":"Fazbear Cheesy Fries","item_group":"sides","selling_price_in_php":125,"item_description":"Crisp fries topped with warm cheddar cheese sauce.","image":"assets/item_fazbear_cheesy_fries.jpg"},
+ {"item_code":"item_golden_chicken_wings","item_name":"Golden Chicken Wings","item_group":"sides","selling_price_in_php":250,"item_description":"6 pieces of crispy fried chicken wings.","image":"assets/item_golden_chicken_wings.jpg"},
+ {"item_code":"item_faz_soda_large","item_name":"Faz-Soda (Large)","item_group":"beverages","selling_price_in_php":80,"item_description":"Fountain soda choice of Cola Lemon-Lime or Root Beer.","image":"assets/item_faz_soda_large.jpg"},
+ {"item_code":"item_cupcake_iced_tea","item_name":"Cupcake Iced Tea","item_group":"beverages","selling_price_in_php":45,"item_description":"Sweetened house-brewed iced lemon tea.","image":"assets/item_cupcake_iced_tea.jpg"},
+ {"item_code":"item_chicas_party_cupcake","item_name":"Chica's Party Cupcake","item_group":"desserts","selling_price_in_php":75,"item_description":"Vanilla cupcake topped with pink frosting and a candle topper.","image":"assets/item_chicas_party_cupcake.jpg"},
+ {"item_code":"item_marionette_sundae","item_name":"Marionette Sundae","item_group":"desserts","selling_price_in_php":100,"item_description":"Vanilla soft serve with chocolate drizzle and cherry.","image":"assets/item_marionette_sundae.jpg"}
+]
+</script>
+
+<script>
+const CATS = [
+  {id:'all',       label:'All',       icon:'⭐'},
+  {id:'pizza',     label:'Pizza',     icon:'🍕'},
+  {id:'sides',     label:'Sides',     icon:'🍟'},
+  {id:'beverages', label:'Beverages', icon:'🥤'},
+  {id:'desserts',  label:'Desserts',  icon:'🧁'}
+];
+const ART = {pizza:'🍕', sides:'🍟', beverages:'🥤', desserts:'🧁'};
+const VAT_RATE = 0.12; // kept in sync with api/server.js; server always recalculates the real total
+
+/* ---------- Server API (through Kong). Relative URLs work when the page is served by the web container. ---------- */
+const API=(()=>{
+  const base=window.API_BASE;
+  let skew=0;
+  async function j(method,path,body){
+    const r=await fetch(base+'/api/v1'+path,{method,cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined});
+    const d=r.headers.get('Date'); if(d){const t=new Date(d).getTime(); if(t) skew=t-Date.now();}
+    if(!r.ok){const e=new Error('HTTP '+r.status); try{e.body=await r.json();}catch(_){} throw e;}
+    return r.status===204?null:r.json();
+  }
+  return {base,get:p=>j('GET',p),post:(p,b)=>j('POST',p,b),put:(p,b)=>j('PUT',p,b),patch:(p,b)=>j('PATCH',p,b),del:p=>j('DELETE',p),now:()=>Date.now()+skew};
+})();
+function setNet(ok,msg){const el=document.getElementById('net'); if(!el) return; el.hidden=ok; if(!ok){ el.innerHTML='<span></span> <button type="button" aria-label="Close message" style="margin-left:12px;background:none;border:0;font-size:1.4rem;font-weight:800;cursor:pointer;color:inherit">×</button>'; el.firstChild.textContent=msg||'Can\u2019t reach the server. Retrying\u2026'; el.lastChild.onclick=()=>{el.hidden=true;}; }}
+const FALLBACK_MENU = JSON.parse(document.getElementById('menu-data').textContent);
+let menu = FALLBACK_MENU.slice();
+
+// Accepts a plain array or a wrapped one ({data:[...]}, {message:[...]}, {items:[...]}),
+// and maps ERPNext-style field names onto the ones the kiosk uses.
+function normalizeMenu(json){
+  const list = Array.isArray(json) ? json : (json.data || json.message || json.items || []);
+  if(!Array.isArray(list) || !list.length) throw new Error('Menu response was empty or in an unexpected format');
+  return list.map(i => ({
+    item_code: i.item_code || i.name,
+    item_name: i.item_name || i.name,
+    item_group: String(i.item_group || '').toLowerCase(),
+    selling_price_in_php: Number(i.selling_price_in_php ?? i.standard_rate ?? i.price_list_rate ?? i.price ?? 0),
+    item_description: i.item_description || i.description || '',
+    image: i.image || ''
+  }));
+}
+
+async function syncServer(first){
+  try{
+    if(first){ const m=await API.get('/menu'); if(m.length) menu=normalizeMenu(m); }
+    const [a,o]=await Promise.all([API.get('/availability'),API.get('/orders?status=preparing')]);
+    preparingCount=o.length; setNet(true);
+    if(first||JSON.stringify(a)!==JSON.stringify(avail)){
+      avail=a; const sc=$('menu').parentElement,top=sc.scrollTop;
+      if(first) renderSide();
+      renderMenu(); sc.scrollTop=first?0:top; renderCart();
+    }
+  }catch(err){
+    console.warn('Server not reachable:',err);
+    setNet(false,'Can\u2019t reach the server. You can browse, but orders can\u2019t be placed right now.');
+  }
+}
+
+let activeCat = 'all';
+let cart = []; // lines: {id, code, qty, mods, note}
+let orderType = null;
+
+const $ = id => document.getElementById(id);
+const peso = n => '₱' + Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fix = s => String(s).replace(/'/g,'’');
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byCode = code => menu.find(i => i.item_code === code);
+const imgTag = (i,cls) => `<span class="thumb-box ${cls||''}">${i&&i.image?`<img src="${esc(i.image)}" alt="" onerror="this.style.display='none'">`:''}</span>`;
+
+/* ---------- Screens: landing -> order type -> menu, with a 15s idle timeout back to landing ---------- */
+let screen='landing', idleT, idleTick;
+function showScreen(name){
+  screen=name;
+  ['scrLanding','scrType','scrMenu'].forEach(id=>$(id).classList.toggle('on', id==='scr'+name.charAt(0).toUpperCase()+name.slice(1)));
+  $('bar').classList.toggle('on', name==='menu' && cart.length>0);
+  resetIdle();
+}
+function goLanding(){ cart=[]; orderType=null; partySize=null; renderCart(); closePanel(); closeItem(); $('upOv').classList.remove('show'); $('done').classList.remove('show'); showScreen('landing'); }
+function goType(){ showScreen('type'); }
+let partySize=null, partyCb=null;
+function askParty(cb){ partyCb=cb; $('partyNum').textContent=partySize||2; $('partyOv').classList.add('show'); $('partyOk').focus(); }
+function goMenu(type){
+  if(type==='Dine-in'&&!partySize){ askParty(()=>goMenu('Dine-in')); return; }
+  orderType=type; if(type!=='Dine-in') partySize=null; showScreen('menu'); renderCart();
+}
+function closeIdleWarning(){ $('idleOv').classList.remove('show'); clearInterval(idleTick); }
+function showIdleWarning(){
+  let left=30; $('idleCount').textContent=left; $('idleCountBig').textContent=left;
+  $('idleOv').classList.add('show'); $('idleResume').focus();
+  idleTick=setInterval(()=>{
+    left--; $('idleCount').textContent=left; $('idleCountBig').textContent=left;
+    if(left<=0){ clearInterval(idleTick); closeIdleWarning(); goLanding(); }
+  },1000);
+}
+function resetIdle(){
+  clearTimeout(idleT); closeIdleWarning();
+  if(screen==='landing') return;
+  idleT=setTimeout(showIdleWarning,30000);
+}
+$('idleResume').onclick=resetIdle;
+$('idleReset').onclick=()=>{ closeIdleWarning(); goLanding(); };
+['click','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,e=>{ if(!$('idleOv').classList.contains('show')) resetIdle(); },{passive:true}));
+$('startBtn').onclick=goType;
+$('typeBack').onclick=goLanding;
+document.addEventListener('click',e=>{ const t=e.target.closest('.type-card'); if(t) goMenu(t.dataset.type); });
+
+/* ---------- Theme toggle ---------- */
+function applyTheme(t){ document.documentElement.setAttribute('data-theme',t); $('themeBtn').textContent = t==='light' ? '☀️' : '🌙'; $('themeBtn').setAttribute('aria-label','Switch to '+(t==='light'?'dark':'light')+' mode'); }
+let theme='dark'; try{ theme=localStorage.getItem('fazbear_theme')||'dark'; }catch(e){}
+applyTheme(theme);
+$('themeBtn').onclick=()=>{ theme=theme==='light'?'dark':'light'; applyTheme(theme); try{ localStorage.setItem('fazbear_theme',theme); }catch(e){} };
+
+/* Sidebar + menu */
+function renderSide(){
+  $('side').innerHTML = CATS.map(c =>
+    `<button class="cat" data-cat="${c.id}" aria-pressed="${c.id===activeCat}"><span class="ic" aria-hidden="true">${c.icon}</span>${c.label}</button>`
+  ).join('');
+}
+/* Prep time, options, availability (availability is shared with the POS and Admin pages) */
+const PREP={pizza:[12,15],sides:[6,8],beverages:[1,2],desserts:[3,5]};
+const OPTIONS={
+  pizza:['No Pineapple','No Sauce','No Onions','Light Cheese','Well-done'],
+  sides:['No Dip','No Salt','Well-done'],
+  beverages:['No Ice','Less Ice','Less Sugar'],
+  desserts:['No Cherry','No Drizzle','No Candle']
+};
+let avail={}, preparingCount=0;
+const soldOut=c=>avail[c]===false;
+const tbl=o=>o.order_type==='Dine-in'&&(o.tables||[]).length?('Table'+(o.tables.length>1?'s ':' ')+o.tables.join(' + ')+(o.tables.length>1?' (Combined)':'')):'';
+
+const queueMins=()=>Math.min(12,preparingCount*2);
+const itemEta=i=>{const p=PREP[i.item_group]||[8,10];return p[0]+'–'+p[1]+' mins';};
+function orderEta(){
+  let lo=0,hi=0;
+  for(const l of cart){const i=byCode(l.code);if(!i)continue;const p=PREP[i.item_group]||[8,10];lo=Math.max(lo,p[0]);hi=Math.max(hi,p[1]);}
+  if(!hi) return ''; const q=queueMins(); return (lo+q)+'–'+(hi+q)+' mins';
+}
+
+function renderMenu(){
+  const items=activeCat==='all' ? menu : menu.filter(i => i.item_group===activeCat);
+  $('menu').innerHTML = items.length ? items.map(i => {
+    const out=soldOut(i.item_code);
+    return `
+    <article class="card" data-cat="${esc(i.item_group)}">
+      <div class="img-box"${i.item_group==='pizza'?' data-pizza="1" data-eggcode="'+esc(i.item_code)+'"':''}>${i.image?`<img src="${esc(i.image)}" alt="" onerror="this.remove()">`:''}</div>
+      <h3>${esc(fix(i.item_name))}</h3>
+      <p>${esc(fix(i.item_description||''))}</p>
+      <span class="eta">Est. wait: ${itemEta(i)}</span>
+      <div class="price">${peso(i.selling_price_in_php)}</div>
+      <button class="add" data-add="${esc(i.item_code)}" ${out?'disabled':''} aria-label="${out?'Sold out: ':'Add '}${esc(fix(i.item_name))}${out?'':' to order'}">${out?'Sold out':'+ Add'}</button>
+    </article>`;}).join('') : '<div class="empty">Nothing in this category yet.</div>';
+  $('menu').parentElement.scrollTop = 0;
+}
+
+/* Cart */
+const lineKey=(code,mods,note)=>code+'|'+[...mods].sort().join(',')+'|'+note;
+function addLine(code,qty,mods,note){
+  const id=lineKey(code,mods,note), l=cart.find(x=>x.id===id);
+  l ? l.qty+=qty : cart.push({id,code,qty,mods,note});
+  renderCart();
+}
+function renderCart(){
+  let count=0,subtotal=0; const rows=[];
+  for(const l of cart){
+    const it=byCode(l.code); if(!it) continue;
+    count+=l.qty; subtotal+=l.qty*it.selling_price_in_php;
+    const extra=[...l.mods,l.note].filter(Boolean).join(' · ');
+    rows.push(`<li class="line">
+      ${imgTag(it,'')}
+      <span class="nm">${esc(fix(it.item_name))}</span>
+      <span>${peso(l.qty*it.selling_price_in_php)}</span>
+      ${extra?`<span class="cl-mods">${esc(extra)}</span>`:''}
+      <span class="unit">${peso(it.selling_price_in_php)} each</span>
+      <div class="qty">
+        <button data-dec="${esc(l.id)}" aria-label="Remove one ${esc(fix(it.item_name))}">−</button>
+        <output>${l.qty}</output>
+        <button data-inc="${esc(l.id)}" aria-label="Add one ${esc(fix(it.item_name))}">+</button>
+        <button class="rm" data-rm="${esc(l.id)}">Remove</button>
+      </div>
+    </li>`);
+  }
+  $('lines').innerHTML = rows.join('') || '<li class="none">Your order is empty. Tap “Add to Order” on any item.</li>';
+  const vat=Math.round(subtotal*VAT_RATE*100)/100, total=subtotal+vat;
+  $('subtotal').textContent = peso(subtotal);
+  $('vat').textContent = peso(vat);
+  $('total').textContent = peso(total);
+  $('barTotal').textContent = peso(total);
+  $('barCount').textContent = count + (count===1 ? ' item' : ' items');
+  $('eta').textContent = count ? 'Est. wait: '+orderEta() : '';
+  $('pay').disabled = count===0;
+  document.querySelectorAll('[data-switchtype]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.switchtype===orderType));
+  $('bar').classList.toggle('on', screen==='menu' && count>0);
+}
+function change(id,d){
+  const l=cart.find(x=>x.id===id); if(!l) return;
+  l.qty+=d; if(l.qty<=0) cart.splice(cart.indexOf(l),1);
+  renderCart();
+}
+
+/* Item customization modal */
+let cur=null,curQty=1;
+function openItem(code){
+  const i=byCode(code); if(!i||soldOut(code)) return;
+  cur=i; curQty=1;
+  $('imImg').style.display=''; $('imImg').src=i.image||''; $('imImgBox').style.display = i.image?'':'none';
+  $('imName').textContent=fix(i.item_name); $('imDesc').textContent=fix(i.item_description||'');
+  $('imEta').textContent='Est. wait: '+itemEta(i);
+  $('imOpts').innerHTML=(OPTIONS[i.item_group]||[]).map(o=>`<label class="opt"><input type="checkbox" value="${esc(o)}">${esc(o)}</label>`).join('');
+  $('imNote').value=''; syncItem(); $('itemOv').classList.add('show'); $('imAdd').focus();
+}
+function syncItem(){ $('imQty').textContent=curQty; $('imAdd').textContent='Add to order · '+peso(cur.selling_price_in_php*curQty); }
+function closeItem(){ $('itemOv').classList.remove('show'); }
+function confirmItem(){
+  const mods=[...$('imOpts').querySelectorAll('input:checked')].map(x=>x.value);
+  addLine(cur.item_code,curQty,mods,$('imNote').value.trim()); closeItem();
+}
+
+/* Panel */
+function openPanel(){ $('panel').classList.add('open'); $('scrim').classList.add('show'); $('panel').setAttribute('aria-hidden','false'); $('closeBtn').focus(); }
+function closePanel(){ $('panel').classList.remove('open'); $('scrim').classList.remove('show'); $('panel').setAttribute('aria-hidden','true'); }
+
+/* Checkout: recommendation pop-up first, then confirm */
+function suggestions(){
+  const inCart=new Set(cart.map(l=>l.code));
+  const groups=cart.map(l=>(byCode(l.code)||{}).item_group);
+  const out=[];
+  for(const g of ['beverages','sides','desserts']){
+    if(groups.includes(g)) continue;
+    const c=menu.filter(i=>i.item_group===g&&!soldOut(i.item_code)&&!inCart.has(i.item_code));
+    if(c.length) out.push(c[0]);
+  }
+  return out;
+}
+function startCheckout(){
+  if(!cart.length) return;
+  const s=suggestions(); if(!s.length) return placeOrder();
+  closePanel();
+  $('upList').innerHTML=s.map(i=>`<li>${imgTag(i,'')}<span class="info">${esc(fix(i.item_name))}<small>${peso(i.selling_price_in_php)} · Est. ${itemEta(i)}</small></span><button data-up="${esc(i.item_code)}">Add</button></li>`).join('');
+  $('upEta').textContent=orderEta();
+  $('upOv').classList.add('show'); $('upGo').focus();
+}
+async function placeOrder(){
+  $('upOv').classList.remove('show');
+  if(!cart.length) return;
+  const items=cart.map(l=>({item_code:l.code,qty:l.qty,mods:l.mods,note:l.note}));
+  const eta=orderEta(); $('pay').disabled=true;
+  try{
+    const o=await API.post('/orders',{source:'kiosk',order_type:orderType,party_size:orderType==='Dine-in'?partySize:undefined,eta,items});
+    $('orderNo').textContent='#'+String(o.order_no).padStart(3,'0');
+    $('doneEta').textContent='Est. wait after payment: '+eta+' · Total '+peso(o.total)+' (incl. VAT)';
+    $('doneTable').textContent=(tbl(o)||'')+(o.table_note?' — '+o.table_note:'');
+    closePanel(); $('done').classList.add('show'); $('doneBtn').focus();
+  }catch(err){
+    console.error(err);
+    const sold=err.body&&err.body.error==='sold_out';
+    setNet(false,sold?('Sorry, '+fix(err.body.detail)+' just sold out. Please remove it and try again.'):'We couldn\u2019t send your order. Please try again or ask a team member.');
+    setTimeout(()=>setNet(true),6000);
+    if(sold) syncServer(false);
+  }finally{ renderCart(); }
+}
+
+/* Party size */
+const setParty=d=>{ const n=Math.max(1,Math.min(40,(+$('partyNum').textContent||2)+d)); $('partyNum').textContent=n; };
+$('partyMinus').onclick=()=>setParty(-1); $('partyPlus').onclick=()=>setParty(1);
+$('partyOk').onclick=()=>{ partySize=+$('partyNum').textContent; $('partyOv').classList.remove('show'); const cb=partyCb; partyCb=null; if(cb) cb(); };
+/* Events */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t) return;
+  if(t.classList.contains('cat')){ activeCat=t.dataset.cat; renderSide(); renderMenu(); }
+  else if(t.dataset.add) openItem(t.dataset.add);
+  else if(t.dataset.up){ addLine(t.dataset.up,1,[],''); t.disabled=true; t.textContent='Added ✓'; $('upEta').textContent=orderEta(); }
+  else if(t.dataset.inc) change(t.dataset.inc,1);
+  else if(t.dataset.dec) change(t.dataset.dec,-1);
+  else if(t.dataset.rm){ cart=cart.filter(l=>l.id!==t.dataset.rm); renderCart(); }
+  else if(t.dataset.switchtype){ const ty=t.dataset.switchtype; if(ty==='Dine-in'&&!partySize) askParty(()=>{ orderType='Dine-in'; renderCart(); }); else { orderType=ty; if(ty!=='Dine-in') partySize=null; renderCart(); } }
+});
+$('imMinus').onclick=()=>{ curQty=Math.max(1,curQty-1); syncItem(); };
+$('imPlus').onclick=()=>{ curQty=Math.min(20,curQty+1); syncItem(); };
+$('imAdd').onclick=confirmItem; $('imCancel').onclick=closeItem;
+$('upGo').onclick=placeOrder; $('upBack').onclick=()=>$('upOv').classList.remove('show');
+$('viewBtn').onclick=openPanel;
+$('closeBtn').onclick=closePanel;
+$('scrim').onclick=closePanel;
+$('clear').onclick=()=>{ cart=[]; renderCart(); };
+$('voidBtn').onclick=()=>{ closePanel(); goLanding(); };
+$('pay').onclick=startCheckout;
+$('doneBtn').onclick=goLanding;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closePanel(); closeItem(); $('upOv').classList.remove('show'); } });
+
+// Show the embedded menu immediately, then swap in live data if the gateway answers.
+renderSide(); renderMenu(); renderCart();
+syncServer(true);
+showScreen('landing');
+
+/* Sold-out flags set on the Admin page apply here immediately */
+setInterval(()=>syncServer(false),3000);
+
+/* ---------- Pepper the mascot: three interactive spots ---------- */
+let actx;
+function chime(freqs){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime;
+    freqs.forEach(([f,d],i)=>{
+      const o=actx.createOscillator(),g=actx.createGain();
+      o.type='sine'; o.frequency.setValueAtTime(f,t+d);
+      g.gain.setValueAtTime(.22,t+d); g.gain.exponentialRampToValueAtTime(.001,t+d+.22);
+      o.connect(g).connect(actx.destination); o.start(t+d); o.stop(t+d+.25);
+    });
+  }catch(e){}
+}
+const TIPS = ["Try the Pepperoni Supreme!", "Don't forget a drink!", "Desserts make everything better!", "Ask about today's specials!", "I like extra cheese!"];
+const mascot=$('mascot');
+function react(sound,text){
+  chime(sound); $('mascotBubble').textContent=text; mascot.classList.add('react');
+  clearTimeout(react.t); react.t=setTimeout(()=>mascot.classList.remove('react'),1600);
+}
+$('bearFace').addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.currentTarget.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
+
+/* ---------- Hidden easter egg: click a pizza item 8 times rapidly ---------- */
+let pizzaClicks=0, pizzaClickAt=0;
+function freddyChime(){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(220,t); o.frequency.exponentialRampToValueAtTime(140,t+.25);
+    g.gain.setValueAtTime(.22,t); g.gain.exponentialRampToValueAtTime(.001,t+.35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.35);
+  }catch(e){}
+}
+function jumpscareSound(){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+    o.type='sawtooth'; o.frequency.setValueAtTime(90,t); o.frequency.exponentialRampToValueAtTime(900,t+.3);
+    g.gain.setValueAtTime(.4,t); g.gain.exponentialRampToValueAtTime(.001,t+.6);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.6);
+  }catch(e){}
+}
+/* Easter egg: 8 quick taps on the logo or Freddy's mouth/nose */
+const beep=new Audio('assets/beep-audio.wav'), scream=new Audio('assets/jumpscare.mp3'); scream.preload='auto';
+let boopOff, boops=0, boopAt=0, scaring=false;
+let fadeTimer, hideTimer;
+function jumpscare(){
+  scaring=true; beep.pause(); clearTimeout(fadeTimer); clearTimeout(hideTimer);
+  const ov=$('jumpscare'), img=new Image(); img.alt='';
+  img.onload=()=>{
+    ov.replaceChildren(img); ov.classList.remove('fade'); ov.classList.add('show');
+    scream.currentTime=0; scream.play().catch(()=>{}); // left to finish on its own
+    fadeTimer=setTimeout(()=>{ ov.classList.add('fade');
+      hideTimer=setTimeout(()=>{ ov.classList.remove('show','fade'); ov.replaceChildren(); scaring=false; },800);
+    },600); // the GIF's own length
+  };
+  img.onerror=()=>{ scaring=false; };
+  img.src='assets/jumpscare.gif?'+Date.now();
+}
+document.addEventListener('click',e=>{
+  if(scaring){ e.stopPropagation(); return; }
+  if(!e.target.closest('#bearFace')){ boops=0; return; }
+  e.stopPropagation();
+  const now=Date.now(); if(now-boopAt>3000) boops=0; boopAt=now;
+  $('mascotBubble').textContent='Boop!'; mascot.classList.add('react'); clearTimeout(boopOff); boopOff=setTimeout(()=>mascot.classList.remove('react'),900);
+  if(++boops>=8){ boops=0; jumpscare(); } else { beep.currentTime=0; beep.play().catch(()=>{}); }
+},true);
+</script>
+</body>
+</html>

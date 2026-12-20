@@ -1,0 +1,38 @@
+services:
+  restaurant-api:
+    build: ./api
+    restart: always
+    env_file: .env
+    environment:
+      PORT: "4000"
+      DATA_DIR: /data
+      SEED_DIR: /seed
+    volumes:
+      - ./api-data:/data
+      - ./data:/seed:ro
+    ports:
+      - "4000:4000"   # Kong CE on Device 2 reaches the API here (Tailscale only)
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  web:
+    image: nginx:1.27-alpine
+    restart: always
+    depends_on:
+      restaurant-api:
+        condition: service_healthy
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "3000:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s

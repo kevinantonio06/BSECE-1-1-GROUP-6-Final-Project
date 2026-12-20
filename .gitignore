@@ -1,0 +1,22 @@
+# Secrets and local environment
+.env
+**/.env
+*.env.local
+
+# Runtime logs and temporary files
+launcher-log.txt
+**/launcher-log.txt
+*.log
+*.tmp
+**/*.tmp
+
+# Runtime database with live orders and employee PINs
+**/api-data/db.json
+**/api-data/db.backup-*.json
+
+# OS and editor files
+Thumbs.db
+.DS_Store
+desktop.ini
+__pycache__/
+node_modules/

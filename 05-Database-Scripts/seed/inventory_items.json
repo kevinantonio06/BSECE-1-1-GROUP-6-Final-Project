@@ -1,0 +1,178 @@
+[
+ {
+  "item_code": "inv_pizza_dough",
+  "item_name": "Pizza Dough Balls",
+  "uom": "pcs",
+  "category": "Dough & Bakery",
+  "stock_qty": 120,
+  "reorder_level": 40
+ },
+ {
+  "item_code": "inv_garlic_dough",
+  "item_name": "Garlic Bread Dough",
+  "uom": "kg",
+  "category": "Dough & Bakery",
+  "stock_qty": 12,
+  "reorder_level": 5
+ },
+ {
+  "item_code": "inv_mozzarella",
+  "item_name": "Mozzarella Cheese",
+  "uom": "kg",
+  "category": "Dairy",
+  "stock_qty": 18,
+  "reorder_level": 8
+ },
+ {
+  "item_code": "inv_cheddar_sauce",
+  "item_name": "Cheddar Cheese Sauce",
+  "uom": "L",
+  "category": "Dairy",
+  "stock_qty": 6,
+  "reorder_level": 4
+ },
+ {
+  "item_code": "inv_butter",
+  "item_name": "Butter",
+  "uom": "kg",
+  "category": "Dairy",
+  "stock_qty": 4,
+  "reorder_level": 2
+ },
+ {
+  "item_code": "inv_soft_serve",
+  "item_name": "Vanilla Soft Serve Mix",
+  "uom": "L",
+  "category": "Desserts",
+  "stock_qty": 14,
+  "reorder_level": 6
+ },
+ {
+  "item_code": "inv_pepperoni",
+  "item_name": "Pepperoni",
+  "uom": "kg",
+  "category": "Meat",
+  "stock_qty": 9,
+  "reorder_level": 5
+ },
+ {
+  "item_code": "inv_sausage",
+  "item_name": "Italian Sausage",
+  "uom": "kg",
+  "category": "Meat",
+  "stock_qty": 3,
+  "reorder_level": 5
+ },
+ {
+  "item_code": "inv_beef",
+  "item_name": "Ground Beef",
+  "uom": "kg",
+  "category": "Meat",
+  "stock_qty": 7,
+  "reorder_level": 4
+ },
+ {
+  "item_code": "inv_wings",
+  "item_name": "Chicken Wings",
+  "uom": "pcs",
+  "category": "Meat",
+  "stock_qty": 90,
+  "reorder_level": 60
+ },
+ {
+  "item_code": "inv_peppers",
+  "item_name": "Bell Peppers",
+  "uom": "kg",
+  "category": "Produce",
+  "stock_qty": 5,
+  "reorder_level": 3
+ },
+ {
+  "item_code": "inv_onions",
+  "item_name": "Onions",
+  "uom": "kg",
+  "category": "Produce",
+  "stock_qty": 8,
+  "reorder_level": 4
+ },
+ {
+  "item_code": "inv_mushrooms",
+  "item_name": "Mushrooms",
+  "uom": "kg",
+  "category": "Produce",
+  "stock_qty": 2,
+  "reorder_level": 3
+ },
+ {
+  "item_code": "inv_olives",
+  "item_name": "Black Olives",
+  "uom": "kg",
+  "category": "Produce",
+  "stock_qty": 3,
+  "reorder_level": 2
+ },
+ {
+  "item_code": "inv_potatoes",
+  "item_name": "Potatoes (for fries)",
+  "uom": "kg",
+  "category": "Produce",
+  "stock_qty": 25,
+  "reorder_level": 10
+ },
+ {
+  "item_code": "inv_tomato_sauce",
+  "item_name": "Tomato Pizza Sauce",
+  "uom": "L",
+  "category": "Sauces",
+  "stock_qty": 20,
+  "reorder_level": 8
+ },
+ {
+  "item_code": "inv_marinara",
+  "item_name": "Marinara Dip",
+  "uom": "L",
+  "category": "Sauces",
+  "stock_qty": 5,
+  "reorder_level": 3
+ },
+ {
+  "item_code": "inv_choc_syrup",
+  "item_name": "Chocolate Syrup",
+  "uom": "L",
+  "category": "Desserts",
+  "stock_qty": 3,
+  "reorder_level": 2
+ },
+ {
+  "item_code": "inv_soda_syrup",
+  "item_name": "Soda Syrup (Cola/Lemon-Lime/Root Beer)",
+  "uom": "L",
+  "category": "Beverages",
+  "stock_qty": 16,
+  "reorder_level": 6
+ },
+ {
+  "item_code": "inv_tea_mix",
+  "item_name": "Iced Tea Mix",
+  "uom": "kg",
+  "category": "Beverages",
+  "stock_qty": 5,
+  "reorder_level": 3
+ },
+ {
+  "item_code": "inv_cupcake_mix",
+  "item_name": "Cupcake Mix",
+  "uom": "kg",
+  "category": "Desserts",
+  "stock_qty": 7,
+  "reorder_level": 3
+ },
+ {
+  "item_code": "inv_boxes",
+  "item_name": "Pizza Boxes",
+  "uom": "pcs",
+  "category": "Packaging",
+  "stock_qty": 150,
+  "reorder_level": 50
+ }
+]

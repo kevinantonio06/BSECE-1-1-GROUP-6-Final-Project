@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="config.js?v=20261219"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freddy Fazbear’s Pizzeria – Order Status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F172A;--panel:#1E293B;--panel2:#334155;--line:#334155;--gold:#F97316;--orange:#EA580C;--text:#F8FAFC;--muted:#94A3B8;--ok:#10B981;
+--display:'Bungee','Arial Black',Impact,sans-serif;--body:'Nunito','Segoe UI',Tahoma,sans-serif}
+:root[data-theme="light"]{--ink:#F8FAFC;--panel:#FFFFFF;--panel2:#F1F5F9;--line:#E2E8F0;--gold:#F97316;--orange:#EA580C;--text:#0F172A;--muted:#64748B}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;
+  background-image:radial-gradient(ellipse at 50% -10%,#3a2316 0,transparent 60%)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.top{display:flex;align-items:center;gap:16px;padding:12px 24px;border-bottom:3px solid var(--gold);background:var(--panel)}
+.top h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.1rem,2.6vw,2rem);color:var(--gold);margin-right:auto;line-height:1.1}
+.kiosk-logo{height:54px;width:auto;max-width:120px;object-fit:contain}
+.kiosk-logo.missing{width:54px;border:2px dashed var(--gold);border-radius:8px;font-size:.55rem;color:var(--gold);display:grid;place-items:center;text-align:center}
+.btn{background:var(--panel2);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;font-weight:800;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--ok);color:var(--ok)}
+.clock{font-family:var(--display);font-size:1.4rem;color:var(--muted)}
+.theme-btn{background:var(--panel2);border:2px solid var(--line);border-radius:999px;min-width:44px;min-height:44px;font-size:1.15rem;cursor:pointer}
+.call{margin-top:8px;width:100%;background:var(--gold);color:#150f0b;border:0;border-radius:10px;min-height:40px;font-weight:800;cursor:pointer;font-size:.85rem}
+.rdy .num{display:flex;flex-direction:column;align-items:center}
+.num.called{animation:calledPulse .5s ease 2}
+@keyframes calledPulse{50%{transform:scale(1.08)}}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#150f0b;font-family:var(--display);padding:14px 26px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;z-index:80;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;min-height:0}
+.col{padding:18px 22px;overflow-y:auto;display:flex;flex-direction:column}
+.col+.col{border-left:3px solid var(--line)}
+.col h2{margin:0 0 14px;font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,3vw,2.4rem);letter-spacing:.05em;display:flex;align-items:center;gap:12px}
+.col h2 .n{font-size:.55em;background:var(--panel2);border:2px solid var(--line);border-radius:999px;padding:0 14px}
+.col.prep h2{color:var(--orange)}
+.col.rdy h2{color:var(--ok)}
+.col.rdy{background:linear-gradient(180deg,rgba(76,208,125,.08),transparent 40%)}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;align-content:start}
+.num{font-family:var(--display);font-size:clamp(2.2rem,5vw,4rem);text-align:center;padding:12px 8px;border-radius:16px;background:var(--panel);border:3px solid var(--line);line-height:1.1}
+.prep .num{border-color:var(--gold);color:var(--text);position:relative;overflow:hidden}
+.prep .num::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(249,115,22,.18),transparent);animation:prepSheen 2.4s linear infinite}
+@keyframes prepSheen{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.prep .num::after{animation:none}}
+.rdy .num{border-color:var(--ok);color:var(--ok)}
+.rdy .num.fresh{animation:glow 1s ease-in-out infinite;background:rgba(76,208,125,.2);color:#fff}
+.rdy .num.flag{border-color:var(--gold);color:var(--gold);animation:flag .8s steps(2) infinite;background:rgba(249,115,22,.15)}
+.num small{display:block;font-family:var(--body);font-weight:800;font-size:.78rem;line-height:1.2;margin-top:2px;max-width:100%;overflow-wrap:anywhere}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(76,208,125,.6),0 0 14px rgba(76,208,125,.4);transform:scale(1)}50%{box-shadow:0 0 0 12px rgba(76,208,125,0),0 0 40px rgba(76,208,125,.9);transform:scale(1.06)}}
+@keyframes flag{50%{background:rgba(249,115,22,.45);color:#fff}}
+.none{grid-column:1/-1;color:var(--muted);font-size:1.2rem;padding:20px 0}
+
+.foot{padding:10px 24px;border-top:3px solid var(--line);background:var(--panel);color:var(--muted);text-align:center;font-weight:800}
+@media(max-width:700px){.cols{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.col+.col{border-left:0;border-top:3px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){.rdy .num.fresh,.rdy .num.flag{animation:none}.rdy .num.fresh{box-shadow:0 0 30px rgba(76,208,125,.9)}}
+.net{position:fixed;top:0;left:0;right:0;z-index:25;background:#EF4444;color:#150f0b;font-weight:800;text-align:center;padding:6px 10px}.net[hidden]{display:none}
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<style>.toast{pointer-events:auto!important;display:flex;gap:14px;align-items:center;max-width:90vw}.toast button{background:none;border:0;color:inherit;font-size:1.5rem;line-height:1;cursor:pointer;padding:0 4px}</style>
+</head>
+<body>
+<div class="net" id="net" hidden>Can’t reach the server. Retrying…</div>
+
+<header class="top">
+  <h1>ORDER STATUS</h1>
+  <img src="logo.png" alt="Logo" class="kiosk-logo" onerror="this.classList.add('missing')">
+  <button class="btn" id="soundBtn" aria-pressed="false">📣 Announce off</button>
+  <button class="theme-btn" id="themeBtn" aria-label="Switch to light mode" title="Switch theme">🌙</button>
+  <div class="clock" id="clock"></div>
+</header>
+
+<main class="cols">
+  <section class="col prep" aria-label="Preparing">
+    <h2>PREPARING <span class="n" id="nPrep">0</span></h2>
+    <div class="nums" id="prep"></div>
+  </section>
+  <section class="col rdy" aria-label="Ready for pickup">
+    <h2>READY FOR PICKUP <span class="n" id="nRdy">0</span></h2>
+    <div class="nums" id="rdy"></div>
+  </section>
+</main>
+
+<footer class="foot">Listen for your number or watch the screen. Thank you for dining at Freddy Fazbear’s Pizzeria!</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Server API (through Kong). Relative URLs work when the page is served by the web container. ---------- */
+const API=(()=>{
+  const base=window.API_BASE;
+  let skew=0;
+  async function j(method,path,body){
+    const r=await fetch(base+'/api/v1'+path,{method,cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined});
+    const d=r.headers.get('Date'); if(d){const t=new Date(d).getTime(); if(t) skew=t-Date.now();}
+    if(!r.ok){const e=new Error('HTTP '+r.status); try{e.body=await r.json();}catch(_){} throw e;}
+    return r.status===204?null:r.json();
+  }
+  return {base,get:p=>j('GET',p),post:(p,b)=>j('POST',p,b),put:(p,b)=>j('PUT',p,b),patch:(p,b)=>j('PATCH',p,b),del:p=>j('DELETE',p),now:()=>Date.now()+skew};
+})();
+function setNet(ok,msg){const el=document.getElementById('net'); if(!el) return; el.hidden=ok; if(!ok) el.textContent=msg||'Can\u2019t reach the server. Retrying\u2026';}
+function applyTheme(t){ document.documentElement.setAttribute('data-theme',t); $('themeBtn').textContent=t==='light'?'☀️':'🌙'; $('themeBtn').setAttribute('aria-label','Switch to '+(t==='light'?'dark':'light')+' mode'); }
+let theme='dark'; try{ theme=localStorage.getItem('fazbear_theme')||'dark'; }catch(e){}
+
+/* ---------- Config ---------- */
+const FRESH_MS=20000;       // glow for this long after an order turns READY
+const UNNOTICED_MS=120000;  // READY this long = flag as unnoticed
+const REPEAT_MS=45000;      // how often flagged numbers are called out
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(3,'0');
+let orders=[],firstSync=true;
+const getOrders=()=>orders;
+async function sync(){
+  try{ orders=await API.get('/orders?active=1'); setNet(true); }catch(e){ setNet(false); return; }
+  if(firstSync){ orders.filter(o=>o.status==='ready').forEach(o=>announced.add(o.order_no)); firstSync=false; } // already-ready orders aren't re-announced on load
+  render();
+}
+const readyAge=o=>API.now()-new Date(o.ready_at||o.created).getTime();
+
+/* ---------- Sound + announcements ---------- */
+let actx,on=false;
+function chime(){
+  if(!on||!actx) return;
+  const t=actx.currentTime;
+  [[784,0],[988,.15],[1318,.3]].forEach(([f,d])=>{
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.3,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.4);
+    o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.45);
+  });
+}
+let femaleVoice=null;
+function pickFemaleVoice(){
+  const voices=speechSynthesis.getVoices(); if(!voices.length) return null;
+  const patterns=[/female/i,/zira/i,/samantha/i,/google uk english female/i,/karen/i,/victoria/i,/susan/i,/moira/i,/tessa/i,/fiona/i,/google us english/i];
+  for(const p of patterns){ const v=voices.find(v=>p.test(v.name)); if(v) return v; }
+  return voices.find(v=>/^en/i.test(v.lang)&&!/male/i.test(v.name)) || null;
+}
+if('speechSynthesis' in window){
+  femaleVoice=pickFemaleVoice();
+  speechSynthesis.onvoiceschanged=()=>{ femaleVoice=pickFemaleVoice(); };
+}
+function say(text){
+  if(!on||!('speechSynthesis' in window)) return;
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=.88; // slower, clearer pace for pickup announcements
+  if(femaleVoice) u.voice=femaleVoice;
+  speechSynthesis.speak(u);
+}
+const digits=n=>String(n).split('').join(' ');
+$('soundBtn').onclick=()=>{
+  on=!on;
+  if(on){actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();}
+  $('soundBtn').setAttribute('aria-pressed',on);
+  $('soundBtn').textContent=on?'📣 Announce on':'📣 Announce off';
+  if(on) chime(); else if('speechSynthesis' in window) speechSynthesis.cancel();
+};
+
+/* ---------- Board ---------- */
+let sig='';
+const announced=new Set();
+function render(){
+  const all=getOrders();
+  const prep=all.filter(o=>o.status==='preparing').sort((a,b)=>a.order_no-b.order_no);
+  const rdy=all.filter(o=>o.status==='ready').sort((a,b)=>a.order_no-b.order_no);
+  const newly=rdy.filter(o=>!announced.has(o.order_no));
+  newly.forEach(o=>announced.add(o.order_no));
+  if(newly.length){chime();newly.forEach(o=>say('Order number '+digits(o.order_no)+', your order is ready.'));}
+  const flag=o=>readyAge(o)>=UNNOTICED_MS, fresh=o=>readyAge(o)<FRESH_MS;
+  const s=prep.map(o=>o.order_no+tbl(o)).join(',')+'|'+rdy.map(o=>o.order_no+tbl(o)+(fresh(o)?'f':'')+(flag(o)?'u':'')).join(',');
+  if(s===sig) return; sig=s;
+  $('prep').innerHTML=prep.length?prep.map(o=>`<div class="num">${pad(o.order_no)}${tb(o)}</div>`).join(''):'<div class="none">No orders cooking right now.</div>';
+  $('rdy').innerHTML=rdy.length?rdy.map(o=>`<div class="num${fresh(o)?' fresh':''}${flag(o)?' flag':''}" id="num-${o.order_no}">${pad(o.order_no)}${tb(o)}${flag(o)?'<small>Please collect</small>':''}<button class="call" data-call="${o.order_no}">\ud83d\udce3 Call</button></div>`).join(''):'<div class="none">Nothing waiting for pickup.</div>';
+  $('nPrep').textContent=prep.length; $('nRdy').textContent=rdy.length;
+}
+/* Periodic callouts for orders left sitting in READY */
+setInterval(()=>{
+  getOrders().filter(o=>o.status==='ready'&&readyAge(o)>=UNNOTICED_MS)
+    .forEach(o=>say('Order number '+digits(o.order_no)+' is still waiting at the counter.'));
+},REPEAT_MS);
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tbl=o=>o.order_type==='Dine-in'&&(o.tables||[]).length?('Table'+(o.tables.length>1?'s ':' ')+o.tables.join(' + ')+(o.tables.length>1?' (Combined)':'')):'';
+const tb=o=>{ const t=[tbl(o),o.table_note?String(o.table_note):''].filter(Boolean).join(' · '); return t?'<small class="tbl">'+esc(t)+'</small>':''; };
+function toast(text){ const t=$('toast'); t.innerHTML='<span></span><button type="button" aria-label="Close notification">×</button>'; t.firstChild.textContent=text; t.lastChild.onclick=()=>t.classList.remove('show'); t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),6000); }
+function callOrder(no){
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)(); actx.resume();
+  const was=on; on=true; chime(); say('Order '+digits(no)+' is ready for pickup!'); on=was;
+  toast('\ud83d\udce3 Order '+pad(no)+' is ready for pickup!');
+  const el=$('num-'+no); if(el){ el.classList.add('called'); setTimeout(()=>el.classList.remove('called'),1100); }
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-call]'); if(b) callOrder(+b.dataset.call); });
+applyTheme(theme);
+$('themeBtn').onclick=()=>{ theme=theme==='light'?'dark':'light'; applyTheme(theme); try{ localStorage.setItem('fazbear_theme',theme); }catch(e){} };
+
+const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'});render();};
+sync();setInterval(sync,1500);
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

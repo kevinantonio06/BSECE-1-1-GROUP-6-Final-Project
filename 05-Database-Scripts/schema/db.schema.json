@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cmpe-group6.local/schema/db.schema.json",
+  "title": "Freddy Fazbear's Pizzeria db.json",
+  "description": "Schema of the Device 1 JSON persistence file api-data/db.json. Derived from api/server.js in Build 4.3. This is a JSON file store, not a SQL database.",
+  "type": "object",
+  "required": ["seq", "orders", "availability", "inventory", "employees", "empSeq", "restocks", "restockSeq"],
+  "properties": {
+    "seq": { "type": "integer", "minimum": 0, "description": "Last issued order number. Reset to 0 by POST /api/v1/orders/reset." },
+    "orders": { "type": "array", "items": { "$ref": "#/$defs/order" } },
+    "availability": {
+      "type": "object",
+      "description": "Map of menu item_code to false for sold out items. An absent key means available.",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "inventory": {
+      "type": "object",
+      "description": "Map of inventory item_code to current stock quantity, rounded to 3 decimals. Falls back to the seed stock_qty when absent.",
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    },
+    "employees": { "type": "array", "items": { "$ref": "#/$defs/employee" } },
+    "empSeq": { "type": "integer", "minimum": 0, "description": "Last issued employee id. Employee code is EMP- plus the id padded to 3 digits." },
+    "restocks": { "type": "array", "items": { "$ref": "#/$defs/restock" } },
+    "restockSeq": { "type": "integer", "minimum": 0, "description": "Last issued restock request id." },
+    "erpQueue": {
+      "type": "array",
+      "description": "Pending ERPNext Stock Entry jobs. Optional, created on demand.",
+      "items": { "$ref": "#/$defs/erpQueueItem" }
+    },
+    "hrQueue": {
+      "type": "array",
+      "description": "Pending ERPNext HRMS Employee and Employee Checkin jobs. Optional, created on demand.",
+      "items": { "$ref": "#/$defs/hrQueueItem" }
+    }
+  },
+  "$defs": {
+    "orderLine": {
+      "type": "object",
+      "required": ["item_code", "item_name", "qty", "rate"],
+      "properties": {
+        "item_code": { "type": "string", "example": "item_classic_cheese_pizza" },
+        "item_name": { "type": "string", "example": "Classic Cheese Pizza" },
+        "qty": { "type": "integer", "minimum": 1, "maximum": 99 },
+        "rate": { "type": "number", "description": "Server side price from the menu at order creation" },
+        "image": { "type": "string", "description": "Relative image path or empty string" },
+        "mods": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 40 } },
+        "note": { "type": "string", "maxLength": 140 }
+      }
+    },
+    "payment": {
+      "type": ["object", "null"],
+      "properties": {
+        "method": { "type": "string", "enum": ["Cash", "GCash", "PayPal"] },
+        "paid": { "type": "boolean", "const": true },
+        "amount": { "type": "number", "description": "Order total at payment time" },
+        "paid_at": { "type": "string", "format": "date-time" },
+        "reference": { "type": "string", "maxLength": 60, "description": "GCash or PayPal reference when supplied" },
+        "tendered": { "type": "number", "description": "Cash tendered" },
+        "change": { "type": "number" }
+      }
+    },
+    "order": {
+      "type": "object",
+      "required": ["order_no", "status", "created", "source", "items", "subtotal", "tax", "tax_rate", "total"],
+      "properties": {
+        "order_no": { "type": "integer", "minimum": 1 },
+        "status": { "type": "string", "enum": ["awaiting_payment", "preparing", "ready", "completed", "cancelled"] },
+        "created": { "type": "string", "format": "date-time", "description": "Reset at payment for kiosk orders so the kitchen timer starts on payment" },
+        "source": { "type": "string", "enum": ["kiosk", "pos", "sample"] },
+        "order_type": { "type": "string", "enum": ["Dine-in", "Take-out"] },
+        "eta": { "type": "string", "maxLength": 20 },
+        "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/orderLine" } },
+        "subtotal": { "type": "number" },
+        "discount": {
+          "type": ["object", "null"],
+          "properties": {
+            "type": { "type": "string", "enum": ["Senior", "PWD"] },
+            "pct": { "type": "number", "const": 20 },
+            "amount": { "type": "number" }
+          }
+        },
+        "tax": { "type": "number" },
+        "tax_rate": { "type": "number", "enum": [0, 0.12] },
+        "total": { "type": "number" },
+        "party_size": { "type": "integer", "minimum": 1, "maximum": 40 },
+        "tables": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 20 } },
+        "table_note": { "type": "string" },
+        "payment": { "$ref": "#/$defs/payment" },
+        "rush": { "type": "boolean" },
+        "ready_at": { "type": "string", "format": "date-time" },
+        "completed_at": { "type": "string", "format": "date-time" },
+        "cancelled_at": { "type": "string", "format": "date-time" },
+        "ordered_at": { "type": "string", "format": "date-time" },
+        "stock_used": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } },
+        "stock_restored": { "type": "boolean" },
+        "erp_pending": { "type": "boolean" },
+        "erp_invoice": { "type": "string" },
+        "issue_rates": { "type": "object", "additionalProperties": { "type": "number" } },
+        "sample": { "type": "boolean" }
+      }
+    },
+    "shift": {
+      "type": "object",
+      "required": ["id", "in", "out"],
+      "properties": {
+        "id": { "type": "string" },
+        "in": { "type": "string", "format": "date-time" },
+        "out": { "type": ["string", "null"], "format": "date-time" },
+        "manual": { "type": "boolean", "description": "True when written by the Admin override" }
+      }
+    },
+    "legacyLog": {
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "maxLength": 10 },
+        "time_in": { "type": "string", "maxLength": 10 },
+        "time_out": { "type": "string", "maxLength": 10 }
+      }
+    },
+    "employee": {
+      "type": "object",
+      "required": ["id", "code", "name"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "code": { "type": "string", "pattern": "^EMP-[0-9]{3,}$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "maxLength": 40 },
+        "photo": { "type": "string", "maxLength": 300 },
+        "rate": { "type": "number", "minimum": 0 },
+        "rate_type": { "type": "string", "enum": ["Hourly", "Daily"] },
+        "pin": {
+          "type": "string",
+          "description": "Private. Never returned by the API. Optional four digit PIN.",
+          "pattern": "^[0-9]{4}$"
+        },
+        "salary": { "type": "number", "minimum": 0 },
+        "salary_period": { "type": "string", "enum": ["Daily", "Weekly", "Monthly"] },
+        "logs": { "type": "array", "maxItems": 60, "items": { "$ref": "#/$defs/legacyLog" } },
+        "shifts": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/shift" } },
+        "fails": { "type": "integer", "description": "Private failed PIN attempt counter. Reset after success or lockout." },
+        "lock_until": { "type": "integer", "description": "Private epoch milliseconds lock expiry after five failed PIN attempts" },
+        "erp_name": { "type": "string", "description": "ERPNext Employee document name once created" },
+        "erp_sync": { "type": "string", "enum": ["pending", "synced", "unavailable"] },
+        "erp_error": { "type": "string", "maxLength": 160 }
+      }
+    },
+    "restock": {
+      "type": "object",
+      "required": ["id", "item_code", "item_name", "requested_qty", "status", "requested_at"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "item_code": { "type": "string" },
+        "item_name": { "type": "string" },
+        "requested_qty": { "type": "number", "minimum": 0 },
+        "uom": { "type": "string" },
+        "status": { "type": "string", "maxLength": 20, "example": "received" },
+        "requested_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "erpQueueItem": {
+      "type": "object",
+      "required": ["kind", "order_no", "items", "ref", "attempts"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["issue", "receipt"] },
+        "order_no": { "type": "integer", "description": "Order number, or 0 for a restock receipt" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item_code", "qty"],
+            "properties": {
+              "item_code": { "type": "string" },
+              "qty": { "type": "number", "minimum": 0 }
+            }
+          }
+        },
+        "rates": { "type": "object", "additionalProperties": { "type": "number" } },
+        "ref": { "type": "string", "description": "Unique ERPNext remarks value RST-<KIND>-<ORDER>-<timestamp> for duplicate protection" },
+        "attempts": { "type": "integer", "minimum": 0 },
+        "error": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "hrQueueItem": {
+      "type": "object",
+      "required": ["kind", "emp_id"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["employee", "checkin"] },
+        "emp_id": { "type": "integer", "minimum": 1 },
+        "log_type": { "type": "string", "enum": ["IN", "OUT"] },
+        "time": { "type": "string", "format": "date-time" },
+        "attempts": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

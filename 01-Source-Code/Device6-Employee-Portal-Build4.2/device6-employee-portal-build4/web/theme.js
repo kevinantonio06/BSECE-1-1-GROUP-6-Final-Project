@@ -1,0 +1,1 @@
+new MutationObserver(()=>{const h=document.documentElement;h.classList.add('theming');clearTimeout(window.tt);window.tt=setTimeout(()=>h.classList.remove('theming'),350)}).observe(document.documentElement,{attributeFilter:['data-theme']});

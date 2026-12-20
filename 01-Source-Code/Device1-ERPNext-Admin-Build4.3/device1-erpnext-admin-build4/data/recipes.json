@@ -1,0 +1,59 @@
+{
+ "item_classic_cheese_pizza": {
+  "inv_pizza_dough": 1,
+  "inv_mozzarella": 0.2,
+  "inv_tomato_sauce": 0.12,
+  "inv_boxes": 1
+ },
+ "item_fazbear_pepperoni_supreme": {
+  "inv_pizza_dough": 1,
+  "inv_mozzarella": 0.2,
+  "inv_tomato_sauce": 0.12,
+  "inv_boxes": 1,
+  "inv_pepperoni": 0.1
+ },
+ "item_foxys_pirate_sausage_pizza": {
+  "inv_pizza_dough": 1,
+  "inv_mozzarella": 0.2,
+  "inv_tomato_sauce": 0.12,
+  "inv_boxes": 1,
+  "inv_sausage": 0.1,
+  "inv_beef": 0.08,
+  "inv_pepperoni": 0.05
+ },
+ "item_chicas_veggie_delight": {
+  "inv_pizza_dough": 1,
+  "inv_mozzarella": 0.2,
+  "inv_tomato_sauce": 0.12,
+  "inv_boxes": 1,
+  "inv_peppers": 0.05,
+  "inv_onions": 0.04,
+  "inv_mushrooms": 0.05,
+  "inv_olives": 0.03
+ },
+ "item_bonnies_garlic_breadsticks": {
+  "inv_garlic_dough": 0.2,
+  "inv_butter": 0.03,
+  "inv_marinara": 0.06
+ },
+ "item_fazbear_cheesy_fries": {
+  "inv_potatoes": 0.25,
+  "inv_cheddar_sauce": 0.08
+ },
+ "item_golden_chicken_wings": {
+  "inv_wings": 6
+ },
+ "item_faz_soda_large": {
+  "inv_soda_syrup": 0.1
+ },
+ "item_cupcake_iced_tea": {
+  "inv_tea_mix": 0.02
+ },
+ "item_chicas_party_cupcake": {
+  "inv_cupcake_mix": 0.08
+ },
+ "item_marionette_sundae": {
+  "inv_soft_serve": 0.2,
+  "inv_choc_syrup": 0.03
+ }
+}

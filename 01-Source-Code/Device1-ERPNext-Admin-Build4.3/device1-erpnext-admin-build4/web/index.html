@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freddy Fazbear’s Pizzeria – Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F172A;--panel:#1E293B;--panel2:#334155;--line:#334155;--gold:#F97316;--orange:#EA580C;--text:#F8FAFC;--muted:#94A3B8;--ok:#10B981;--bad:#EF4444;
+--display:'Bungee','Arial Black',Impact,sans-serif;--body:'Nunito','Segoe UI',Tahoma,sans-serif}
+:root[data-theme="light"]{--ink:#F8FAFC;--panel:#FFFFFF;--panel2:#F1F5F9;--line:#E2E8F0;--gold:#F97316;--orange:#EA580C;--text:#0F172A;--muted:#64748B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.5;background-image:radial-gradient(ellipse at 50% -10%,#3a2316 0,transparent 55%)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;padding:12px 24px;background:var(--panel);border-bottom:3px solid var(--gold);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.top h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1rem,2vw,1.5rem);color:var(--gold);margin-right:auto;line-height:1.1}
+.top h1 small{display:block;font-size:.75rem;letter-spacing:.2em;color:var(--orange)}
+.kiosk-logo{height:44px;width:auto;max-width:100px;object-fit:contain}
+.kiosk-logo.missing{width:44px;border:2px dashed var(--gold);border-radius:8px;font-size:.5rem;color:var(--gold);display:grid;place-items:center;text-align:center}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{color:var(--text);text-decoration:none;background:var(--panel2);border:2px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:800;font-size:.9rem}
+.nav a:hover{border-color:var(--gold)}
+main{max-width:1280px;margin:0 auto;padding:20px 20px 60px;display:grid;gap:20px}
+h2{margin:0 0 12px;font-family:var(--display);font-weight:400;font-size:1.1rem;color:var(--gold)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.metric{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:14px;padding:16px 18px}
+.metric span{color:var(--muted);font-weight:800;font-size:.9rem}
+.metric b{display:block;font-family:var(--display);font-size:clamp(1.5rem,3vw,2.1rem);margin-top:4px}
+.metric small{color:var(--muted)}
+.metric.warn{border-top-color:var(--bad)}.metric.warn b{color:var(--bad)}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:20px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:220px;padding-top:10px;border-bottom:2px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.bar i{display:block;width:100%;background:var(--orange);border-radius:6px 6px 0 0;min-height:2px;position:relative}
+.bar.peak i{background:var(--gold);box-shadow:0 0 16px rgba(249,115,22,.5)}
+.bar em{font-style:normal;font-size:.75rem;font-weight:800;margin-bottom:2px}
+.axis{display:flex;gap:6px;margin-top:4px}
+.axis span{flex:1;text-align:center;font-size:.7rem;color:var(--muted)}
+.note{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+.top5{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.top5 li{display:grid;grid-template-columns:1.6em 1fr auto;gap:8px;align-items:center}
+.top5 .r{font-family:var(--display);color:var(--gold)}
+.top5 .t{height:8px;background:var(--panel2);border-radius:4px;margin-top:3px;overflow:hidden}
+.top5 .t i{display:block;height:100%;background:var(--orange)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.mi{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.mi .info{flex:1;font-weight:800;line-height:1.25}.mi .info small{display:block;color:var(--muted);font-weight:600}
+.mi .st{font-size:.8rem;font-weight:800;min-width:5.5ch;text-align:right;color:var(--ok)}
+.mi.off .st{color:var(--bad)}.mi.off .info{opacity:.6}
+.sw{position:relative;width:60px;height:34px;flex:0 0 auto}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.sw span{position:absolute;inset:0;background:var(--bad);border-radius:999px;transition:.2s}
+.sw span::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span::after{transform:translateX(26px)}
+.sw input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.85rem}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:800;color:#120d0a}
+.badge.ok{background:var(--ok)}.badge.low{background:var(--bad)}.badge.near{background:var(--gold)}
+tr.low td:first-child{border-left:4px solid var(--bad)}
+.stk{width:92px;background:var(--ink);border:2px solid var(--line);border-radius:8px;padding:6px 8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--panel2);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;font-weight:800;cursor:pointer}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:800;color:#fff}
+.pill.preparing{background:var(--orange)}
+.pill.ready{background:var(--ok,#10B981)}
+.pill.completed{background:var(--muted)}
+.pill.cancelled{background:var(--bad,#EF4444)}
+.live-wrap{overflow-x:auto}
+table.live{width:100%;border-collapse:collapse;min-width:560px}
+table.live th,table.live td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:.9rem}
+table.live th{color:var(--muted);font-size:.8rem}
+.theme-btn{background:var(--panel2);border:2px solid var(--line);border-radius:999px;min-width:44px;min-height:44px;font-size:1.15rem;cursor:pointer}
+.mi .thumb-box{width:40px;height:40px;border-radius:8px;background:var(--panel2);overflow:hidden;flex:0 0 auto}
+.mi .thumb-box img{width:100%;height:100%;object-fit:cover;display:block}
+.quick-order{background:var(--gold);color:#150f0b;border:0;border-radius:8px;min-height:36px;padding:0 10px;font-weight:800;font-size:.78rem;cursor:pointer;white-space:nowrap}
+.quick-order:disabled{background:var(--line);color:var(--muted);cursor:default}
+.restocks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.restocks li{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.9rem}
+.restocks .badge2{margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.75rem;color:var(--muted)}
+.emp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.emp-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.emp-head{display:flex;gap:12px;align-items:center}
+.emp-photo{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--panel);flex:0 0 auto;border:2px solid var(--line)}
+.emp-photo.ph{display:grid;place-items:center;font-family:var(--display);color:var(--gold);font-size:1.3rem}
+.emp-head .nm{font-weight:800}
+.emp-head .role{color:var(--muted);font-size:.85rem}
+.emp-sal{font-family:var(--display);color:var(--gold)}
+.emp-logs{list-style:none;margin:0;padding:0;font-size:.82rem;color:var(--muted);max-height:90px;overflow-y:auto}
+.emp-logs li{display:flex;justify-content:space-between;gap:6px;padding:2px 0;border-bottom:1px solid var(--line)}
+.emp-acts{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.emp-acts button{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:34px;padding:0 10px;font-size:.78rem;font-weight:800;cursor:pointer}
+.emp-acts .danger{color:var(--bad);border-color:var(--bad)}
+.emp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.emp-form input,.emp-form select{background:var(--ink);border:2px solid var(--line);border-radius:8px;padding:8px 10px;min-height:42px}
+.emp-form button{grid-column:1/-1}
+.danger-btn{background:var(--bad);color:#2a0e0a}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--panel);border:2px solid var(--gold);color:var(--text);font-weight:800;padding:12px 22px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:90;text-align:center;font-size:.9rem}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.net{position:fixed;top:0;left:0;right:0;z-index:25;background:#EF4444;color:#150f0b;font-weight:800;text-align:center;padding:6px 10px}.net[hidden]{display:none}
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<style>
+.panel,.card{border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.panel{padding:20px}.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(139,0,0,.25)}
+button{transition:filter .15s,transform .1s}button:hover{filter:brightness(1.15)}button:active{transform:scale(.97)}
+table td,table th{padding-top:10px;padding-bottom:10px}
+</style>
+<style>
+#menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+#menu .mi{display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"pic info sw" "pic info st";align-items:center;column-gap:12px;row-gap:4px;padding:10px 12px;min-width:0}
+#menu .thumb{grid-area:pic;width:56px;height:42px;object-fit:cover;border-radius:8px}
+#menu .info{grid-area:info;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+#menu .sw{grid-area:sw;justify-self:end}
+#menu .st{grid-area:st;justify-self:end;text-align:right;white-space:nowrap}
+</style>
+<style>.toast{pointer-events:auto!important;display:flex;gap:14px;align-items:center;max-width:90vw}.toast button{background:none;border:0;color:inherit;font-size:1.5rem;line-height:1;cursor:pointer;padding:0 4px}</style>
+<style>
+.health{display:flex;flex-wrap:wrap;gap:8px}.hb{display:inline-flex;gap:8px;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:.85rem}
+.hb i{width:10px;height:10px;border-radius:50%;background:#6b7280}.hb.on i{background:#22c55e;box-shadow:0 0 8px #22c55e}.hb.off i{background:#ef4444;box-shadow:0 0 8px #ef4444}.hb small{color:var(--muted);font-weight:600}
+.zread{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.zread>div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.zread b{display:block;font-size:1.5rem;color:var(--gold)}.zread ol,.zread ul{margin:6px 0 0;padding-left:18px}.zread ul{list-style:none;padding:0}
+</style>
+<style>
+.emp-table{width:100%;border-collapse:collapse}.emp-table td,.emp-table th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.emp-table button{margin:2px 4px 2px 0;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
+.st-in{color:#22c55e;font-weight:800}.st-out{color:var(--muted);font-weight:700}.emp-table input,.emp-table select{width:90px;padding:4px}
+#attendance{margin-top:14px}#attendance table{width:100%;border-collapse:collapse}#attendance td,#attendance th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+</style>
+</head>
+<body>
+<div class="net" id="net" hidden>Can’t reach the server. Retrying…</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="top">
+  <h1>FREDDY FAZBEAR’S PIZZERIA<small>ADMIN</small></h1>
+  <img src="logo.png" alt="Logo" class="kiosk-logo" onerror="this.classList.add('missing')">
+  
+  <button class="theme-btn" id="themeBtn" aria-label="Switch to light mode" title="Switch theme">🌙</button>
+</header>
+
+<main>
+  <section class="panel" aria-label="Node health" style="padding:12px 16px">
+    <div class="health" id="health" role="status"></div>
+  </section>
+  <section class="panel" aria-label="Daily sales Z-read">
+    <h2>Daily Sales (Z-Read)</h2>
+    <div class="zread" id="zread"></div>
+  </section>
+  <section class="cards" aria-label="Today at a glance">
+    <div class="metric"><span>Revenue today</span><b id="mRev">₱0.00</b><small id="mRevSub">paid orders only</small></div>
+    <div class="metric"><span>Orders today</span><b id="mOrd">0</b><small id="mOrdSub"></small></div>
+    <div class="metric"><span>Average order</span><b id="mAvg">₱0.00</b><small>per paid order</small></div>
+    <div class="metric" id="mLowCard"><span>Low stock items</span><b id="mLow">0</b><small>at or below reorder level</small></div>
+    <div class="metric"><span>VAT collected today</span><b id="mVat">₱0.00</b><small>12% on non-exempt orders</small></div>
+  </section>
+
+  <section class="panel" aria-label="Live orders">
+    <h2>Live orders</h2>
+    <div class="live-wrap"><table class="live">
+      <thead><tr><th>Order</th><th>Type</th><th>Items</th><th>Total</th><th>Status</th><th>Placed</th></tr></thead>
+      <tbody id="liveOrders"></tbody>
+    </table></div>
+  </section>
+
+  <div class="two">
+    <section class="panel" aria-label="Peak hours">
+      <h2>Peak hour report</h2>
+      <div class="chart" id="chart"></div>
+      <div class="axis" id="axis"></div>
+      <p class="note" id="peakNote"></p>
+    </section>
+    <section class="panel" aria-label="Top sellers">
+      <h2>Top-selling items today</h2>
+      <ol class="top5" id="top5"></ol>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="Menu availability">
+    <h2>Menu availability</h2>
+    <p class="note" style="margin:0 0 12px">Flip an item to Sold out and it is blocked on the kiosk and POS right away.</p>
+    <div class="menu" id="menu"></div>
+  </section>
+
+  <section class="panel" aria-label="Inventory">
+    <h2>Inventory</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Item</th><th>Category</th><th>In stock</th><th>Reorder at</th><th>Status</th></tr></thead>
+      <tbody id="inv"></tbody>
+    </table></div>
+    <div class="tools">
+      <button class="btn" id="sampleBtn">Load sample orders (demo)</button>
+      <button class="btn" id="clearSample">Remove sample orders</button>
+      <button class="btn danger-btn" id="resetOrdersBtn">Reset order numbers to #001</button>
+    </div>
+    <p class="note">Sample orders are fake and only for testing the charts. Resetting order numbers clears every saved order — only do this before opening for real business.</p>
+    <h2 style="margin-top:18px">Recent restocks</h2>
+    <ul class="restocks" id="restocks"></ul>
+  </section>
+
+  <section class="panel" aria-label="Employees">
+    <h2>Employees Directory</h2>
+    <form class="emp-form" id="empForm">
+      <input id="eName" placeholder="Full name" required aria-label="Full name">
+      <input id="eRole" placeholder="Position (e.g. Cashier)" aria-label="Position">
+      <input id="eRate" type="number" min="0" step="0.01" placeholder="Pay rate ₱" required aria-label="Pay rate in pesos">
+      <select id="eType" aria-label="Rate type"><option>Hourly</option><option>Daily</option></select>
+      <input id="ePin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="PIN (4 digits, optional)" aria-label="Optional 4-digit PIN">
+      <button class="btn" type="submit">Add employee</button>
+    </form>
+    <div class="scroll" style="overflow-x:auto"><table class="emp-table" aria-label="Employees directory">
+      <thead><tr><th>ID</th><th>Name</th><th>Position</th><th>Pay rate</th><th>Status</th><th>ERPNext</th><th>Actions</th></tr></thead>
+      <tbody id="employees"></tbody></table></div>
+    <div id="attendance"></div>
+  </section>
+</main>
+
+<script type="application/json" id="menu-data">
+[
+ {"item_code":"item_classic_cheese_pizza","item_name":"Classic Cheese Pizza","item_group":"pizza","selling_price_in_php":350,"image":"assets/item_classic_cheese_pizza.jpg"},
+ {"item_code":"item_fazbear_pepperoni_supreme","item_name":"Fazbear Pepperoni Supreme","item_group":"pizza","selling_price_in_php":420,"image":"assets/item_fazbear_pepperoni_supreme.jpg"},
+ {"item_code":"item_foxys_pirate_sausage_pizza","item_name":"Foxy's Pirate Sausage Pizza","item_group":"pizza","selling_price_in_php":450,"image":"assets/item_foxys_pirate_sausage_pizza.jpg"},
+ {"item_code":"item_chicas_veggie_delight","item_name":"Chica's Veggie Delight","item_group":"pizza","selling_price_in_php":380,"image":"assets/item_chicas_veggie_delight.jpg"},
+ {"item_code":"item_bonnies_garlic_breadsticks","item_name":"Bonnie's Garlic Breadsticks","item_group":"sides","selling_price_in_php":125,"image":"assets/item_bonnies_garlic_breadsticks.jpg"},
+ {"item_code":"item_fazbear_cheesy_fries","item_name":"Fazbear Cheesy Fries","item_group":"sides","selling_price_in_php":125,"image":"assets/item_fazbear_cheesy_fries.jpg"},
+ {"item_code":"item_golden_chicken_wings","item_name":"Golden Chicken Wings","item_group":"sides","selling_price_in_php":250,"image":"assets/item_golden_chicken_wings.jpg"},
+ {"item_code":"item_faz_soda_large","item_name":"Faz-Soda (Large)","item_group":"beverages","selling_price_in_php":80,"image":"assets/item_faz_soda_large.jpg"},
+ {"item_code":"item_cupcake_iced_tea","item_name":"Cupcake Iced Tea","item_group":"beverages","selling_price_in_php":45,"image":"assets/item_cupcake_iced_tea.jpg"},
+ {"item_code":"item_chicas_party_cupcake","item_name":"Chica's Party Cupcake","item_group":"desserts","selling_price_in_php":75,"image":"assets/item_chicas_party_cupcake.jpg"},
+ {"item_code":"item_marionette_sundae","item_name":"Marionette Sundae","item_group":"desserts","selling_price_in_php":100,"image":"assets/item_marionette_sundae.jpg"}
+]
+</script>
+
+<!-- SAMPLE inventory (same as the kitchen page). Replace with the contents of data/inventory_items.json and map the field names if they differ. -->
+<script type="application/json" id="inv-data">
+[
+ {"item_code":"inv_pizza_dough","item_name":"Pizza Dough Balls","uom":"pcs","category":"Dough & Bakery","stock_qty":120,"reorder_level":40},
+ {"item_code":"inv_garlic_dough","item_name":"Garlic Bread Dough","uom":"kg","category":"Dough & Bakery","stock_qty":12,"reorder_level":5},
+ {"item_code":"inv_mozzarella","item_name":"Mozzarella Cheese","uom":"kg","category":"Dairy","stock_qty":18,"reorder_level":8},
+ {"item_code":"inv_cheddar_sauce","item_name":"Cheddar Cheese Sauce","uom":"L","category":"Dairy","stock_qty":6,"reorder_level":4},
+ {"item_code":"inv_butter","item_name":"Butter","uom":"kg","category":"Dairy","stock_qty":4,"reorder_level":2},
+ {"item_code":"inv_soft_serve","item_name":"Vanilla Soft Serve Mix","uom":"L","category":"Desserts","stock_qty":14,"reorder_level":6},
+ {"item_code":"inv_pepperoni","item_name":"Pepperoni","uom":"kg","category":"Meat","stock_qty":9,"reorder_level":5},
+ {"item_code":"inv_sausage","item_name":"Italian Sausage","uom":"kg","category":"Meat","stock_qty":3,"reorder_level":5},
+ {"item_code":"inv_beef","item_name":"Ground Beef","uom":"kg","category":"Meat","stock_qty":7,"reorder_level":4},
+ {"item_code":"inv_wings","item_name":"Chicken Wings","uom":"pcs","category":"Meat","stock_qty":90,"reorder_level":60},
+ {"item_code":"inv_peppers","item_name":"Bell Peppers","uom":"kg","category":"Produce","stock_qty":5,"reorder_level":3},
+ {"item_code":"inv_onions","item_name":"Onions","uom":"kg","category":"Produce","stock_qty":8,"reorder_level":4},
+ {"item_code":"inv_mushrooms","item_name":"Mushrooms","uom":"kg","category":"Produce","stock_qty":2,"reorder_level":3},
+ {"item_code":"inv_olives","item_name":"Black Olives","uom":"kg","category":"Produce","stock_qty":3,"reorder_level":2},
+ {"item_code":"inv_potatoes","item_name":"Potatoes (for fries)","uom":"kg","category":"Produce","stock_qty":25,"reorder_level":10},
+ {"item_code":"inv_tomato_sauce","item_name":"Tomato Pizza Sauce","uom":"L","category":"Sauces","stock_qty":20,"reorder_level":8},
+ {"item_code":"inv_marinara","item_name":"Marinara Dip","uom":"L","category":"Sauces","stock_qty":5,"reorder_level":3},
+ {"item_code":"inv_choc_syrup","item_name":"Chocolate Syrup","uom":"L","category":"Desserts","stock_qty":3,"reorder_level":2},
+ {"item_code":"inv_soda_syrup","item_name":"Soda Syrup (Cola/Lemon-Lime/Root Beer)","uom":"L","category":"Beverages","stock_qty":16,"reorder_level":6},
+ {"item_code":"inv_tea_mix","item_name":"Iced Tea Mix","uom":"kg","category":"Beverages","stock_qty":5,"reorder_level":3},
+ {"item_code":"inv_cupcake_mix","item_name":"Cupcake Mix","uom":"kg","category":"Desserts","stock_qty":7,"reorder_level":3},
+ {"item_code":"inv_boxes","item_name":"Pizza Boxes","uom":"pcs","category":"Packaging","stock_qty":150,"reorder_level":50}
+]
+</script>
+
+<script src="config.js?v=20261219"></script>
+<script>
+/* ---------- Server API (through Kong). Relative URLs work when the page is served by the web container. ---------- */
+const API=(()=>{
+  const base=(location.protocol==='file:'||location.port==='5500')?'http://localhost:4000':'';
+  let skew=0;
+  async function j(method,path,body){
+    const r=await fetch(base+'/api/v1'+path,{method,cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined});
+    const d=r.headers.get('Date'); if(d){const t=new Date(d).getTime(); if(t) skew=t-Date.now();}
+    if(!r.ok){const e=new Error('HTTP '+r.status); try{e.body=await r.json();}catch(_){} throw e;}
+    return r.status===204?null:r.json();
+  }
+  return {base,get:p=>j('GET',p),post:(p,b)=>j('POST',p,b),put:(p,b)=>j('PUT',p,b),patch:(p,b)=>j('PATCH',p,b),del:p=>j('DELETE',p),now:()=>Date.now()+skew};
+})();
+function setNet(ok,msg){const el=document.getElementById('net'); if(!el) return; el.hidden=ok; if(!ok) el.textContent=msg||'Can\u2019t reach the server. Retrying\u2026';}
+function applyTheme(t){ document.documentElement.setAttribute('data-theme',t); const b=document.getElementById('themeBtn'); if(b){ b.textContent=t==='light'?'☀️':'🌙'; b.setAttribute('aria-label','Switch to '+(t==='light'?'dark':'light')+' mode'); } }
+let theme='dark'; try{ theme=localStorage.getItem('fazbear_theme')||'dark'; }catch(e){}
+document.documentElement.setAttribute('data-theme',theme); // apply immediately; button text/label sync happens once $ exists, below
+
+const OPEN_HOUR=9, CLOSE_HOUR=22; // chart range (hours in 24h time); orders outside it widen the chart
+
+const $=id=>document.getElementById(id);
+let menu=JSON.parse($('menu-data').textContent), inv0=JSON.parse($('inv-data').textContent);
+const peso=n=>'₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fix=s=>String(s).replace(/'/g,'’');
+let ORDERS=[],AV={},INV=inv0.slice(),RESTOCKS=[],EMPLOYEES=[];
+
+
+const hr12=h=>(h%12||12)+(h<12?'a':'p');
+const isToday=d=>new Date(d).toDateString()===new Date().toDateString();
+
+/* ---------- Sales ---------- */
+function renderSales(){
+  const today=ORDERS.filter(o=>isToday(o.created));
+  const paid=today.filter(o=>o.payment&&o.payment.paid);
+  const rev=paid.reduce((s,o)=>s+o.total,0);
+  $('mRev').textContent=peso(rev);
+  $('mOrd').textContent=today.length;
+  $('mOrdSub').textContent=(today.length-paid.length)+' unpaid · '+today.filter(o=>o.status==='preparing').length+' preparing';
+  $('mAvg').textContent=peso(paid.length?rev/paid.length:0);
+  $('mVat').textContent=peso(paid.reduce((s,o)=>s+(o.tax||0),0));
+  renderLiveOrders(today);
+
+  // peak hours
+  const counts={}; today.forEach(o=>{const h=new Date(o.created).getHours();counts[h]=(counts[h]||0)+1;});
+  const hs=Object.keys(counts).map(Number);
+  const lo=Math.min(OPEN_HOUR,...hs), hi=Math.max(CLOSE_HOUR,...hs);
+  const hours=[]; for(let h=lo;h<=hi;h++) hours.push(h);
+  const max=Math.max(1,...hours.map(h=>counts[h]||0));
+  const peak=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+  $('chart').innerHTML=hours.map(h=>{const c=counts[h]||0;return `<div class="bar${peak&&+peak[0]===h?' peak':''}" title="${hr12(h)}: ${c} orders"><em>${c||''}</em><i style="height:${c/max*100}%"></i></div>`;}).join('');
+  $('axis').innerHTML=hours.map(h=>`<span>${hr12(h)}</span>`).join('');
+  $('peakNote').textContent=peak?`Busiest hour: ${hr12(+peak[0])} with ${peak[1]} order${peak[1]>1?'s':''}.`:'No orders yet today. Place some from the kiosk or load sample orders below.';
+
+  // top sellers
+  const qty={}; today.forEach(o=>o.items.forEach(i=>{qty[i.item_name]=(qty[i.item_name]||0)+i.qty;}));
+  const top=Object.entries(qty).sort((a,b)=>b[1]-a[1]).slice(0,5), tm=top.length?top[0][1]:1;
+  $('top5').innerHTML=top.length?top.map(([n,q],k)=>`<li><span class="r">${k+1}</span><div>${esc(fix(n))}<div class="t"><i style="width:${q/tm*100}%"></i></div></div><b>${q}</b></li>`).join(''):'<li style="grid-template-columns:1fr;color:var(--muted)">No sales yet today.</li>';
+}
+
+/* ---------- Menu availability ---------- */
+function renderLiveOrders(today){
+  const rows=today.slice().sort((a,b)=>new Date(b.created)-new Date(a.created)).slice(0,25);
+  $('liveOrders').innerHTML = rows.length ? rows.map(o=>`<tr>
+      <td>#${String(o.order_no).padStart(3,'0')}</td>
+      <td>${esc(o.order_type||(o.source==='kiosk'?'Kiosk':'—'))}</td>
+      <td>${o.items.reduce((s,i)=>s+i.qty,0)}</td>
+      <td>${peso(o.total)}</td>
+      <td><span class="pill ${esc(o.status)}">${esc(o.status)}</span></td>
+      <td>${new Date(o.created).toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'})}</td>
+    </tr>`).join('') : '<tr><td colspan="6" style="color:var(--muted)">No orders yet today.</td></tr>';
+}
+function renderMenu(){
+  const av=AV;
+  $('menu').innerHTML=menu.map(i=>{const on=av[i.item_code]!==false;return `<div class="mi${on?'':' off'}">
+    ${i.image?`<img class="thumb" src="${esc(i.image)}" alt="" onerror="this.remove()">`:''}
+    <span class="info">${esc(fix(i.item_name))}<small>${esc(i.item_group)} · ${peso(i.selling_price_in_php)}</small></span>
+    <span class="st">${on?'In stock':'Sold out'}</span>
+    <label class="sw"><input type="checkbox" role="switch" data-av="${esc(i.item_code)}" ${on?'checked':''} aria-label="${esc(fix(i.item_name))} in stock"><span></span></label></div>`;}).join('');
+}
+function toast(text){ const t=$('toast'); t.innerHTML='<span></span><button type="button" aria-label="Close notification">×</button>'; t.firstChild.textContent=text; t.lastChild.onclick=()=>t.classList.remove('show'); t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),6000); }
+$('menu').addEventListener('change',async e=>{
+  const c=e.target.dataset.av; if(!c) return;
+  const checked=e.target.checked;
+  try{ await API.put('/availability/'+encodeURIComponent(c),{available:checked}); sigM=''; sync(); }
+  catch(err){
+    console.warn('Server unreachable, applying locally:', err);
+    checked ? delete AV[c] : AV[c]=false; sigM=''; renderMenu();
+    toast('Saved locally \u2014 server unreachable');
+  }
+});
+
+/* ---------- Z-read ---------- */
+function renderZ(){
+  const paid=ORDERS.filter(o=>o.payment&&o.status!=='cancelled'&&!o.sample);
+  const by={Cash:[0,0],GCash:[0,0],PayPal:[0,0]}, top={};
+  let rev=0; for(const o of paid){ rev+=o.total; const b=by[o.payment.method]; if(b){ b[0]++; b[1]+=o.total; } for(const i of o.items) top[i.item_name]=(top[i.item_name]||0)+i.qty; }
+  const t3=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,3), voided=ORDERS.filter(o=>o.status==='cancelled'&&!o.sample).length;
+  $('zread').innerHTML=`<div>Total orders today<b>${paid.length}</b><small>${voided} voided</small></div><div>Total revenue<b>${peso(rev)}</b></div>
+    <div>Payment methods<ul>${Object.entries(by).map(([k,v])=>`<li>${k}: <strong>${v[0]}</strong> orders · ${peso(v[1])}</li>`).join('')}</ul></div>
+    <div>Top 3 items<ol>${t3.map(([n,q])=>`<li>${esc(fix(n))} (${q})</li>`).join('')||'<li>No sales yet</li>'}</ol></div>`;
+}
+/* ---------- Live node health ---------- */
+const NODES=[['ERPNext','erp'],['Kong CE','kong'],['Kiosk','kiosk'],['POS','pos'],['KDS','kds'],['Monitor','monitor'],['Employee Portal','portal']];
+let healthBusy=false;
+async function healthJson(){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),5000);
+  try{ const r=await fetch('/api/v1/health',{cache:'no-store',signal:c.signal}); if(!r.ok) return null; return await r.json(); }
+  catch(e){ return null; } finally { clearTimeout(t); }
+}
+async function checkHealth(){
+  if(healthBusy) return; healthBusy=true;
+  try{
+    const cfg=window.NODES||{}; const targets={};
+    for(const [n,k] of NODES){ if(k!=='erp' && cfg[k] && !/REPLACE/.test(cfg[k])) targets[k]=cfg[k]; }
+    const [h,probed]=await Promise.all([healthJson(), API.post('/health/probe',{targets}).catch(()=>null)]);
+    const res=NODES.map(([n,k])=>{
+      if(k==='erp') return h?(h.erpnext_enabled?h.erpnext:null):false;
+      if(!cfg[k]||/REPLACE/.test(cfg[k])) return null;
+      return !!(probed&&probed[k]);
+    });
+    $('health').innerHTML=NODES.map(([n],i)=>{ const r=res[i]; return `<span class="hb ${r===null?'':r?'on':'off'}"><i></i>${n} <small>${r===null?'NOT SET':r?'ONLINE':'OFFLINE'}</small></span>`; }).join('');
+  } finally { healthBusy=false; }
+}
+checkHealth(); setInterval(checkHealth,8000);
+
+/* ---------- Inventory ---------- */
+function renderInv(){
+  const rows=INV.map(i=>({...i}));
+  const lowN=rows.filter(i=>i.stock_qty<=i.reorder_level).length;
+  $('mLow').textContent=lowN; $('mLowCard').classList.toggle('warn',lowN>0);
+  rows.sort((a,b)=>(a.stock_qty/a.reorder_level)-(b.stock_qty/b.reorder_level));
+  $('inv').innerHTML=rows.map(i=>{
+    const low=i.stock_qty<=i.reorder_level, near=!low&&i.stock_qty<=i.reorder_level*1.5;
+    const pending=RESTOCKS.some(r=>r.item_code===i.item_code&&r.status==='requested');
+    return `<tr class="${low?'low':''}"><td>${esc(fix(i.item_name))}</td><td>${esc(i.category)}</td>
+      <td><input class="stk" type="number" min="0" step="any" value="${i.stock_qty}" data-stk="${esc(i.item_code)}" aria-label="Stock for ${esc(fix(i.item_name))}"> ${esc(i.uom)}</td>
+      <td>${i.reorder_level} ${esc(i.uom)}</td>
+      <td><span class="badge ${low?'low':near?'near':'ok'}">${low?'Reorder now':near?'Running low':'OK'}</span>
+      ${low?`<button class="quick-order" data-quick="${esc(i.item_code)}">⚡ Instant Restock</button>`:''}</td></tr>`;}).join('');
+}
+$('inv').addEventListener('change',async e=>{
+  const c=e.target.dataset.stk; if(!c) return;
+  const qty=Math.max(0,parseFloat(e.target.value)||0);
+  try{ await API.put('/inventory/'+encodeURIComponent(c),{stock_qty:qty}); sigI=''; e.target.blur(); sync(); }
+  catch(err){
+    console.warn('Server unreachable, applying locally:', err);
+    const row=INV.find(i=>i.item_code===c); if(row) row.stock_qty=qty;
+    e.target.blur(); renderInv(); toast('Saved locally \u2014 server unreachable');
+  }
+});
+
+/* ---------- Server sync ---------- */
+let sigM='',sigI='',sigR='',sigE='',menuLoaded=false;
+async function sync(){
+  try{
+    const since=new Date(); since.setHours(0,0,0,0);
+    const [o,a,inv,rs,emp]=await Promise.all([API.get('/orders?since='+encodeURIComponent(since.toISOString())),API.get('/availability'),API.get('/inventory'),API.get('/restocks'),API.get('/employees')]);
+    if(!menuLoaded){ const m=await API.get('/menu'); if(m.length){ menu=m; sigM=''; } menuLoaded=true; }
+    setNet(true); ORDERS=o; renderSales(); renderZ();
+    const sa=JSON.stringify(a)+menu.length;
+    if(sa!==sigM){ sigM=sa; AV=a; renderMenu(); }
+    const editing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#inv');
+    if(inv.length&&!editing&&JSON.stringify(inv)!==sigI){ sigI=JSON.stringify(inv); INV=inv; renderInv(); }
+    if(JSON.stringify(rs)!==sigR){ sigR=JSON.stringify(rs); RESTOCKS=rs; renderRestocks(); renderInv(); }
+    const empEditing=editPay!==null||(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('#empForm input,#empForm select'));
+    if(!empEditing&&JSON.stringify(emp)!==sigE){ sigE=JSON.stringify(emp); EMPLOYEES=emp; renderEmployees(); }
+  }catch(e){ console.warn(e); setNet(false,'Can\u2019t reach the server \u2014 showing local data. Changes you make are saved locally until it reconnects.'); }
+}
+
+/* ---------- Sample data (demo only) ---------- */
+$('sampleBtn').onclick=async()=>{
+  const weight={9:1,10:2,11:4,12:9,13:8,14:4,15:3,16:3,17:5,18:9,19:10,20:6,21:3};
+  const pool=[]; Object.entries(weight).forEach(([h,w])=>{for(let k=0;k<w;k++)pool.push(+h);});
+  const now=new Date(), list=[];
+  pool.forEach(h=>{
+    const d=new Date(); d.setHours(h,Math.floor(Math.random()*60),0,0); if(d>now) return;
+    const items=[]; for(let k=0,n=1+Math.floor(Math.random()*3);k<n;k++){const m=menu[Math.floor(Math.random()*menu.length)];items.push({item_code:m.item_code,qty:1+Math.floor(Math.random()*2)});}
+    list.push({created:d.toISOString(),items});
+  });
+  try{ await API.post('/orders/bulk',{orders:list}); sync(); toast('Sample orders added'); }
+  catch(e){
+    console.warn('Server unreachable, applying locally:', e);
+    let seq=ORDERS.reduce((m,o)=>Math.max(m,o.order_no||0),0);
+    list.forEach(s=>{
+      const items=s.items.map(l=>{const m2=menu.find(x=>x.item_code===l.item_code);return{item_code:l.item_code,item_name:m2?m2.item_name:l.item_code,qty:l.qty,rate:m2?m2.selling_price_in_php:0};});
+      const total=items.reduce((sum,i)=>sum+i.qty*i.rate,0);
+      ORDERS.push({order_no:++seq,status:'completed',created:s.created,source:'sample',sample:true,items,subtotal:total,tax:0,total,payment:{method:'Cash',paid:true,amount:total,paid_at:new Date().toISOString()}});
+    });
+    renderSales(); toast('Sample orders added locally \u2014 server unreachable');
+  }
+};
+$('clearSample').onclick=async()=>{
+  try{ await API.del('/orders?sample=1'); sync(); }
+  catch(e){ console.warn('Server unreachable, applying locally:', e); ORDERS=ORDERS.filter(o=>!o.sample); renderSales(); toast('Removed locally \u2014 server unreachable'); }
+};
+$('resetOrdersBtn').onclick=async()=>{
+  if(!confirm('This clears ALL saved orders and restarts numbering at #001. This cannot be undone. Continue?')) return;
+  try{ await API.post('/orders/reset',{}); sync(); toast('Order numbers reset'); }
+  catch(e){ console.warn('Server unreachable, applying locally:', e); ORDERS=[]; renderSales(); toast('Reset locally \u2014 server unreachable'); }
+};
+
+/* ---------- Restock requests ---------- */
+function renderRestocks(){
+  $('restocks').innerHTML = RESTOCKS.length ? RESTOCKS.map(r=>`<li>📦 ${esc(r.requested_qty)} ${esc(r.uom)} of ${esc(fix(r.item_name))}<span class="badge2">${esc(r.status)} · ${new Date(r.requested_at).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span></li>`).join('')
+    : '<li style="color:var(--muted)">No pending restock requests.</li>';
+}
+$('inv').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-quick]'); if(!b) return;
+  const code=b.dataset.quick;
+  b.disabled=true; b.textContent='Restocking…';
+  try{ await API.post('/restocks',{item_code:code}); sigR=''; sync(); toast('\ud83d\udce6 Stock added'); }
+  catch(err){
+    console.warn('Server unreachable, applying locally:', err);
+    const item=INV.find(i=>i.item_code===code);
+    if(item){
+      const qty=Math.max(1,Math.round(item.reorder_level*2-item.stock_qty))||item.reorder_level||1;
+      RESTOCKS.unshift({id:'local-'+Date.now(),item_code:item.item_code,item_name:item.item_name,requested_qty:qty,uom:item.uom,status:'requested',requested_at:new Date().toISOString()});
+      item.stock_qty = item.reorder_level*2; // simulate the restock arriving instantly, since there is no real supplier connection
+    }
+    sigR=''; renderRestocks(); renderInv();
+    toast('\ud83d\udce6 Restocked locally \u2014 server unreachable');
+  }
+});
+
+/* ---------- Employees ---------- */
+let editPay=null, selEmp=null;
+const hm=ms=>{ const m=Math.max(0,Math.round(ms/60000)); return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'; };
+const tm=iso=>iso?new Date(iso).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+function renderEmployees(){
+  $('employees').innerHTML = EMPLOYEES.length ? EMPLOYEES.map(e=>`<tr>
+    <td><strong>${esc(e.code||'')}</strong></td><td>${esc(e.name)}</td><td>${esc(e.role||'')}</td>
+    <td>${editPay===e.id?`<input id="payIn" type="number" min="0" step="0.01" value="${e.rate||0}" aria-label="New pay rate"><select id="payTy"><option${e.rate_type!=='Daily'?' selected':''}>Hourly</option><option${e.rate_type==='Daily'?' selected':''}>Daily</option></select> <button data-paysave="${e.id}">Save</button><button data-paycancel="1">Cancel</button>`
+      :`${peso(e.rate||0)} / ${e.rate_type==='Daily'?'day':'hr'} <button data-payedit="${e.id}">Edit Pay</button>`}</td>
+    <td>${e.clocked_in?`<span class="st-in">● Clocked In</span><br><small>since ${tm(e.since)}</small>`:'<span class="st-out">○ Clocked Out</span>'}</td>
+    <td><small>${esc(e.erp_sync||'—')}</small></td>
+    <td><button data-eclock="in" data-id="${e.id}" ${e.clocked_in?'disabled':''}>Time In</button><button data-eclock="out" data-id="${e.id}" ${e.clocked_in?'':'disabled'}>Time Out</button><button data-elog="${e.id}">Attendance</button><button data-edel="${e.id}" aria-label="Remove ${esc(e.name)}">Remove</button></td></tr>`).join('')
+    : '<tr><td colspan="7" style="color:var(--muted)">No employees yet. Add the first one above.</td></tr>';
+  const e=EMPLOYEES.find(x=>x.id===selEmp);
+  $('attendance').innerHTML = e ? `<h3>Attendance log: ${esc(e.name)} (${esc(e.code)})</h3>
+    <p>${e.total_hours} hours · ${e.shift_count} shifts · estimated gross ${peso(e.gross_pay)}</p>
+    <table><tr><th>Time in</th><th>Time out</th><th>Duration</th><th>Source</th></tr>${(e.shifts||[]).map(s=>`<tr><td>${tm(s.in)}</td><td>${s.out?tm(s.out):'<em>still clocked in</em>'}</td><td>${hm((s.out?Date.parse(s.out):Date.now())-Date.parse(s.in))}</td><td>${s.manual?'Admin':'Portal'}</td></tr>`).join('')||'<tr><td colspan="4">No shifts yet.</td></tr>'}</table>` : '';
+}
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('button'); if(!b) return; const d=b.dataset;
+  try{
+    if(d.payedit){ editPay=+d.payedit; renderEmployees(); }
+    else if(d.paycancel){ editPay=null; sigE=''; renderEmployees(); }
+    else if(d.paysave){ await API.patch('/employees/'+d.paysave,{rate:$('payIn').value,rate_type:$('payTy').value}); editPay=null; sigE=''; sync(); toast('Pay rate updated'); }
+    else if(d.eclock){ await API.post('/employees/'+d.id+'/clock',{action:d.eclock}); sigE=''; sync(); toast('Time '+d.eclock+' recorded'); }
+    else if(d.elog){ selEmp=+d.elog; renderEmployees(); }
+    else if(d.edel){ const e=EMPLOYEES.find(x=>x.id===+d.edel); if(e&&confirm('Remove '+e.name+' ('+e.code+')?')){ await API.del('/employees/'+d.edel); if(selEmp===+d.edel) selEmp=null; sigE=''; sync(); toast('Removed'); } }
+  }catch(err){ toast(err.body&&err.body.error==='already_clocked_in'?'Already clocked in':'Could not save. Check the connection.'); }
+});
+$('empForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+    const o=await API.post('/employees',{name:$('eName').value.trim(),role:$('eRole').value.trim(),rate:$('eRate').value,rate_type:$('eType').value,pin:$('ePin').value.trim()});
+    e.target.reset(); if(document.activeElement) document.activeElement.blur(); selEmp=o.id; EMPLOYEES=await API.get('/employees'); sigE=JSON.stringify(EMPLOYEES); renderEmployees(); toast('Added '+o.code+': '+o.name);
+  }catch(err){ toast(err.body&&err.body.error==='pin_must_be_4_digits'?'PIN must be exactly 4 digits':'Could not add employee. Check the connection.'); }
+});
+
+applyTheme(theme);
+$('themeBtn').onclick=()=>{ theme=theme==='light'?'dark':'light'; applyTheme(theme); try{ localStorage.setItem('fazbear_theme',theme); }catch(e){} };
+
+renderSales();renderMenu();renderInv();renderRestocks();renderEmployees();
+sync(); setInterval(sync,3000);
+</script>
+</body>
+</html>

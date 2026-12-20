@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="config.js?v=20261219"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Employee Portal · Freddy Fazbear's Pizzeria</title>
+<link rel="stylesheet" href="theme.css"><script src="theme.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--ink);color:var(--text);font:16px/1.5 'Segoe UI',Tahoma,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--panel);border-bottom:3px solid var(--orange)}
+header h1{margin:0 auto 0 0;font-size:1.15rem;color:var(--gold)}header img{height:40px}
+main{max-width:860px;margin:auto;padding:22px 16px 60px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+label{display:block;font-weight:700;margin:10px 0 4px}input{width:100%;padding:12px;font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+button{font:inherit;font-weight:800;padding:12px 20px;border-radius:12px;border:0;cursor:pointer;background:var(--orange);color:#fff}button.sec{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.big{font-size:1.4rem;font-weight:800}
+.in{color:#22c55e}.out{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stats div{background:var(--panel2);border-radius:12px;padding:12px}.stats b{display:block;font-size:1.4rem;color:var(--gold)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}#err{color:#f87171;font-weight:700;min-height:1.4em}[hidden]{display:none!important}
+#slip{background:#fff;color:#111;border-radius:6px;padding:20px;font-family:'Courier New',monospace;max-width:420px}#slip h3{text-align:center;margin:0 0 6px}#slip .r{display:flex;justify-content:space-between}
+@media print{body>*:not(main),main>*:not(#slipWrap){display:none!important}#slipWrap{display:block!important}body{background:#fff}#slipWrap .card{border:0;padding:0;background:#fff}}
+</style></head><body>
+<header><img src="logo.png" alt="" onerror="this.remove()"><h1>Employee Time-Clock &amp; Payslip</h1><button class="sec" id="themeBtn" aria-label="Switch theme">🌙</button></header>
+<main>
+  <section class="card" id="loginCard">
+    <h2>Sign in</h2>
+    <label for="code">Employee ID</label><input id="code" placeholder="EMP-001" autocomplete="off" autocapitalize="characters">
+    <label for="pin">PIN (if you have one)</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+    <p id="err" role="alert"></p><button id="loginBtn">Sign in</button>
+  </section>
+  <div id="app" hidden>
+    <section class="card">
+      <div class="row"><div><div class="big" id="who"></div><div id="role" class="out"></div></div><button class="sec" id="outBtn" style="margin-left:auto">Sign out</button></div>
+      <p class="big" id="status"></p>
+      <div class="row"><button id="inBtn">Clock In</button><button id="clkOut" class="sec">Clock Out</button></div>
+      <p id="msg" role="status"></p>
+    </section>
+    <section class="card"><h2>My pay (estimate)</h2><div class="stats" id="stats"></div><p><button id="slipBtn" class="sec">Payslip preview</button></p></section>
+    <section class="card"><h2>My attendance log</h2><div style="overflow-x:auto"><table><thead><tr><th>Time in</th><th>Time out</th><th>Hours</th></tr></thead><tbody id="log"></tbody></table></div></section>
+    <section class="card" id="slipWrap" hidden><h2 style="margin-top:0">Payslip preview</h2><div id="slip"></div><p><button id="printBtn">Print</button></p></section>
+  </div>
+</main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),peso=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const base=window.API_BASE; let cred=null, timer=null;
+async function call(path,body){ const r=await fetch(base+'/api/v1'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); const j=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(j.error||'error'),{code:j.error}); return j; }
+const when=i=>i?new Date(i).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+function draw(e){
+  $('loginCard').hidden=true; $('app').hidden=false; $('who').textContent=e.name+' ('+e.code+')'; $('role').textContent=e.role||'';
+  $('status').innerHTML=e.clocked_in?'<span class="in">● Clocked in since '+esc(when(e.since))+'</span>':'<span class="out">○ Clocked out</span>';
+  $('inBtn').disabled=e.clocked_in; $('clkOut').disabled=!e.clocked_in;
+  $('stats').innerHTML=`<div>Total hours<b>${e.total_hours}</b></div><div>Shifts<b>${e.shift_count}</b></div><div>Rate<b>${peso(e.rate)}/${e.rate_type==='Daily'?'day':'hr'}</b></div><div>Estimated gross<b>${peso(e.gross_pay)}</b></div>`;
+  $('log').innerHTML=(e.shifts||[]).map(s=>`<tr><td>${esc(when(s.in))}</td><td>${s.out?esc(when(s.out)):'<em>in progress</em>'}</td><td>${s.hours}</td></tr>`).join('')||'<tr><td colspan="3">No shifts yet.</td></tr>';
+  $('slip').innerHTML=`<h3>FREDDY FAZBEAR’S PIZZERIA</h3><div style="text-align:center">PAYSLIP PREVIEW</div><hr>
+    <div class="r"><span>Employee</span><span>${esc(e.name)}</span></div><div class="r"><span>ID</span><span>${esc(e.code)}</span></div><div class="r"><span>Position</span><span>${esc(e.role||'')}</span></div>
+    <div class="r"><span>Printed</span><span>${new Date().toLocaleString('en-PH')}</span></div><hr>
+    <div class="r"><span>Total hours</span><span>${e.total_hours}</span></div><div class="r"><span>Shifts</span><span>${e.shift_count}</span></div>
+    <div class="r"><span>Rate</span><span>${peso(e.rate)} / ${e.rate_type==='Daily'?'day':'hr'}</span></div><hr>
+    <div class="r"><strong>ESTIMATED GROSS</strong><strong>${peso(e.gross_pay)}</strong></div><hr><div style="text-align:center;font-size:.8em">Demo estimate only. Not an official payslip.</div>`;
+}
+async function act(path,extra){ $('err').textContent=''; $('msg').textContent='';
+  try{ const e=await call(path,{...cred,...extra}); draw(e); return e; }
+  catch(err){ const m={bad_credentials:'Wrong ID or PIN.',too_many_attempts:'Too many tries. Wait a minute.',already_clocked_in:'You are already clocked in.',not_clocked_in:'You are not clocked in.'}[err.code]||'Cannot reach the server. Try again.';
+    if(cred&&!$('app').hidden) $('msg').textContent=m; else $('err').textContent=m; } }
+$('loginBtn').onclick=async()=>{ cred={code:$('code').value.trim(),pin:$('pin').value}; const e=await act('/portal/me'); if(e){ $('pin').value=''; clearInterval(timer); timer=setInterval(()=>act('/portal/me'),15000); } else cred=null; };
+$('pin').onkeydown=$('code').onkeydown=e=>{ if(e.key==='Enter') $('loginBtn').click(); };
+$('inBtn').onclick=async()=>{ if(await act('/portal/clock',{action:'in'})) $('msg').textContent='Clocked in. Have a great shift!'; };
+$('clkOut').onclick=async()=>{ if(await act('/portal/clock',{action:'out'})) $('msg').textContent='Clocked out. See you next time!'; };
+$('outBtn').onclick=()=>{ cred=null; clearInterval(timer); $('app').hidden=true; $('loginCard').hidden=false; $('slipWrap').hidden=true; };
+$('slipBtn').onclick=()=>{ $('slipWrap').hidden=false; $('slipWrap').scrollIntoView({behavior:'smooth'}); };
+$('printBtn').onclick=()=>window.print();
+const setTheme=t=>{ document.documentElement.setAttribute('data-theme',t); $('themeBtn').textContent=t==='light'?'☀️':'🌙'; try{localStorage.setItem('fazbear_theme',t)}catch(e){} };
+let th='dark'; try{ th=localStorage.getItem('fazbear_theme')||'dark'; }catch(e){} setTheme(th);
+$('themeBtn').onclick=()=>setTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');
+</script></body></html>

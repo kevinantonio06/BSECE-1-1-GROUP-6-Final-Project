@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="config.js?v=20261219"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freddy Fazbear’s Pizzeria – Kitchen Display</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F172A;--panel:#1E293B;--panel2:#334155;--line:#334155;--gold:#F97316;--orange:#EA580C;--text:#F8FAFC;--muted:#94A3B8;
+--fresh:#10B981;--warn:#F59E0B;--late:#EF4444;
+--display:'Bungee','Arial Black',Impact,sans-serif;--body:'Nunito','Segoe UI',Tahoma,sans-serif}
+:root[data-theme="light"]{--ink:#F8FAFC;--panel:#FFFFFF;--panel2:#F1F5F9;--line:#E2E8F0;--gold:#F97316;--orange:#EA580C;--text:#0F172A;--muted:#64748B}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--panel);border-bottom:3px solid var(--gold);flex-wrap:wrap}
+.top h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1rem,2vw,1.5rem);color:var(--gold);margin-right:auto;line-height:1.1}
+.top h1 small{display:block;font-size:.75rem;letter-spacing:.2em;color:var(--orange)}
+.kiosk-logo{height:44px;width:auto;max-width:100px;object-fit:contain}
+.kiosk-logo.missing{width:44px;border:2px dashed var(--gold);border-radius:8px;font-size:.5rem;color:var(--gold);display:grid;place-items:center;text-align:center}
+.stat{background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:4px 14px;text-align:center;line-height:1.2}
+.stat b{display:block;font-family:var(--display);font-size:1.3rem}
+.stat span{font-size:.75rem;color:var(--muted)}
+.stat.late b{color:var(--late)}
+.btn{background:var(--panel2);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:0 16px;font-weight:800;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--fresh);color:var(--fresh)}
+.clock{font-family:var(--display);color:var(--muted)}
+.theme-btn{background:var(--panel2);border:2px solid var(--line);border-radius:999px;min-width:46px;min-height:46px;font-size:1.15rem;cursor:pointer}
+.items .thumb-box{width:40px;height:40px;border-radius:6px;background:var(--panel2);overflow:hidden;float:left;margin-right:8px}
+.items .thumb-box img{width:100%;height:100%;object-fit:cover;display:block}
+
+.body{display:grid;grid-template-columns:1fr 290px;min-height:0}
+.board{overflow-y:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px;align-content:start}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 20px;border:2px dashed var(--line);border-radius:14px;font-size:1.1rem}
+
+/* Ticket cards */
+.card{--s:var(--fresh);background:var(--panel);border:3px solid var(--s);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.card.warn{--s:var(--warn)}.card.late{--s:var(--late);animation:flash 1s steps(2) infinite}
+@keyframes flash{50%{box-shadow:0 0 0 4px rgba(255,74,58,.45),0 0 28px rgba(255,74,58,.55)}}
+.ch{background:var(--s);color:#120d0a;display:flex;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap}
+.ch .no{font-family:var(--display);font-size:1.6rem;line-height:1}
+.ch .ty{font-weight:800;font-size:.85rem}
+.ch .tm{margin-left:auto;font-family:var(--display);font-size:1.5rem}
+.tag{background:#120d0a;color:var(--s);border-radius:6px;padding:1px 8px;font-family:var(--display);font-size:.7rem}
+.items{list-style:none;margin:0;padding:10px 14px;flex:1}
+.items li{padding:6px 0;border-bottom:1px solid var(--line)}
+.items li:last-child{border:0}
+.items .q{font-family:var(--display);color:var(--gold);margin-right:8px}
+.items .nm{font-weight:800;font-size:1.05rem}
+.mods{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.mod{background:var(--panel2);border:1px solid var(--orange);color:var(--orange);border-radius:999px;padding:0 10px;font-size:.8rem;font-weight:800}
+.note{margin-top:4px;background:#3b2a05;border-left:4px solid var(--gold);padding:4px 8px;font-size:.9rem;font-weight:700}
+.acts{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.acts button{border:0;border-radius:10px;min-height:52px;font-weight:800;cursor:pointer;font-size:1rem}
+.acts .rush{flex:0 0 38%;background:var(--panel2);border:2px solid var(--line)}
+.acts .rush[aria-pressed="true"]{border-color:var(--late);color:var(--late)}
+.acts .done{flex:1;background:var(--fresh);color:#06210f}
+
+/* Prep sidebar */
+.side{background:var(--panel);border-left:3px solid var(--line);overflow-y:auto;padding:14px}
+.side h2{margin:0 0 4px;font-family:var(--display);font-weight:400;font-size:1rem;color:var(--gold)}
+.side p{margin:0 0 10px;color:var(--muted);font-size:.8rem}
+.cat{--c:#999;margin:0 0 12px}
+.cat h3{margin:0 0 6px;display:inline-block;background:var(--c);color:#120d0a;border-radius:6px;padding:1px 10px;font-size:.78rem;font-weight:800}
+.inv{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-left:4px solid var(--c);background:var(--panel2);border-radius:0 8px 8px 0;margin-bottom:4px;font-size:.88rem}
+.inv.low{outline:2px solid var(--late)}.inv.low .qt{color:var(--late)}
+.qt{font-weight:800;white-space:nowrap}
+
+/* Ready strip */
+.ready{background:var(--panel);border-top:3px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:10px;overflow-x:auto;min-height:62px}
+.ready b{font-family:var(--display);color:var(--gold);font-size:.85rem;white-space:nowrap}
+.rchip{display:flex;align-items:center;gap:8px;background:var(--panel2);border:2px solid var(--fresh);border-radius:12px;padding:2px 4px 2px 12px;white-space:nowrap}
+.rchip span{font-family:var(--display)}
+.rchip button{background:var(--fresh);color:#06210f;border:0;border-radius:8px;min-height:40px;padding:0 12px;font-weight:800;cursor:pointer}
+
+@media(max-width:860px){.body{grid-template-columns:1fr;grid-template-rows:1fr auto}.side{max-height:30vh;border-left:0;border-top:3px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){.card.late{animation:none;box-shadow:0 0 0 4px rgba(255,74,58,.5)}}
+.net{position:fixed;top:0;left:0;right:0;z-index:25;background:#EF4444;color:#150f0b;font-weight:800;text-align:center;padding:6px 10px}.net[hidden]{display:none}
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<style>
+body{grid-template-rows:auto minmax(0,1fr) auto}
+.body{min-height:0;overflow:hidden}.board{min-height:0;height:100%;overflow-y:auto;grid-auto-rows:max-content;padding-bottom:40px;overscroll-behavior:contain}.side{min-height:0}
+@media(max-width:800px){.body{overflow-y:auto}.board{height:auto}}
+</style>
+</head>
+<body>
+<div class="net" id="net" hidden>Can’t reach the server. Retrying…</div>
+
+<header class="top">
+  <h1>FREDDY FAZBEAR’S PIZZERIA<small>KITCHEN</small></h1>
+  <img src="logo.png" alt="Logo" class="kiosk-logo" onerror="this.classList.add('missing')">
+  <div class="stat"><b id="sCount">0</b><span>Open</span></div>
+  <div class="stat late"><b id="sLate">0</b><span>Delayed</span></div>
+  <button class="btn" id="soundBtn" aria-pressed="false">🔔 Sound off</button>
+  <button class="theme-btn" id="themeBtn" aria-label="Switch to light mode" title="Switch theme">🌙</button>
+  <div class="clock" id="clock"></div>
+</header>
+
+<div class="body">
+  <main class="board" id="board" aria-label="Order tickets"></main>
+  <aside class="side" aria-label="Prep inventory">
+    <h2>Prep stock</h2>
+    <p>Colored by ingredient category. Red outline = at or below reorder level.</p>
+    <div id="inv"></div>
+  </aside>
+</div>
+
+<footer class="ready" id="ready" aria-label="Ready for pickup"></footer>
+
+<!-- SAMPLE inventory so the sidebar has content. Replace with the contents of data/inventory_items.json (map field names in INV below). -->
+<script type="application/json" id="inv-data">
+[
+ {"item_code":"inv_pizza_dough","item_name":"Pizza Dough Balls","uom":"pcs","category":"Dough & Bakery","stock_qty":120,"reorder_level":40},
+ {"item_code":"inv_garlic_dough","item_name":"Garlic Bread Dough","uom":"kg","category":"Dough & Bakery","stock_qty":12,"reorder_level":5},
+ {"item_code":"inv_mozzarella","item_name":"Mozzarella Cheese","uom":"kg","category":"Dairy","stock_qty":18,"reorder_level":8},
+ {"item_code":"inv_cheddar_sauce","item_name":"Cheddar Cheese Sauce","uom":"L","category":"Dairy","stock_qty":6,"reorder_level":4},
+ {"item_code":"inv_butter","item_name":"Butter","uom":"kg","category":"Dairy","stock_qty":4,"reorder_level":2},
+ {"item_code":"inv_soft_serve","item_name":"Vanilla Soft Serve Mix","uom":"L","category":"Desserts","stock_qty":14,"reorder_level":6},
+ {"item_code":"inv_pepperoni","item_name":"Pepperoni","uom":"kg","category":"Meat","stock_qty":9,"reorder_level":5},
+ {"item_code":"inv_sausage","item_name":"Italian Sausage","uom":"kg","category":"Meat","stock_qty":3,"reorder_level":5},
+ {"item_code":"inv_beef","item_name":"Ground Beef","uom":"kg","category":"Meat","stock_qty":7,"reorder_level":4},
+ {"item_code":"inv_wings","item_name":"Chicken Wings","uom":"pcs","category":"Meat","stock_qty":90,"reorder_level":60},
+ {"item_code":"inv_peppers","item_name":"Bell Peppers","uom":"kg","category":"Produce","stock_qty":5,"reorder_level":3},
+ {"item_code":"inv_onions","item_name":"Onions","uom":"kg","category":"Produce","stock_qty":8,"reorder_level":4},
+ {"item_code":"inv_mushrooms","item_name":"Mushrooms","uom":"kg","category":"Produce","stock_qty":2,"reorder_level":3},
+ {"item_code":"inv_olives","item_name":"Black Olives","uom":"kg","category":"Produce","stock_qty":3,"reorder_level":2},
+ {"item_code":"inv_potatoes","item_name":"Potatoes (for fries)","uom":"kg","category":"Produce","stock_qty":25,"reorder_level":10},
+ {"item_code":"inv_tomato_sauce","item_name":"Tomato Pizza Sauce","uom":"L","category":"Sauces","stock_qty":20,"reorder_level":8},
+ {"item_code":"inv_marinara","item_name":"Marinara Dip","uom":"L","category":"Sauces","stock_qty":5,"reorder_level":3},
+ {"item_code":"inv_choc_syrup","item_name":"Chocolate Syrup","uom":"L","category":"Desserts","stock_qty":3,"reorder_level":2},
+ {"item_code":"inv_soda_syrup","item_name":"Soda Syrup (Cola/Lemon-Lime/Root Beer)","uom":"L","category":"Beverages","stock_qty":16,"reorder_level":6},
+ {"item_code":"inv_tea_mix","item_name":"Iced Tea Mix","uom":"kg","category":"Beverages","stock_qty":5,"reorder_level":3},
+ {"item_code":"inv_cupcake_mix","item_name":"Cupcake Mix","uom":"kg","category":"Desserts","stock_qty":7,"reorder_level":3},
+ {"item_code":"inv_boxes","item_name":"Pizza Boxes","uom":"pcs","category":"Packaging","stock_qty":150,"reorder_level":50}
+]
+</script>
+
+<script>
+/* ---------- Server API (through Kong). Relative URLs work when the page is served by the web container. ---------- */
+const API=(()=>{
+  const base=window.API_BASE;
+  let skew=0;
+  async function j(method,path,body){
+    const r=await fetch(base+'/api/v1'+path,{method,cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined});
+    const d=r.headers.get('Date'); if(d){const t=new Date(d).getTime(); if(t) skew=t-Date.now();}
+    if(!r.ok){const e=new Error('HTTP '+r.status); try{e.body=await r.json();}catch(_){} throw e;}
+    return r.status===204?null:r.json();
+  }
+  return {base,get:p=>j('GET',p),post:(p,b)=>j('POST',p,b),put:(p,b)=>j('PUT',p,b),patch:(p,b)=>j('PATCH',p,b),del:p=>j('DELETE',p),now:()=>Date.now()+skew};
+})();
+function setNet(ok,msg){const el=document.getElementById('net'); if(!el) return; el.hidden=ok; if(!ok) el.textContent=msg||'Can\u2019t reach the server. Retrying\u2026';}
+function applyTheme(t){ document.documentElement.setAttribute('data-theme',t); $('themeBtn').textContent=t==='light'?'☀️':'🌙'; $('themeBtn').setAttribute('aria-label','Switch to '+(t==='light'?'dark':'light')+' mode'); }
+let theme='dark'; try{ theme=localStorage.getItem('fazbear_theme')||'dark'; }catch(e){}
+
+/* ---------- Config ---------- */
+const WARN_MIN=5, LATE_MIN=10;     // minutes: green < 5, amber 5–10, red/flashing 10+
+const CAT_COLORS={'Dough & Bakery':'#e8b86b','Dairy':'#7ec8ff','Meat':'#ff7d6b','Produce':'#6fd37a','Sauces':'#ff9f43','Beverages':'#4cc3d9','Desserts':'#ff9fcb','Packaging':'#b9a8ff'};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fix=s=>String(s).replace(/'/g,'’');
+const pad=n=>'#'+String(n).padStart(3,'0');
+let orders=[],firstSync=true;
+const getOrders=()=>orders;
+async function sync(){
+  try{ orders=await API.get('/orders?active=1'); setNet(true); }catch(e){ setNet(false); return; }
+  if(firstSync){ orders.forEach(o=>known.add(o.order_no)); firstSync=false; } // orders already there on load don't chime
+  render();
+}
+async function update(no,patch){
+  try{ await API.patch('/orders/'+no,patch); }catch(e){ console.error(e); setNet(false,'That change didn\u2019t save. Retrying\u2026'); }
+  sync();
+}
+
+const ageMin=o=>(API.now()-new Date(o.created).getTime())/60000;
+const state=o=>{const m=ageMin(o);return m>=LATE_MIN?'late':m>=WARN_MIN?'warn':'fresh';};
+const prio=o=>o.rush?2:(state(o)==='late'?1:0);
+const mmss=o=>{const s=Math.max(0,Math.floor(ageMin(o)*60));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+
+/* ---------- Sound ---------- */
+let actx,soundOn=false;
+function chime(){
+  if(!soundOn) return;
+  try{
+    const t=actx.currentTime;
+    [[880,0],[1175,.16]].forEach(([f,d])=>{
+      const o=actx.createOscillator(),g=actx.createGain();
+      o.type='triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.3,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.35);
+      o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.4);
+    });
+  }catch(e){}
+}
+$('soundBtn').onclick=()=>{
+  soundOn=!soundOn;
+  if(soundOn){actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();}
+  $('soundBtn').setAttribute('aria-pressed',soundOn);
+  $('soundBtn').textContent=soundOn?'🔔 Sound on':'🔔 Sound off';
+  chime();
+};
+
+let muted=false; const prevSnd=$('soundBtn').onclick; $('soundBtn').onclick=e=>{ prevSnd(e); muted=!soundOn; };
+const unlockSnd=e=>{ if(e.target.closest&&e.target.closest('#soundBtn')) return; if(!soundOn&&!muted) $('soundBtn').click(); document.removeEventListener('pointerdown',unlockSnd); };
+document.addEventListener('pointerdown',unlockSnd); // first tap anywhere turns the new-order chime on
+/* ---------- Board ---------- */
+let sig='',firstRender=true;const known=new Set();
+const tbl=o=>o.order_type==='Dine-in'&&(o.tables||[]).length?('Table'+(o.tables.length>1?'s ':' ')+o.tables.join(' + ')+(o.tables.length>1?' (Combined)':'')):'';
+
+function card(o){
+  const st=state(o),tags=[o.rush?'<span class="tag">RUSH</span>':'',st==='late'?'<span class="tag">DELAYED</span>':''].join('');
+  const items=o.items.map(i=>`<li><span class="thumb-box">${i.image?`<img src="${esc(i.image)}" alt="" onerror="this.style.display='none'">`:''}</span><span class="q">${i.qty}×</span><span class="nm">${esc(fix(i.item_name))}</span>
+    ${(i.mods&&i.mods.length)?`<div class="mods">${i.mods.map(m=>`<span class="mod">${esc(m)}</span>`).join('')}</div>`:''}
+    ${i.note?`<div class="note">${esc(i.note)}</div>`:''}</li>`).join('');
+  return `<article class="card ${st}" data-no="${o.order_no}">
+    <div class="ch"><span class="no">${pad(o.order_no)}</span><span class="ty">${esc(o.order_type||(o.source==='kiosk'?'Kiosk':''))}${tbl(o)?' · '+esc(tbl(o)):''}</span>${tags}<span class="tm" data-t="${o.order_no}">${mmss(o)}</span></div>
+    <ul class="items">${items}</ul>
+    <div class="acts"><button class="rush" data-rush="${o.order_no}" aria-pressed="${!!o.rush}">${o.rush?'Unrush':'Rush'}</button><button class="done" data-ready="${o.order_no}">Bump</button></div>
+  </article>`;
+}
+function render(){
+  const all=getOrders();
+  const open=all.filter(o=>o.status==='preparing').sort((a,b)=>prio(b)-prio(a)||new Date(a.created)-new Date(b.created));
+  const ready=all.filter(o=>o.status==='ready');
+  // new-order chime
+  let fresh=false; for(const o of all){ if(!known.has(o.order_no)){ known.add(o.order_no); if(o.status==='preparing') fresh=true; } }
+  if(fresh&&!firstRender) chime(); firstRender=false;
+  const s=open.map(o=>o.order_no+state(o)+(o.rush?1:0)+tbl(o)).join(',')+'|'+ready.map(o=>o.order_no).join(',');
+  if(s!==sig){
+    sig=s;
+    $('board').innerHTML=open.length?open.map(card).join(''):'<div class="empty">No open orders. Enjoy the quiet while it lasts.</div>';
+    $('ready').innerHTML='<b>READY FOR PICKUP</b>'+(ready.length?ready.map(o=>`<div class="rchip"><span>${pad(o.order_no)}</span><button data-picked="${o.order_no}">Picked up</button></div>`).join(''):'<span style="color:var(--muted)">None waiting</span>');
+  }
+  $('sCount').textContent=open.length;
+  $('sLate').textContent=open.filter(o=>state(o)==='late').length;
+}
+function tick(){
+  document.querySelectorAll('[data-t]').forEach(el=>{const o=getOrders().find(x=>x.order_no===+el.dataset.t);if(o)el.textContent=mmss(o);});
+  $('clock').textContent=new Date().toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'});
+  render();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(d.ready) update(+d.ready,{status:'ready'});
+  else if(d.rush){ const o=orders.find(x=>x.order_no===+d.rush); update(+d.rush,{rush:!(o&&o.rush)}); }
+  else if(d.picked) update(+d.picked,{status:'completed'});
+});
+
+/* ---------- Prep sidebar ---------- */
+let invData=JSON.parse($('inv-data').textContent); // embedded sample, used until the server answers
+async function loadInv(){ try{ const l=await API.get('/inventory'); if(l.length) invData=l; }catch(e){} renderInv(); }
+function renderInv(){
+  const groups={}; invData.forEach(i=>(groups[i.category]=groups[i.category]||[]).push(i));
+  $('inv').innerHTML=Object.entries(groups).map(([c,list])=>`<div class="cat" style="--c:${CAT_COLORS[c]||'#999'}"><h3>${esc(c)}</h3>${
+    list.map(i=>`<div class="inv${i.stock_qty<=i.reorder_level?' low':''}"><span>${esc(fix(i.item_name))}</span><span class="qt">${i.stock_qty} ${esc(i.uom)}</span></div>`).join('')}</div>`).join('');
+}
+
+applyTheme(theme);
+$('themeBtn').onclick=()=>{ theme=theme==='light'?'dark':'light'; applyTheme(theme); try{ localStorage.setItem('fazbear_theme',theme); }catch(e){} };
+
+renderInv(); loadInv(); sync(); tick();
+setInterval(sync,1500); setInterval(tick,1000); setInterval(loadInv,15000);
+</script>
+</body>
+</html>

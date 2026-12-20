@@ -1,0 +1,25 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: restaurant-api
+    # Device 1 (backend). Change this one line if its Tailscale IP changes.
+    url: http://100.105.53.114:4000
+    routes:
+      - name: api-v1
+        paths:
+          - /api/v1
+        strip_path: false
+
+plugins:
+  - name: cors
+    config:
+      origins:
+        # Pages on this laptop, and pages on any Tailscale address (100.64-127.x.x) on port 3000.
+        - "http://localhost:3000"
+        - "http://127.0.0.1:3000"
+        - 'http://100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+:3000'
+      methods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+      headers: [Accept, Content-Type, Authorization]
+      exposed_headers: [Date]
+      max_age: 3600

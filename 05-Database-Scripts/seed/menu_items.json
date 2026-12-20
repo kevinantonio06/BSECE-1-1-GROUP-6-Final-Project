@@ -1,0 +1,90 @@
+[
+ {
+  "item_code": "item_classic_cheese_pizza",
+  "item_name": "Classic Cheese Pizza",
+  "item_group": "pizza",
+  "selling_price_in_php": 350,
+  "item_description": "Traditional mozzarella cheese and tomato sauce base.",
+  "image": "assets/item_classic_cheese_pizza.jpg"
+ },
+ {
+  "item_code": "item_fazbear_pepperoni_supreme",
+  "item_name": "Fazbear Pepperoni Supreme",
+  "item_group": "pizza",
+  "selling_price_in_php": 420,
+  "item_description": "Loaded pepperoni slices with extra melted mozzarella.",
+  "image": "assets/item_fazbear_pepperoni_supreme.jpg"
+ },
+ {
+  "item_code": "item_foxys_pirate_sausage_pizza",
+  "item_name": "Foxy's Pirate Sausage Pizza",
+  "item_group": "pizza",
+  "selling_price_in_php": 450,
+  "item_description": "Italian sausage ground beef and spicy pepperoni.",
+  "image": "assets/item_foxys_pirate_sausage_pizza.jpg"
+ },
+ {
+  "item_code": "item_chicas_veggie_delight",
+  "item_name": "Chica's Veggie Delight",
+  "item_group": "pizza",
+  "selling_price_in_php": 380,
+  "item_description": "Bell peppers onions mushrooms and black olives.",
+  "image": "assets/item_chicas_veggie_delight.jpg"
+ },
+ {
+  "item_code": "item_bonnies_garlic_breadsticks",
+  "item_name": "Bonnie's Garlic Breadsticks",
+  "item_group": "sides",
+  "selling_price_in_php": 125,
+  "item_description": "Warm garlic breadsticks served with marinara dip.",
+  "image": "assets/item_bonnies_garlic_breadsticks.jpg"
+ },
+ {
+  "item_code": "item_fazbear_cheesy_fries",
+  "item_name": "Fazbear Cheesy Fries",
+  "item_group": "sides",
+  "selling_price_in_php": 125,
+  "item_description": "Crisp fries topped with warm cheddar cheese sauce.",
+  "image": "assets/item_fazbear_cheesy_fries.jpg"
+ },
+ {
+  "item_code": "item_golden_chicken_wings",
+  "item_name": "Golden Chicken Wings",
+  "item_group": "sides",
+  "selling_price_in_php": 250,
+  "item_description": "6 pieces of crispy fried chicken wings.",
+  "image": "assets/item_golden_chicken_wings.jpg"
+ },
+ {
+  "item_code": "item_faz_soda_large",
+  "item_name": "Faz-Soda (Large)",
+  "item_group": "beverages",
+  "selling_price_in_php": 80,
+  "item_description": "Fountain soda choice of Cola Lemon-Lime or Root Beer.",
+  "image": "assets/item_faz_soda_large.jpg"
+ },
+ {
+  "item_code": "item_cupcake_iced_tea",
+  "item_name": "Cupcake Iced Tea",
+  "item_group": "beverages",
+  "selling_price_in_php": 45,
+  "item_description": "Sweetened house-brewed iced lemon tea.",
+  "image": "assets/item_cupcake_iced_tea.jpg"
+ },
+ {
+  "item_code": "item_chicas_party_cupcake",
+  "item_name": "Chica's Party Cupcake",
+  "item_group": "desserts",
+  "selling_price_in_php": 75,
+  "item_description": "Vanilla cupcake topped with pink frosting and a candle topper.",
+  "image": "assets/item_chicas_party_cupcake.jpg"
+ },
+ {
+  "item_code": "item_marionette_sundae",
+  "item_name": "Marionette Sundae",
+  "item_group": "desserts",
+  "selling_price_in_php": 100,
+  "item_description": "Vanilla soft serve with chocolate drizzle and cherry.",
+  "image": "assets/item_marionette_sundae.jpg"
+ }
+]

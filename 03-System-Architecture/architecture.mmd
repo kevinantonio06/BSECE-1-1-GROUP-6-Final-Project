@@ -1,0 +1,42 @@
+flowchart TB
+  subgraph DEV2["Device 2 - laptop-j78aqhmc - 100.118.239.37"]
+    direction TB
+    KIOSK["Customer Kiosk<br/>nginx :3000<br/>web/config.js uses location.hostname:8000"]
+    KONG["Kong CE 3.4 DB-less<br/>proxy :8000<br/>admin 127.0.0.1:8001<br/>route /api/v1 to Device 1"]
+  end
+
+  subgraph DEV3["Device 3 - johns-macbook-air - 100.83.133.63"]
+    POS["Cashier POS<br/>nginx :3000"]
+  end
+
+  subgraph DEV4["Device 4 - laptop-4fi9pue0 - 100.114.95.69"]
+    KDS["Kitchen Display System<br/>nginx :3000"]
+  end
+
+  subgraph DEV5["Device 5 - desktop-bg8kfd4 - 100.88.45.23"]
+    MON["Customer Order Monitor<br/>nginx :3000"]
+  end
+
+  subgraph DEV6["Device 6 - desktop-mi4au3c - 100.70.163.86"]
+    PORTAL["Employee Portal<br/>nginx :3000"]
+  end
+
+  subgraph DEV1["Device 1 - win10-04192025 - 100.105.53.114"]
+    ADMIN["Admin Dashboard<br/>nginx :3000"]
+    PROXY["nginx /api/ proxy"]
+    API["Restaurant API<br/>Node.js 20 :4000<br/>server.js + erpnext.js"]
+    DB[("api-data/db.json<br/>orders, availability, inventory,<br/>employees, restocks, queues")]
+  end
+
+  ERP["ERPNext REST API<br/>Items, Item Price, Bin,<br/>Sales Invoice, Stock Entry,<br/>Stock Reconciliation, HRMS Checkin"]
+
+  KIOSK -->|"http :8000 /api/v1"| KONG
+  POS -->|"http :8000 /api/v1"| KONG
+  KDS -->|"http :8000 /api/v1"| KONG
+  MON -->|"http :8000 /api/v1"| KONG
+  PORTAL -->|"http :8000 /api/v1"| KONG
+  KONG -->|"http :4000 /api/v1"| API
+  ADMIN --> PROXY
+  PROXY -->|"http :4000"| API
+  API -->|"read and atomic write"| DB
+  API -->|"https token auth"| ERP
