@@ -1,0 +1,210 @@
+﻿
+============================================================
+CMPE Group 6 - Device Evidence Capture
+Timestamp    : 2026-12-22 00:19:27
+Hostname     : LAPTOP-4FI9PUE0
+User         : James Arias
+Script folder: C:\Users\arias\Downloads\Device4-KDS-Build4.2
+Device folder: C:\Users\arias\Downloads\Device4-KDS-Build4.2\device4-kds-build4
+============================================================
+
+=== hostname ===
+LAPTOP-4FI9PUE0
+
+=== ipconfig /all ===
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : LAPTOP-4FI9PUE0
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Realtek PCIe GbE Family Controller
+   Physical Address. . . . . . . . . : 38-A7-46-BC-16-A7
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Unknown adapter Tailscale:
+
+   Connection-specific DNS Suffix  . : tailab96a8.ts.net
+   Description . . . . . . . . . . . : Tailscale Tunnel
+   Physical Address. . . . . . . . . : 
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   IPv6 Address. . . . . . . . . . . : fd7a:115c:a1e0::b73b:5f46(Preferred) 
+   Link-local IPv6 Address . . . . . : fe80::26f4:f79b:eb33:e881%6(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 100.114.95.69(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.255
+   Default Gateway . . . . . . . . . : 
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+   Connection-specific DNS Suffix Search List :
+                                       tailab96a8.ts.net
+
+Unknown adapter McAfee VPN:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : TAP-Windows Adapter V9
+   Physical Address. . . . . . . . . : 00-FF-A3-89-39-D0
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Local Area Connection* 1:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter
+   Physical Address. . . . . . . . . : F2-68-E3-AE-24-9E
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Local Area Connection* 2:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter #2
+   Physical Address. . . . . . . . . : F2-68-E3-AE-34-8E
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Wi-Fi:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : MediaTek Wi-Fi 6 MT7920 Wireless LAN Card
+   Physical Address. . . . . . . . . : F0-68-E3-AE-04-BE
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::f68c:a5b6:4c5e:5e35%13(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 192.168.1.15(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Monday, December 21, 2026 10:44:19 PM
+   Lease Expires . . . . . . . . . . : Tuesday, December 22, 2026 10:44:18 PM
+   Default Gateway . . . . . . . . . : 192.168.1.1
+   DHCP Server . . . . . . . . . . . : 192.168.1.1
+   DHCPv6 IAID . . . . . . . . . . . : 166750435
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-31-5C-E1-6C-38-A7-46-BC-16-A7
+   DNS Servers . . . . . . . . . . . : 192.168.1.1
+                                       8.8.8.8
+                                       4.4.4.4
+                                       fe80::1%13
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+=== tailscale ip -4 ===
+100.114.95.69
+
+=== tailscale status ===
+100.114.95.69   laptop-4fi9pue0    sairajames24@         windows  -                                                        
+100.88.45.23    desktop-bg8kfd4    canarejoelizajoni@    windows  -                                                        
+100.70.163.86   desktop-mi4au3c    jykhelzoleta@         windows  offline, last seen 8h ago                                
+100.83.133.63   johns-macbook-air  notjohncarlo@         macOS    -                                                        
+100.118.239.37  laptop-j78aqhmc    kevinjamesa060@       windows  active; direct 110.93.89.179:41641, tx 448296 rx 285448  
+100.105.53.114  win10-04192025     sumagaysayrolandojr@  windows  idle, tx 3485604 rx 248260                               
+
+=== systeminfo ===
+
+Host Name:                     LAPTOP-4FI9PUE0
+OS Name:                       Microsoft Windows 11 Home
+OS Version:                    10.0.26300 N/A Build 26300
+OS Manufacturer:               Microsoft Corporation
+OS Configuration:              Standalone Workstation
+OS Build Type:                 Multiprocessor Free
+Registered Owner:              ariasjoshua0215@outlook.com
+Registered Organization:       N/A
+Product ID:                    00342-22696-52185-AAOEM
+Original Install Date:         9/11/2026, 7:15:13 AM
+System Boot Time:              12/17/2026, 3:47:58 PM
+System Manufacturer:           Acer
+System Model:                  Aspire AG15-42P
+System Type:                   x64-based PC
+Processor(s):                  1 Processor(s) Installed.
+                               [01]: AMD64 Family 25 Model 80 Stepping 0 AuthenticAMD ~2000 Mhz
+BIOS Version:                  Insyde Corp. V1.10, 3/5/2026
+Windows Directory:             C:\Windows
+System Directory:              C:\Windows\system32
+Boot Device:                   \Device\HarddiskVolume1
+System Locale:                 en-us;English (United States)
+Input Locale:                  en-us;English (United States)
+Time Zone:                     (UTC+08:00) Kuala Lumpur, Singapore
+Total Physical Memory:         15,724 MB
+Available Physical Memory:     2,566 MB
+Virtual Memory: Max Size:      26,476 MB
+Virtual Memory: Available:     3,321 MB
+Virtual Memory: In Use:        23,155 MB
+Page File Location(s):         C:\pagefile.sys
+Domain:                        WORKGROUP
+Logon Server:                  \\LAPTOP-4FI9PUE0
+Hotfix(s):                     7 Hotfix(s) Installed.
+                               [01]: KB5137299
+                               [02]: KB5054156
+                               [03]: KB5095189
+                               [04]: KB5121794
+                               [05]: KB5143579
+                               [06]: KB5135565
+                               [07]: KB5132688
+Network Card(s):               4 NIC(s) Installed.
+                               [01]: MediaTek Wi-Fi 6 MT7920 Wireless LAN Card
+                                     Connection Name: Wi-Fi
+                                     DHCP Enabled:    Yes
+                                     DHCP Server:     192.168.1.1
+                                     IP address(es)
+                                     [01]: 192.168.1.15
+                                     [02]: fe80::f68c:a5b6:4c5e:5e35
+                               [02]: Realtek PCIe GbE Family Controller
+                                     Connection Name: Ethernet
+                                     Status:          Media disconnected
+                               [03]: TAP-Windows Adapter V9
+                                     Connection Name: McAfee VPN
+                                     Status:          Media disconnected
+                               [04]: Wintun Userspace Tunnel
+                                     Connection Name: Tailscale
+                                     DHCP Enabled:    No
+                                     IP address(es)
+                                     [01]: 100.114.95.69
+                                     [02]: fe80::26f4:f79b:eb33:e881
+                                     [03]: fd7a:115c:a1e0::b73b:5f46
+Virtualization-based security: Status: Running
+                               Required Security Properties:
+                                     Base Virtualization Support
+                               Available Security Properties:
+                                     Base Virtualization Support
+                                     Secure Boot
+                                     DMA Protection
+                                     UEFI Code Readonly
+                                     SMM Security Mitigations 1.0
+                                     Mode Based Execution Control
+                               Services Configured:
+                                     Hypervisor enforced Code Integrity
+                               Services Running:
+                                     Hypervisor enforced Code Integrity
+                               App Control for Business policy: Enforced
+                               App Control for Business user mode policy: Off
+                               Security Features Enabled:
+Hyper-V Requirements:          A hypervisor has been detected. Features required for Hyper-V will not be displayed.
+
+=== docker compose ps (C:\Users\arias\Downloads\Device4-KDS-Build4.2\device4-kds-build4) ===
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+
+=== docker compose logs --tail 30 ===
+
+
+=== docker ps table ===
+NAMES               STATUS                    PORTS
+device4-kds-web-1   Up 46 minutes (healthy)   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+
+=== Local UI http://localhost:3000/ ===
+HTTP 200
+
+=== API health ===
+Device 1  http://100.105.53.114:4000/api/v1/health
+{"ok":true,"now":"2026-12-21T16:19:36.469Z","menu":11,"orders":5,"api":true,"erpnext":true,"erpnext_enabled":true,"queue":5}
+
+Kong      http://100.118.239.37:8000/api/v1/health
+{"ok":true,"now":"2026-12-21T16:19:36.734Z","menu":11,"orders":5,"api":true,"erpnext":true,"erpnext_enabled":true,"queue":5}
+
+=== END OF FILE ===

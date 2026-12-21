@@ -1,0 +1,296 @@
+﻿
+============================================================
+CMPE Group 6 - Device Evidence Capture
+Timestamp    : 2026-12-22 00:22:21
+Hostname     : WIN10-04192025
+User         : LENOVO-04192025
+Script folder: C:\Users\LENOVO-04192025\Downloads\Device1-ERPNext-Admin-Build4.3
+Device folder: C:\Users\LENOVO-04192025\Downloads\Device1-ERPNext-Admin-Build4.3\device1-erpnext-admin-build4
+============================================================
+
+=== hostname ===
+WIN10-04192025
+
+=== ipconfig /all ===
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : WIN10-04192025
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+   DNS Suffix Search List. . . . . . : tailab96a8.ts.net
+
+Ethernet adapter Ethernet:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Realtek PCIe GBE Family Controller
+   Physical Address. . . . . . . . . : C8-5B-76-24-B5-73
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Unknown adapter Tailscale:
+
+   Connection-specific DNS Suffix  . : tailab96a8.ts.net
+   Description . . . . . . . . . . . : Tailscale Tunnel
+   Physical Address. . . . . . . . . : 
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   IPv6 Address. . . . . . . . . . . : fd7a:115c:a1e0::413b:3573(Preferred) 
+   Link-local IPv6 Address . . . . . : fe80::d8ff:5060:f230:9168%6(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 100.105.53.114(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.255
+   Default Gateway . . . . . . . . . : 
+   DNS Servers . . . . . . . . . . . : fec0:0:0:ffff::1%1
+                                       fec0:0:0:ffff::2%1
+                                       fec0:0:0:ffff::3%1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+   Connection-specific DNS Suffix Search List :
+                                       tailab96a8.ts.net
+
+Wireless LAN adapter Local Area Connection* 1:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter
+   Physical Address. . . . . . . . . : B8-81-98-5A-56-1E
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Local Area Connection* 10:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter #2
+   Physical Address. . . . . . . . . : BA-81-98-5A-56-1D
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Wi-Fi:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Intel(R) Dual Band Wireless-AC 3165
+   Physical Address. . . . . . . . . : B8-81-98-5A-56-1D
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::9ae0:e24:5d88:8102%8(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 192.168.100.42(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Monday, 21 December 2026 3:54:26 pm
+   Lease Expires . . . . . . . . . . : Wednesday, 23 December 2026 12:13:51 am
+   Default Gateway . . . . . . . . . : 192.168.100.1
+   DHCP Server . . . . . . . . . . . : 192.168.100.1
+   DHCPv6 IAID . . . . . . . . . . . : 95977880
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-2F-94-B0-67-C8-5B-76-24-B5-73
+   DNS Servers . . . . . . . . . . . : 192.168.100.1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Ethernet adapter Bluetooth Network Connection:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Bluetooth Device (Personal Area Network)
+   Physical Address. . . . . . . . . : B8-81-98-5A-56-21
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Ethernet adapter vEthernet (WSL):
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Hyper-V Virtual Ethernet Adapter
+   Physical Address. . . . . . . . . : 00-15-5D-42-1A-A8
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::48eb:56e7:6625:4400%44(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 172.19.32.1(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . : 
+   DHCPv6 IAID . . . . . . . . . . . : 738202973
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-2F-94-B0-67-C8-5B-76-24-B5-73
+   DNS Servers . . . . . . . . . . . : fec0:0:0:ffff::1%1
+                                       fec0:0:0:ffff::2%1
+                                       fec0:0:0:ffff::3%1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+=== tailscale ip -4 ===
+100.105.53.114
+
+=== tailscale status ===
+100.105.53.114  win10-04192025     sumagaysayrolandojr@  windows  -                                                              
+100.88.45.23    desktop-bg8kfd4    canarejoelizajoni@    windows  active; direct 112.200.206.43:15916, tx 114576 rx 622776       
+100.70.163.86   desktop-mi4au3c    jykhelzoleta@         windows  active; relay "sin"; offline, last seen 8h ago, tx 66444 rx 0  
+100.83.133.63   johns-macbook-air  notjohncarlo@         macOS    active; direct 175.158.203.51:7204, tx 304872 rx 4904228       
+100.114.95.69   laptop-4fi9pue0    sairajames24@         windows  active; relay "hkg", tx 277948 rx 3567300                      
+100.118.239.37  laptop-j78aqhmc    kevinjamesa060@       windows  active; direct 110.93.89.179:41641, tx 1324764 rx 6931164      
+
+=== systeminfo ===
+
+Host Name:                 WIN10-04192025
+OS Name:                   Microsoft Windows 10 Pro
+OS Version:                10.0.19045 N/A Build 19045
+OS Manufacturer:           Microsoft Corporation
+OS Configuration:          Standalone Workstation
+OS Build Type:             Multiprocessor Free
+Registered Owner:          LENOVO-04192025
+Registered Organization:   
+Product ID:                00331-10000-00001-AA847
+Original Install Date:     19/04/2025, 9:03:08 am
+System Boot Time:          21/12/2026, 3:51:53 pm
+System Manufacturer:       LENOVO
+System Model:              80SR
+System Type:               x64-based PC
+Processor(s):              1 Processor(s) Installed.
+                           [01]: Intel64 Family 6 Model 78 Stepping 3 GenuineIntel ~2492 Mhz
+BIOS Version:              LENOVO 0XCN42WW, 21/04/2017
+Windows Directory:         C:\Windows
+System Directory:          C:\Windows\system32
+Boot Device:               \Device\HarddiskVolume1
+System Locale:             en-us;English (United States)
+Input Locale:              en-us;English (United States)
+Time Zone:                 (UTC+08:00) Kuala Lumpur, Singapore
+Total Physical Memory:     20,386 MB
+Available Physical Memory: 7,791 MB
+Virtual Memory: Max Size:  23,458 MB
+Virtual Memory: Available: 7,627 MB
+Virtual Memory: In Use:    15,831 MB
+Page File Location(s):     C:\pagefile.sys
+Domain:                    WORKGROUP
+Logon Server:              \\WIN10-04192025
+Hotfix(s):                 23 Hotfix(s) Installed.
+                           [01]: KB5066130
+                           [02]: KB5054977
+                           [03]: KB4537759
+                           [04]: KB4557968
+                           [05]: KB4577266
+                           [06]: KB4577586
+                           [07]: KB5011048
+                           [08]: KB5015684
+                           [09]: KB5033052
+                           [10]: KB5072653
+                           [11]: KB5126256
+                           [12]: KB5071959
+                           [13]: KB5054682
+                           [14]: KB5055663
+                           [15]: KB5058526
+                           [16]: KB5059504
+                           [17]: KB5061902
+                           [18]: KB5063706
+                           [19]: KB5063261
+                           [20]: KB5063979
+                           [21]: KB5066411
+                           [22]: KB5066790
+                           [23]: KB5071982
+Network Card(s):           5 NIC(s) Installed.
+                           [01]: Intel(R) Dual Band Wireless-AC 3165
+                                 Connection Name: Wi-Fi
+                                 DHCP Enabled:    Yes
+                                 DHCP Server:     192.168.100.1
+                                 IP address(es)
+                                 [01]: 192.168.100.42
+                                 [02]: fe80::9ae0:e24:5d88:8102
+                           [02]: Realtek PCIe GBE Family Controller
+                                 Connection Name: Ethernet
+                                 Status:          Media disconnected
+                           [03]: Bluetooth Device (Personal Area Network)
+                                 Connection Name: Bluetooth Network Connection
+                                 Status:          Media disconnected
+                           [04]: Wintun Userspace Tunnel
+                                 Connection Name: Tailscale
+                                 DHCP Enabled:    No
+                                 IP address(es)
+                                 [01]: 100.105.53.114
+                                 [02]: fe80::d8ff:5060:f230:9168
+                                 [03]: fd7a:115c:a1e0::413b:3573
+                           [05]: Hyper-V Virtual Ethernet Adapter
+                                 Connection Name: vEthernet (WSL)
+                                 DHCP Enabled:    No
+                                 IP address(es)
+                                 [01]: 172.19.32.1
+                                 [02]: fe80::48eb:56e7:6625:4400
+Hyper-V Requirements:      A hypervisor has been detected. Features required for Hyper-V will not be displayed.
+
+=== docker compose ps (C:\Users\LENOVO-04192025\Downloads\Device1-ERPNext-Admin-Build4.3\device1-erpnext-admin-build4) ===
+NAME                                            IMAGE                                         COMMAND                  SERVICE          CREATED      STATUS                    PORTS
+device1-erpnext-admin-build4-restaurant-api-1   device1-erpnext-admin-build4-restaurant-api   "docker-entrypoint.sΓÇª"   restaurant-api   2 days ago   Up 51 minutes (healthy)   0.0.0.0:4000->4000/tcp, [::]:4000->4000/tcp
+device1-erpnext-admin-build4-web-1              nginx:1.27-alpine                             "/docker-entrypoint.ΓÇª"   web              2 days ago   Up 51 minutes (healthy)   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+
+=== docker compose logs --tail 30 ===
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_pizza_dough">inv_pizza_dough</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transactin
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_potatoes">inv_potatoes</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_pizza_dough">inv_pizza_dough</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transactin
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_potatoes">inv_potatoes</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_pizza_dough">inv_pizza_dough</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transactin
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_potatoes">inv_potatoes</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_pizza_dough">inv_pizza_dough</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transactin
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_potatoes">inv_potatoes</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_pizza_dough">inv_pizza_dough</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transactin
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_potatoes">inv_potatoes</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_pizza_dough">inv_pizza_dough</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transactin
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_potatoes">inv_potatoes</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a
+restaurant-api-1  | ERPNext: fetch failed
+restaurant-api-1  | ERPNext: POST /api/resource/Stock Entry -> 417 frappe.exceptions.ValidationError: Valuation Rate for the Item <a href="https://erpnext-fls-tnm.s.frappe.cloud/desk/item/inv_wings">inv_wings</a>, is required to do accounting entries for Stock Entry MAT-STE-2026-00005.<br><br>Here are the options to proceed:<li>If the item is transacting as a Zero 
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:20:54 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:20:54 +0000] "GET /api/v1/inventory HTTP/1.1" 200 2758 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:20:54 +0000] "GET /api/v1/restocks HTTP/1.1" 200 323 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:20:54 +0000] "GET /api/v1/employees HTTP/1.1" 200 537 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 127.0.0.1 - - [21/Dec/2026:16:20:57 +0000] "GET / HTTP/1.1" 200 41452 "-" "Wget" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:20:58 +0000] "POST /api/v1/health/probe HTTP/1.1" 200 89 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 127.0.0.1 - - [21/Dec/2026:16:21:13 +0000] "GET / HTTP/1.1" 200 41452 "-" "Wget" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:15 +0000] "GET / HTTP/1.1" 200 41452 "-" "curl/8.13.0" "-"
+web-1             | 127.0.0.1 - - [21/Dec/2026:16:21:28 +0000] "GET / HTTP/1.1" 200 41452 "-" "Wget" "-"
+web-1             | 127.0.0.1 - - [21/Dec/2026:16:21:44 +0000] "GET / HTTP/1.1" 200 41452 "-" "Wget" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:52 +0000] "GET /api/v1/orders?since=2026-12-21T16%3A00%3A00.000Z HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:52 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:52 +0000] "GET /api/v1/inventory HTTP/1.1" 200 2758 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:52 +0000] "GET /api/v1/restocks HTTP/1.1" 200 323 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:52 +0000] "GET /api/v1/employees HTTP/1.1" 200 537 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:53 +0000] "GET /api/v1/health HTTP/1.1" 200 135 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:57 +0000] "GET /api/v1/orders?since=2026-12-21T16%3A00%3A00.000Z HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:57 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:57 +0000] "GET /api/v1/inventory HTTP/1.1" 200 2758 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:57 +0000] "GET /api/v1/restocks HTTP/1.1" 200 323 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:57 +0000] "GET /api/v1/employees HTTP/1.1" 200 537 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:57 +0000] "GET /api/v1/orders?since=2026-12-21T16%3A00%3A00.000Z HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:57 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:57 +0000] "GET /api/v1/inventory HTTP/1.1" 200 2758 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:57 +0000] "GET /api/v1/restocks HTTP/1.1" 200 323 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:57 +0000] "GET /api/v1/employees HTTP/1.1" 200 537 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 172.18.0.1 - - [21/Dec/2026:16:21:59 +0000] "POST /api/v1/health/probe HTTP/1.1" 200 89 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" "-"
+web-1             | 127.0.0.1 - - [21/Dec/2026:16:22:00 +0000] "GET / HTTP/1.1" 200 41452 "-" "Wget" "-"
+web-1             | 127.0.0.1 - - [21/Dec/2026:16:22:16 +0000] "GET / HTTP/1.1" 200 41452 "-" "Wget" "-"
+web-1             | 127.0.0.1 - - [21/Dec/2026:16:22:32 +0000] "GET / HTTP/1.1" 200 41452 "-" "Wget" "-"
+
+=== docker ps table ===
+NAMES                                           STATUS                    PORTS
+device1-erpnext-admin-build4-web-1              Up 51 minutes (healthy)   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+device1-erpnext-admin-build4-restaurant-api-1   Up 51 minutes (healthy)   0.0.0.0:4000->4000/tcp, [::]:4000->4000/tcp
+
+=== Local UI http://localhost:3000/ ===
+HTTP 200
+
+=== API health ===
+Device 1  http://100.105.53.114:4000/api/v1/health
+{"ok":true,"now":"2026-12-21T16:22:54.028Z","menu":11,"orders":5,"api":true,"erpnext":true,"erpnext_enabled":true,"queue":5}
+
+Kong      http://100.118.239.37:8000/api/v1/health
+{"ok":true,"now":"2026-12-21T16:22:54.674Z","menu":11,"orders":5,"api":true,"erpnext":true,"erpnext_enabled":true,"queue":5}
+
+=== END OF FILE ===

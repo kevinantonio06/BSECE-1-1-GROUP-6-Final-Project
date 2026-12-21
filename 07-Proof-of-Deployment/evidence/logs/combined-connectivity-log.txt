@@ -1,0 +1,50 @@
+﻿
+============================================================
+CMPE Group 6 - Recapture Deployment Connectivity Log
+Timestamp : 2026-12-22 00:43:53
+Observer  : LAPTOP-J78AQHMC (user KevinPC)
+============================================================
+
+=== Observer Tailscale address and status ===
+tailscale ip -4: 100.118.239.37
+100.118.239.37  laptop-j78aqhmc    kevinjamesa060@       windows  -                                                           
+100.88.45.23    desktop-bg8kfd4    canarejoelizajoni@    windows  active; direct 112.200.206.43:15916, tx 238516 rx 215216    
+100.70.163.86   desktop-mi4au3c    jykhelzoleta@         windows  offline, last seen 8h ago                                   
+100.83.133.63   johns-macbook-air  notjohncarlo@         macOS    active; direct 175.158.203.51:7204, tx 318008 rx 498184     
+100.114.95.69   laptop-4fi9pue0    sairajames24@         windows  active; direct 160.30.69.102:41641, tx 416372 rx 313668     
+100.105.53.114  win10-04192025     sumagaysayrolandojr@  windows  active; direct 154.18.197.173:41641, tx 8784016 rx 1528120  
+
+=== Local Docker containers on observer machine (Device 2) ===
+NAMES                              STATUS                    PORTS
+device2-kong-kiosk-build4-web-1    Up 52 minutes (healthy)   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+device2-kong-kiosk-build4-kong-1   Up 52 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp, 127.0.0.1:8001->8001/tcp
+
+=== UI reachability, port 3000 on each device ===
+Device 1  win10-04192025      100.105.53.114  :3000 -> HTTP 200  (Backend API and Admin)
+Device 2  laptop-j78aqhmc     100.118.239.37  :3000 -> HTTP 200  (Kong gateway and Kiosk)
+Device 3  johns-macbook-air   100.83.133.63   :3000 -> HTTP 200  (Cashier POS)
+Device 4  laptop-4fi9pue0     100.114.95.69   :3000 -> HTTP 200  (Kitchen Display System)
+Device 5  desktop-bg8kfd4     100.88.45.23    :3000 -> HTTP 200  (Customer Order Monitor)
+Device 6  desktop-mi4au3c     100.70.163.86   :3000 -> HTTP 000  (Employee Portal)
+
+=== API health ===
+Device 1 direct   http://100.105.53.114:4000/api/v1/health
+{"ok":true,"now":"2026-12-21T16:44:01.712Z","menu":11,"orders":5,"api":true,"erpnext":true,"erpnext_enabled":true,"queue":5}
+
+Kong gateway      http://100.118.239.37:8000/api/v1/health
+{"ok":true,"now":"2026-12-21T16:44:02.328Z","menu":11,"orders":5,"api":true,"erpnext":true,"erpnext_enabled":true,"queue":5}
+
+=== Device 1 server-side health probe of all six devices ===
+{
+    "kiosk":  true,
+    "pos":  true,
+    "kds":  true,
+    "monitor":  true,
+    "kong":  true,
+    "portal":  false
+}
+
+=== Pending ERPNext queue from Device 1 health ===
+erpnext_enabled: True, erpnext: True, queue: 5, orders: 5, menu: 11
+
+=== END OF LOG ===

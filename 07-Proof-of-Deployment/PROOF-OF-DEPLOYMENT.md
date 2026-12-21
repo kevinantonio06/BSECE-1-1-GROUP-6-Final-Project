@@ -3,7 +3,7 @@
 **System:** Freddy Fazbear's Pizzeria Restaurant Management System
 **Group:** BSECE 1-1, Group 6, Presenter #1
 **Document date:** 2026-12-20
-**Status:** Evidence capture pending. Session scheduled for 2026-12-21.
+**Status:** Evidence captured for Devices 1 to 5 on 2026-12-21 to 2026-12-22. Device 6 pending because its owner was absent.
 
 ## 1. Requirement
 
@@ -17,12 +17,12 @@ This document defines what will be captured, which machine proves which claim, a
 
 ## 2. Current status
 
-| Item | State as of 2026-12-20 |
+| Item | State as of 2026-12-22 |
 |---|---|
-| Live demonstration | Completed. All members confirmed the system worked with no bugs observed |
+| Live demonstration | Completed on 2026-12-19. All six devices worked, all features were shown, and no bugs were observed |
 | Screenshots and logs saved during the live demo | None. The group leader confirmed no captures were saved |
-| Recapture plan | Reopen the six-device stack on 2026-12-21 and capture the evidence listed below |
-| Evidence files in this folder | None yet. Do not treat this document as evidence by itself |
+| Recapture session | Held 2026-12-21 late night to 2026-12-22 early morning. Devices 1 to 5 captured. Device 6 absent and offline, pending |
+| Evidence files in this folder | 5 device evidence logs, 1 combined connectivity log, 1 Kong access log, 30 screenshots in `evidence/`. See `evidence/README.md` for the full index |
 
 No screenshot, log, or machine output in this folder is fabricated. Every file added under `evidence/` must come from a real run.
 
@@ -50,6 +50,8 @@ Client and presentation candidate:
 The strongest proof is the Device 3 or Device 4 browser opening a page served from its own IP while the backend runs on Device 1, plus the Device 1 and Device 2 terminal outputs showing the containers and logs. Use any non-Device-1 machine as the client. Device 2 can also serve as the client for the gateway role, but the cleanest backend versus client split is Device 1 against Device 3, 4, 5, or 6.
 
 ## 4. Evidence checklist
+
+Note: the 2026-12-21 recapture used the simplified list: machine identity, service status, logs, and selected screenshots for Devices 1 to 5. The longer checklist below is kept as reference for an optional complete capture. The files actually captured are listed in `evidence/README.md`.
 
 Capture every item below. Suggested file names use the pattern `PD-<number>-<slug>.png` or `.txt`.
 
@@ -165,14 +167,14 @@ Fill after the capture session. This table is the cover page for the evidence fo
 
 | Field | Value |
 |---|---|
-| Capture date | 2026-12-21 |
-| Client machine hostname | |
-| Client Tailscale IP | |
+| Capture date | 2026-12-21 to 2026-12-22 |
+| Client machine hostname | Johns-MacBook-Air, Device 3 |
+| Client Tailscale IP | 100.83.133.63 |
 | Backend host hostname | win10-04192025 |
 | Backend Tailscale IP | 100.105.53.114 |
-| Captured by | |
-| Files placed in evidence/ | |
-| Items failed or skipped | |
+| Captured by | Rolando, Kevin, Carlo, James, Eliza. Jykhel absent |
+| Files placed in evidence/ | 5 device evidence logs, combined-connectivity-log.txt, kong-access-log.txt, 30 screenshots in 3 categories. Index in `evidence/README.md` |
+| Items failed or skipped | Device 6 Employee Portal pending. Device 4 `docker compose ps` empty because its container is named `device4-kds-web-1`; `docker ps` shows it healthy |
 
 ## 9. Evidence index
 

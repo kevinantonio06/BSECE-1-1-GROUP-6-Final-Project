@@ -1,0 +1,273 @@
+﻿
+============================================================
+CMPE Group 6 - Device Evidence Capture
+Timestamp    : 2026-12-22 00:21:15
+Hostname     : DESKTOP-BG8KFD4
+User         : Jenell Martinez
+Script folder: C:\Users\Jenell Martinez\Downloads\Device5-Monitor-Build4.2
+Device folder: C:\Users\Jenell Martinez\Downloads\Device5-Monitor-Build4.2\device5-monitor-build4
+============================================================
+
+=== hostname ===
+DESKTOP-BG8KFD4
+
+=== ipconfig /all ===
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-BG8KFD4
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+   DNS Suffix Search List. . . . . . : tailab96a8.ts.net
+
+Ethernet adapter Ethernet:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Intel(R) Ethernet Connection (3) I218-LM
+   Physical Address. . . . . . . . . : B0-5A-DA-B1-84-6F
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Unknown adapter Tailscale:
+
+   Connection-specific DNS Suffix  . : tailab96a8.ts.net
+   Description . . . . . . . . . . . : Tailscale Tunnel
+   Physical Address. . . . . . . . . : 
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   IPv6 Address. . . . . . . . . . . : fd7a:115c:a1e0::8f3b:2d18(Preferred) 
+   Link-local IPv6 Address . . . . . : fe80::d8ff:5060:f230:9168%4(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 100.88.45.23(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.255
+   Default Gateway . . . . . . . . . : 
+   DNS Servers . . . . . . . . . . . : fec0:0:0:ffff::1%1
+                                       fec0:0:0:ffff::2%1
+                                       fec0:0:0:ffff::3%1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+   Connection-specific DNS Suffix Search List :
+                                       tailab96a8.ts.net
+
+Ethernet adapter vEthernet (WSL):
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Hyper-V Virtual Ethernet Adapter
+   Physical Address. . . . . . . . . : 00-15-5D-27-F0-18
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::bf0:27e1:a4bd:5e8e%44(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 172.24.96.1(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . : 
+   DHCPv6 IAID . . . . . . . . . . . : 738202973
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-2B-67-D1-63-B0-5A-DA-B1-84-6F
+   DNS Servers . . . . . . . . . . . : fec0:0:0:ffff::1%1
+                                       fec0:0:0:ffff::2%1
+                                       fec0:0:0:ffff::3%1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Wireless LAN adapter Local Area Connection* 9:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter
+   Physical Address. . . . . . . . . : 94-65-9C-9C-C7-B5
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Local Area Connection* 10:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter #2
+   Physical Address. . . . . . . . . : 96-65-9C-9C-C7-B4
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Wi-Fi:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Intel(R) Dual Band Wireless-AC 7265
+   Physical Address. . . . . . . . . : 94-65-9C-9C-C7-B4
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   IPv6 Address. . . . . . . . . . . : 2001:4451:4316:a00:ba26:c782:b3fe:8e0e(Preferred) 
+   Temporary IPv6 Address. . . . . . : 2001:4451:4316:a00:881c:ebf9:71b9:2964(Preferred) 
+   Temporary IPv6 Address. . . . . . : 2001:4451:4316:a00:f494:e98e:4660:e39f(Deprecated) 
+   Link-local IPv6 Address . . . . . : fe80::7608:caef:8521:d0c1%16(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 192.168.1.17(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Sunday, December 20, 2026 10:22:06 PM
+   Lease Expires . . . . . . . . . . : Tuesday, December 22, 2026 11:56:17 PM
+   Default Gateway . . . . . . . . . : fe80::1%16
+                                       192.168.1.1
+   DHCP Server . . . . . . . . . . . : 192.168.1.1
+   DHCPv6 IAID . . . . . . . . . . . : 278160796
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-2B-67-D1-63-B0-5A-DA-B1-84-6F
+   DNS Servers . . . . . . . . . . . : 2001:4450:f0:5::c53
+                                       2001:4450:f0:e::c53
+                                       121.54.70.148
+                                       121.54.70.130
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Ethernet adapter Bluetooth Network Connection:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Bluetooth Device (Personal Area Network)
+   Physical Address. . . . . . . . . : 94-65-9C-9C-C7-B8
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+=== tailscale ip -4 ===
+100.88.45.23
+
+=== tailscale status ===
+100.88.45.23    desktop-bg8kfd4    canarejoelizajoni@    windows  -                                                        
+100.70.163.86   desktop-mi4au3c    jykhelzoleta@         windows  offline, last seen 8h ago                                
+100.83.133.63   johns-macbook-air  notjohncarlo@         macOS    -                                                        
+100.114.95.69   laptop-4fi9pue0    sairajames24@         windows  -                                                        
+100.118.239.37  laptop-j78aqhmc    kevinjamesa060@       windows  active; direct 110.93.89.179:41641, tx 96944 rx 86944    
+100.105.53.114  win10-04192025     sumagaysayrolandojr@  windows  active; direct 154.18.197.173:53811, tx 614728 rx 89752  
+
+=== systeminfo ===
+
+Host Name:                 DESKTOP-BG8KFD4
+OS Name:                   Microsoft Windows 10 Pro
+OS Version:                10.0.19045 N/A Build 19045
+OS Manufacturer:           Microsoft Corporation
+OS Configuration:          Standalone Workstation
+OS Build Type:             Multiprocessor Free
+Registered Owner:          Jenell Martinez
+Registered Organization:   
+Product ID:                00331-10000-00001-AA170
+Original Install Date:     2/26/2023, 9:56:54 AM
+System Boot Time:          12/15/2026, 5:13:33 PM
+System Manufacturer:       Hewlett-Packard
+System Model:              HP EliteBook 840 G2
+System Type:               x64-based PC
+Processor(s):              1 Processor(s) Installed.
+                           [01]: Intel64 Family 6 Model 61 Stepping 4 GenuineIntel ~2301 Mhz
+BIOS Version:              Hewlett-Packard M71 Ver. 01.24, 1/25/2018
+Windows Directory:         C:\WINDOWS
+System Directory:          C:\WINDOWS\system32
+Boot Device:               \Device\HarddiskVolume1
+System Locale:             en-us;English (United States)
+Input Locale:              en-us;English (United States)
+Time Zone:                 (UTC+08:00) Beijing, Chongqing, Hong Kong, Urumqi
+Total Physical Memory:     8,063 MB
+Available Physical Memory: 1,209 MB
+Virtual Memory: Max Size:  14,294 MB
+Virtual Memory: Available: 2,232 MB
+Virtual Memory: In Use:    12,062 MB
+Page File Location(s):     C:\pagefile.sys
+Domain:                    WORKGROUP
+Logon Server:              \\DESKTOP-BG8KFD4
+Hotfix(s):                 22 Hotfix(s) Installed.
+                           [01]: KB5066130
+                           [02]: KB5028853
+                           [03]: KB5011048
+                           [04]: KB5012170
+                           [05]: KB5015684
+                           [06]: KB5072653
+                           [07]: KB5126256
+                           [08]: KB5071959
+                           [09]: KB5020372
+                           [10]: KB5022924
+                           [11]: KB5023794
+                           [12]: KB5031539
+                           [13]: KB5032907
+                           [14]: KB5037995
+                           [15]: KB5039336
+                           [16]: KB5041579
+                           [17]: KB5043935
+                           [18]: KB5043130
+                           [19]: KB5046823
+                           [20]: KB5050388
+                           [21]: KB5066790
+                           [22]: KB5071982
+Network Card(s):           5 NIC(s) Installed.
+                           [01]: Intel(R) Ethernet Connection (3) I218-LM
+                                 Connection Name: Ethernet
+                                 Status:          Media disconnected
+                           [02]: Intel(R) Dual Band Wireless-AC 7265
+                                 Connection Name: Wi-Fi
+                                 DHCP Enabled:    Yes
+                                 DHCP Server:     192.168.1.1
+                                 IP address(es)
+                                 [01]: 192.168.1.17
+                                 [02]: fe80::7608:caef:8521:d0c1
+                                 [03]: 2001:4451:4316:a00:f494:e98e:4660:e39f
+                                 [04]: 2001:4451:4316:a00:881c:ebf9:71b9:2964
+                                 [05]: 2001:4451:4316:a00:ba26:c782:b3fe:8e0e
+                           [03]: Bluetooth Device (Personal Area Network)
+                                 Connection Name: Bluetooth Network Connection
+                                 Status:          Media disconnected
+                           [04]: Wintun Userspace Tunnel
+                                 Connection Name: Tailscale
+                                 DHCP Enabled:    No
+                                 IP address(es)
+                                 [01]: 100.88.45.23
+                                 [02]: fe80::d8ff:5060:f230:9168
+                                 [03]: fd7a:115c:a1e0::8f3b:2d18
+                           [05]: Hyper-V Virtual Ethernet Adapter
+                                 Connection Name: vEthernet (WSL)
+                                 DHCP Enabled:    No
+                                 IP address(es)
+                                 [01]: 172.24.96.1
+                                 [02]: fe80::bf0:27e1:a4bd:5e8e
+Hyper-V Requirements:      A hypervisor has been detected. Features required for Hyper-V will not be displayed.
+
+=== docker compose ps (C:\Users\Jenell Martinez\Downloads\Device5-Monitor-Build4.2\device5-monitor-build4) ===
+NAME                           IMAGE               COMMAND                  SERVICE   CREATED      STATUS                    PORTS
+device5-monitor-build4-web-1   nginx:1.27-alpine   "/docker-entrypoint.ΓÇª"   web       2 days ago   Up 11 minutes (healthy)   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+
+=== docker compose logs --tail 30 ===
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:16:42 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:16:57 +0000] "GET / HTTP/1.1" 200 14109 "-" "node" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:16:57 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:17:12 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:17:23 +0000] "GET / HTTP/1.1" 200 14109 "-" "node" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:17:28 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:17:37 +0000] "GET / HTTP/1.1" 200 14109 "-" "node" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:17:43 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:17:51 +0000] "GET / HTTP/1.1" 200 14109 "-" "node" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:17:58 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:17:59 +0000] "GET / HTTP/1.1" 200 14109 "-" "node" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:18:08 +0000] "GET / HTTP/1.1" 200 14109 "-" "node" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:18:13 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:18:28 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:18:44 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:18:59 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:19:14 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:19:29 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:19:41 +0000] "GET / HTTP/1.1" 200 14109 "-" "node" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:19:44 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:19:59 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:20:05 +0000] "GET / HTTP/1.1" 200 14109 "-" "curl/8.13.0" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:20:15 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:20:16 +0000] "GET / HTTP/1.1" 200 14109 "-" "node" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:20:30 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:20:36 +0000] "GET / HTTP/1.1" 200 14109 "-" "node" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:20:45 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [21/Dec/2026:16:20:49 +0000] "GET / HTTP/1.1" 200 14109 "-" "node" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:21:00 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [21/Dec/2026:16:21:15 +0000] "GET / HTTP/1.1" 200 14109 "-" "Wget" "-"
+
+=== docker ps table ===
+NAMES                          STATUS                    PORTS
+device5-monitor-build4-web-1   Up 11 minutes (healthy)   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+
+=== Local UI http://localhost:3000/ ===
+HTTP 200
+
+=== API health ===
+Device 1  http://100.105.53.114:4000/api/v1/health
+{"ok":true,"now":"2026-12-21T16:21:23.690Z","menu":11,"orders":5,"api":true,"erpnext":true,"erpnext_enabled":true,"queue":5}
+
+Kong      http://100.118.239.37:8000/api/v1/health
+{"ok":true,"now":"2026-12-21T16:21:24.187Z","menu":11,"orders":5,"api":true,"erpnext":true,"erpnext_enabled":true,"queue":5}
+
+=== END OF FILE ===

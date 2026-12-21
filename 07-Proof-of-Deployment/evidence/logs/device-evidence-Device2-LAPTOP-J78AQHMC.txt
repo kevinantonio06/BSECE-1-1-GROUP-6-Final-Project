@@ -1,0 +1,270 @@
+﻿
+============================================================
+CMPE Group 6 - Device Evidence Capture
+Timestamp    : 2026-12-22 00:17:35
+Hostname     : LAPTOP-J78AQHMC
+User         : KevinPC
+Script folder: C:\Users\KevinPC\Documents\Post-CMPProject-Presentation\The Official builds we used\Device2-Kong-Kiosk-Build4.2
+Device folder: C:\Users\KevinPC\Documents\Post-CMPProject-Presentation\The Official builds we used\Device2-Kong-Kiosk-Build4.2\device2-kong-kiosk-build4
+============================================================
+
+=== hostname ===
+LAPTOP-J78AQHMC
+
+=== ipconfig /all ===
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : LAPTOP-J78AQHMC
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Unknown adapter Tailscale:
+
+   Connection-specific DNS Suffix  . : tailab96a8.ts.net
+   Description . . . . . . . . . . . : Tailscale Tunnel
+   Physical Address. . . . . . . . . : 
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   IPv6 Address. . . . . . . . . . . : fd7a:115c:a1e0::513b:ef26(Preferred) 
+   Link-local IPv6 Address . . . . . : fe80::637e:cb8d:52a9:ba6d%6(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 100.118.239.37(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.255
+   Default Gateway . . . . . . . . . : 
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+   Connection-specific DNS Suffix Search List :
+                                       tailab96a8.ts.net
+
+Ethernet adapter vEthernet (WSL (Hyper-V firewall)):
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Hyper-V Virtual Ethernet Adapter
+   Physical Address. . . . . . . . . : 00-15-5D-91-34-24
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::1da:4a80:2b01:f332%45(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 172.31.208.1(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . : 
+   DHCPv6 IAID . . . . . . . . . . . : 754980189
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-2E-B9-F3-52-74-D4-DD-B8-4E-52
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Wireless LAN adapter Local Area Connection* 1:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter
+   Physical Address. . . . . . . . . : C2-35-32-CA-E5-1D
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Local Area Connection* 2:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter #2
+   Physical Address. . . . . . . . . : C2-35-32-CA-F5-0D
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Wi-Fi:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : MediaTek Wi-Fi 6 MT7921 Wireless LAN Card
+   Physical Address. . . . . . . . . : C0-35-32-CA-C5-3D
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::fbc2:23e5:2a4d:90cb%7(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 192.168.18.216(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Monday, December 21, 2026 3:06:05 PM
+   Lease Expires . . . . . . . . . . : Tuesday, December 22, 2026 1:00:57 AM
+   Default Gateway . . . . . . . . . : 192.168.18.1
+   DHCP Server . . . . . . . . . . . : 192.168.18.1
+   DHCPv6 IAID . . . . . . . . . . . : 113259826
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-2E-B9-F3-52-74-D4-DD-B8-4E-52
+   DNS Servers . . . . . . . . . . . : 192.168.18.1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Ethernet adapter Ethernet:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Realtek PCIe GbE Family Controller
+   Physical Address. . . . . . . . . : 74-D4-DD-B8-4E-52
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+=== tailscale ip -4 ===
+100.118.239.37
+
+=== tailscale status ===
+100.118.239.37  laptop-j78aqhmc    kevinjamesa060@       windows  -                                                           
+100.88.45.23    desktop-bg8kfd4    canarejoelizajoni@    windows  active; direct 112.200.206.43:15916, tx 96256 rx 65084      
+100.70.163.86   desktop-mi4au3c    jykhelzoleta@         windows  offline, last seen 8h ago                                   
+100.83.133.63   johns-macbook-air  notjohncarlo@         macOS    active; direct 175.158.203.51:7204, tx 218668 rx 361780     
+100.114.95.69   laptop-4fi9pue0    sairajames24@         windows  active; direct 160.30.69.102:41641, tx 273100 rx 226196     
+100.105.53.114  win10-04192025     sumagaysayrolandojr@  windows  active; direct 154.18.197.173:41641, tx 6375116 rx 1012084  
+
+=== systeminfo ===
+
+Host Name:                     LAPTOP-J78AQHMC
+OS Name:                       Microsoft Windows 11 Home Single Language
+OS Version:                    10.0.26200 N/A Build 26200
+OS Manufacturer:               Microsoft Corporation
+OS Configuration:              Standalone Workstation
+OS Build Type:                 Multiprocessor Free
+Registered Owner:              KevinPC
+Registered Organization:       N/A
+Product ID:                    00342-42721-96135-AAOEM
+Original Install Date:         10/4/2026, 12:58:39 PM
+System Boot Time:              12/16/2026, 6:52:33 AM
+System Manufacturer:           Acer
+System Model:                  Nitro ANV15-51
+System Type:                   x64-based PC
+Processor(s):                  1 Processor(s) Installed.
+                               [01]: Intel64 Family 6 Model 186 Stepping 2 GenuineIntel ~2100 Mhz
+BIOS Version:                  INSYDE Corp. V1.60, 4/8/2026
+Windows Directory:             C:\WINDOWS
+System Directory:              C:\WINDOWS\system32
+Boot Device:                   \Device\HarddiskVolume1
+System Locale:                 en-us;English (United States)
+Input Locale:                  en-us;English (United States)
+Time Zone:                     (UTC+08:00) Kuala Lumpur, Singapore
+Total Physical Memory:         32,472 MB
+Available Physical Memory:     10,387 MB
+Virtual Memory: Max Size:      35,315 MB
+Virtual Memory: Available:     9,043 MB
+Virtual Memory: In Use:        26,272 MB
+Page File Location(s):         C:\pagefile.sys
+Domain:                        WORKGROUP
+Logon Server:                  \\LAPTOP-J78AQHMC
+Hotfix(s):                     4 Hotfix(s) Installed.
+                               [01]: KB5127690
+                               [02]: KB5054156
+                               [03]: KB5132061
+                               [04]: KB5132688
+Network Card(s):               3 NIC(s) Installed.
+                               [01]: MediaTek Wi-Fi 6 MT7921 Wireless LAN Card
+                                     Connection Name: Wi-Fi
+                                     DHCP Enabled:    Yes
+                                     DHCP Server:     192.168.18.1
+                                     IP address(es)
+                                     [01]: 192.168.18.216
+                                     [02]: fe80::fbc2:23e5:2a4d:90cb
+                               [02]: Realtek PCIe GbE Family Controller
+                                     Connection Name: Ethernet
+                                     Status:          Media disconnected
+                               [03]: Wintun Userspace Tunnel
+                                     Connection Name: Tailscale
+                                     DHCP Enabled:    No
+                                     IP address(es)
+                                     [01]: 100.118.239.37
+                                     [02]: fe80::637e:cb8d:52a9:ba6d
+                                     [03]: fd7a:115c:a1e0::513b:ef26
+Virtualization-based security: Status: Running
+                               Required Security Properties:
+                                     Base Virtualization Support
+                               Available Security Properties:
+                                     Base Virtualization Support
+                                     Secure Boot
+                                     DMA Protection
+                                     UEFI Code Readonly
+                                     SMM Security Mitigations 1.0
+                                     Mode Based Execution Control
+                                     APIC Virtualization
+                               Services Configured:
+                                     Hypervisor enforced Code Integrity
+                               Services Running:
+                                     Hypervisor enforced Code Integrity
+                               App Control for Business policy: Enforced
+                               App Control for Business user mode policy: Off
+                               Security Features Enabled:
+Hyper-V Requirements:          A hypervisor has been detected. Features required for Hyper-V will not be displayed.
+
+=== docker compose ps (C:\Users\KevinPC\Documents\Post-CMPProject-Presentation\The Official builds we used\Device2-Kong-Kiosk-Build4.2\device2-kong-kiosk-build4) ===
+NAME                               IMAGE               COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+device2-kong-kiosk-build4-kong-1   kong:3.4            "/docker-entrypoint.ΓÇª"   kong      25 minutes ago   Up 25 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp, 127.0.0.1:8001->8001/tcp
+device2-kong-kiosk-build4-web-1    nginx:1.27-alpine   "/docker-entrypoint.ΓÇª"   web       25 minutes ago   Up 25 minutes (healthy)   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+
+=== docker compose logs --tail 30 ===
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:12:47 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 172.18.0.1 - - [21/Dec/2026:16:12:51 +0000] "GET / HTTP/1.1" 200 47498 "-" "node" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:13:02 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 172.18.0.1 - - [21/Dec/2026:16:13:07 +0000] "GET / HTTP/1.1" 200 47498 "-" "node" "-"
+web-1   | 172.18.0.1 - - [21/Dec/2026:16:13:15 +0000] "GET / HTTP/1.1" 200 47498 "-" "node" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:13:17 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 172.18.0.1 - - [21/Dec/2026:16:13:31 +0000] "GET / HTTP/1.1" 200 47498 "-" "node" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:13:32 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 172.18.0.1 - - [21/Dec/2026:16:13:39 +0000] "GET / HTTP/1.1" 200 47498 "-" "node" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:13:47 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 172.18.0.1 - - [21/Dec/2026:16:14:00 +0000] "GET / HTTP/1.1" 200 47498 "-" "node" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:14:02 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:14:01 +0000] "GET /api/v1/health HTTP/1.1" 200 135 "-" "node"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:14:21 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 OPR/142.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:14:21 +0000] "GET /api/v1/orders?status=preparing HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 OPR/142.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:14:23 +0000] "GET /api/v1/orders?unpaid=1 HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:14:23 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:14:46 +0000] "GET /api/v1/orders?active=1 HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:14:46 +0000] "GET /api/v1/inventory HTTP/1.1" 200 2764 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:14:50 +0000] "GET /api/v1/orders?active=1 HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:14:17 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:15:02 +0000] "GET /api/v1/health HTTP/1.1" 200 135 "-" "node"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:14:32 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:15:23 +0000] "GET /api/v1/orders?status=preparing HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 OPR/142.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:15:23 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 OPR/142.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:15:24 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:15:24 +0000] "GET /api/v1/orders?unpaid=1 HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:15:47 +0000] "GET /api/v1/inventory HTTP/1.1" 200 2765 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:14:47 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 172.18.0.1 - - [21/Dec/2026:16:15:01 +0000] "GET / HTTP/1.1" 200 47498 "-" "node" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:15:03 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:15:18 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:15:33 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:15:47 +0000] "GET /api/v1/orders?active=1 HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:15:48 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:15:51 +0000] "GET /api/v1/orders?active=1 HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:16:00 +0000] "GET /api/v1/health HTTP/1.1" 200 135 "-" "node"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:16:21 +0000] "GET /api/v1/orders?status=preparing HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 OPR/142.0.0.0"
+web-1   | 172.18.0.1 - - [21/Dec/2026:16:16:00 +0000] "GET / HTTP/1.1" 200 47498 "-" "node" "-"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:16:21 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 OPR/142.0.0.0"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:16:03 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:16:18 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:16:33 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:16:23 +0000] "GET /api/v1/orders?unpaid=1 HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:16:28 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:16:48 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:16:46 +0000] "GET /api/v1/orders?active=1 HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:16:46 +0000] "GET /api/v1/inventory HTTP/1.1" 200 2764 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:16:50 +0000] "GET /api/v1/orders?active=1 HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:17:01 +0000] "GET /api/v1/health HTTP/1.1" 200 135 "-" "node"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:17:21 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 OPR/142.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:17:21 +0000] "GET /api/v1/orders?status=preparing HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 OPR/142.0.0.0"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:17:23 +0000] "GET /api/v1/availability HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:17:23 +0000] "GET /api/v1/orders?unpaid=1 HTTP/1.1" 200 12 "http://localhost:3000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+kong-1  | 172.18.0.1 - - [21/Dec/2026:16:17:27 +0000] "GET /api/v1/health HTTP/1.1" 200 135 "-" "node"
+web-1   | 172.18.0.1 - - [21/Dec/2026:16:17:00 +0000] "GET / HTTP/1.1" 200 47498 "-" "node" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:17:03 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:17:18 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+web-1   | 172.18.0.1 - - [21/Dec/2026:16:17:27 +0000] "GET / HTTP/1.1" 200 47498 "-" "node" "-"
+web-1   | 127.0.0.1 - - [21/Dec/2026:16:17:33 +0000] "GET / HTTP/1.1" 200 47498 "-" "Wget" "-"
+
+=== docker ps table ===
+NAMES                              STATUS                    PORTS
+device2-kong-kiosk-build4-web-1    Up 25 minutes (healthy)   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp
+device2-kong-kiosk-build4-kong-1   Up 25 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp, 127.0.0.1:8001->8001/tcp
+
+=== Local UI http://localhost:3000/ ===
+HTTP 200
+
+=== API health ===
+Device 1  http://100.105.53.114:4000/api/v1/health
+{"ok":true,"now":"2026-12-21T16:17:40.790Z","menu":11,"orders":5,"api":true,"erpnext":true,"erpnext_enabled":true,"queue":5}
+
+Kong      http://100.118.239.37:8000/api/v1/health
+{"ok":true,"now":"2026-12-21T16:17:41.045Z","menu":11,"orders":5,"api":true,"erpnext":true,"erpnext_enabled":true,"queue":5}
+
+=== END OF FILE ===
