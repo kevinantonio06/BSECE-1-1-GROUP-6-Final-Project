@@ -9,6 +9,16 @@
 
 The simplified recapture produced real artifacts for Devices 1 to 5. They are stored in the Classroom submission evidence folder: `..\..\07-Proof-of-Deployment\evidence\README.md`. Device 6 evidence is pending because Jykhel was absent. This extras index remains the expanded checklist for optional screenshots and the remaining Device 6 items.
 
+## 1.1 Captured project photos
+
+Three supplementary project history images were added on 2026-12-22.
+
+| File | What it shows |
+|---|---|
+| `weekly-progress/early-build-snapshot.png` | Early build snapshot. A photo of a monitor showing the first single-page menu prototype with placeholder layout and prices, before the six-device system |
+| `final-demonstration/presentation-day.png` | Presentation day. Group members gathered around laptops during the live demonstration |
+| `final-demonstration/after-presentation.png` | After the presentation. Group photo with the six laptops open to the system interfaces and the instructor |
+
 ## 2. Folder categories
 
 | Folder | Purpose |
@@ -82,7 +92,7 @@ Source list: `07-Proof-of-Deployment/PROOF-OF-DEPLOYMENT.md` section 4.
 | Item | Source | Status |
 |---|---|---|
 | Weekly progress screenshots from the semester | Group members, Kevin to gather | NEEDED |
-| Early prototype screenshots or recordings | Group members | NEEDED |
+| Early prototype screenshot | Group members | CAPTURED: `weekly-progress/early-build-snapshot.png` |
 | Build 4.2 and 4.3 packaging milestones | Build history, if any captures exist | NEEDED |
 | Presentation slide deck or demo script, if any | Group members | NEEDED |
 
