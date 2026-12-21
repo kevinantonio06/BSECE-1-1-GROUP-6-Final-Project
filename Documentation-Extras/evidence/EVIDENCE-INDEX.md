@@ -15,7 +15,7 @@ Three supplementary project history images were added on 2026-12-22.
 
 | File | What it shows |
 |---|---|
-| `weekly-progress/early-build-snapshot.png` | Early build snapshot. A photo of a monitor showing the first single-page menu prototype with placeholder layout and prices, before the six-device system |
+| `early-builds/early-build-snapshot.png` | Early build snapshot. A photo of a monitor showing the first single-page menu prototype with placeholder layout and prices, before the six-device system |
 | `final-demonstration/presentation-day.png` | Presentation day. Group members gathered around laptops during the live demonstration |
 | `final-demonstration/after-presentation.png` | After the presentation. Group photo with the six laptops open to the system interfaces and the instructor |
 
@@ -23,7 +23,7 @@ Three supplementary project history images were added on 2026-12-22.
 
 | Folder | Purpose |
 |---|---|
-| `weekly-progress/` | Weekly progress screenshots, drafts, and build milestones from the semester. Kevin is gathering these |
+| `early-builds/` | Early build snapshots and prototype screenshots. Currently holds the first single-page prototype photo |
 | `system-functionality/` | Screenshots of each interface and its features, S01 to S20 in the System Manual |
 | `deployment/` | Container status, logs, launcher output, and compose files proving deployment |
 | `network-connectivity/` | Tailscale status, hostnames, IP addresses, system information |
@@ -87,12 +87,12 @@ Source list: `07-Proof-of-Deployment/PROOF-OF-DEPLOYMENT.md` section 4.
 | PD-23 | Tailscale six nodes | network-connectivity | NEEDED |
 | PD-24 | Admin opened from a client machine | final-demonstration | NEEDED |
 
-## 5. Weekly progress checklist
+## 5. Project history checklist
 
 | Item | Source | Status |
 |---|---|---|
-| Weekly progress screenshots from the semester | Group members, Kevin to gather | NEEDED |
-| Early prototype screenshot | Group members | CAPTURED: `weekly-progress/early-build-snapshot.png` |
+| Additional early build or progress screenshots | Group members, Kevin to gather | Optional |
+| Early prototype screenshot | Group members | CAPTURED: `early-builds/early-build-snapshot.png` |
 | Build 4.2 and 4.3 packaging milestones | Build history, if any captures exist | NEEDED |
 | Presentation slide deck or demo script, if any | Group members | NEEDED |
 

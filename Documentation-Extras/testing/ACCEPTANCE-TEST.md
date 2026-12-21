@@ -77,7 +77,7 @@ Note: evidence reference codes such as PD-01 and S01 are planning IDs from the o
 | Tables and records in JSON store | Yes | Partial | `db.json` inspected |
 | ERPNext synchronization | Yes, leader confirmed | Logs only | API health shows erpnext: true in device logs. No ERPNext UI screenshot |
 | Physical window or thermal printer | No | None | Browser print popup only. No hardware printer attached |
-| Weekly progress screenshots | Not applicable to demo | None yet | To be gathered by Kevin |
+| Early build or progress screenshots | Not applicable to demo | `Documentation-Extras/evidence/early-builds/early-build-snapshot.png` captured | One early build photo captured; more optional |
 
 ## 5. Acceptance decision
 

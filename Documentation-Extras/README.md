@@ -73,7 +73,7 @@ Extras folder `Documentation-Extras\`:
 |---|---|---|
 | Database scripts format | Confirmed through group leader: JSON Schema, seed files, and reset script accepted. No SQL required | Resolved |
 | Screenshot evidence from the recapture session | Group | Captured for Devices 1 to 5; Device 6 pending |
-| Weekly progress screenshots | Kevin and group | Pending |
+| Additional early build or progress screenshots | Kevin and group | Optional |
 | Exact final submit upload method, folder or zip | Group leader | Name confirmed, upload method to confirm on submission |
 
 ### 3.4 Missing evidence to capture
