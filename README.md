@@ -217,6 +217,10 @@ BSECE 1-1 - GROUP #6 - PRESENTER #1/
     evidence/
   08-Members-and-Responsibilities/
     MEMBERS-AND-RESPONSIBILITIES.md
+  Documentation-Extras/                    Supplementary documents requested by the group leader
+    README.md, COMPONENT-READMES.md, NETWORK-DOCUMENTATION.md
+    testing/                               BUG-LOG.md, TEST-CASES.md, ACCEPTANCE-TEST.md
+    evidence/                              EVIDENCE-INDEX.md, category folders
 ```
 
 ## Installation prerequisites
@@ -246,7 +250,7 @@ Step-by-step setup, ports, commands, and verification are in `06-Deployment-Inst
 | Proof of deployment on a separate machine | `07-Proof-of-Deployment/PROOF-OF-DEPLOYMENT.md` and `evidence/` |
 | List of members and their responsibilities | `08-Members-and-Responsibilities/MEMBERS-AND-RESPONSIBILITIES.md` |
 
-Supplementary documents requested by the group leader are stored separately in `..\Documentation-Extras\`: network documentation, bug log, test cases, acceptance test, and evidence index. They are not part of the eight Classroom items.
+Supplementary documents requested by the group leader are stored in `Documentation-Extras\`: network documentation, component notes, bug log, test cases, acceptance test, and evidence index. They are kept in their own folder, separate from the eight numbered Classroom items.
 
 ## Contributors
 

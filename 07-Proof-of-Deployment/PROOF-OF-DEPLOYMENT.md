@@ -174,7 +174,7 @@ Fill after the capture session. This table is the cover page for the evidence fo
 | Backend Tailscale IP | 100.105.53.114 |
 | Captured by | Rolando, Kevin, Carlo, James, Eliza. Jykhel absent |
 | Files placed in evidence/ | 5 device evidence logs, combined-connectivity-log.txt, kong-access-log.txt, 30 screenshots in 3 categories. Index in `evidence/README.md` |
-| Items failed or skipped | Device 6 Employee Portal pending. Device 4 `docker compose ps` empty because its container is named `device4-kds-web-1`; `docker ps` shows it healthy |
+| Items failed or skipped | Device 6 Employee Portal pending. Device 4 `docker compose ps` empty because its container is named `device4-kds-web-1`; `docker ps` shows it healthy. Recapture skipped, not needed |
 
 ## 9. Evidence index
 
