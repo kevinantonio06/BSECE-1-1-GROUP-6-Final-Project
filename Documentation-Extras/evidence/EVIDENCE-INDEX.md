@@ -2,8 +2,8 @@
 
 **System:** Freddy Fazbear's Pizzeria Restaurant Management System
 **Group:** BSECE 1-1, Group 6, Presenter #1
-**Document date:** 2026-12-20
-**Status:** No screenshot, recording, or log is stored in this evidence folder yet.
+**Document date:** 2026-12-22
+**Status:** Optional extended checklist. Actual captured evidence for Devices 1 to 5 is stored in `..\..\07-Proof-of-Deployment\evidence\`. Device 6 evidence is pending.
 
 ## 1. Status after the 2026-12-21 recapture
 
@@ -21,7 +21,7 @@ The simplified recapture produced real artifacts for Devices 1 to 5. They are st
 
 ## 3. System functionality checklist
 
-Source list: `04-System-Manual/SYSTEM-MANUAL.md` section 7.
+Source list: `..\..\04-System-Manual\SYSTEM-MANUAL.md` section 7.
 
 | ID | Screenshot | Folder | Status |
 |---|---|---|---|
@@ -92,4 +92,4 @@ Source list: `07-Proof-of-Deployment/PROOF-OF-DEPLOYMENT.md` section 4.
 2. Blur or omit API keys, secrets, tokens, and `.env` contents.
 3. Name files with the ID and short slug, for example `S08-kiosk-order-confirmation.png`.
 4. Add one line per file in this index under the matching table with status CAPTURED and the claim it supports.
-5. Update the matching status from PENDING to CAPTURED in `PROOF-OF-DEPLOYMENT.md` when a PD file is added.
+5. The simplified recapture for Devices 1 to 5 is already stored in `..\..\07-Proof-of-Deployment\evidence\` with `Device#-description.png` names. Use that folder and its README for the actual captured evidence. This extras checklist remains optional. Device 6 items are still pending.

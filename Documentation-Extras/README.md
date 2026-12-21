@@ -28,7 +28,7 @@ Supplementary documentation requested by the group leader in the MASTER PROMPT. 
 | C | API Dictionary | `..\02-API-Dictionary\API-DICTIONARY.md` |
 | D | System architecture and diagram | `..\03-System-Architecture\` |
 | E | Network documentation | `NETWORK-DOCUMENTATION.md` |
-| F | Database documentation and ER diagram | `..\05-Database-Scripts\README.md` and `schema\db.schema.json` |
+| F | Database documentation and JSON schema with relationships | `..\05-Database-Scripts\README.md` and `schema\db.schema.json` |
 | G | System manual | `..\04-System-Manual\SYSTEM-MANUAL.md` |
 | H | Deployment guide | `..\06-Deployment-Instructions\DEPLOYMENT-GUIDE.md` |
 | I | Testing documentation | `testing\BUG-LOG.md`, `testing\TEST-CASES.md`, `testing\ACCEPTANCE-TEST.md` |

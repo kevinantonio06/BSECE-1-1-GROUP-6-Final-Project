@@ -23,11 +23,13 @@ Payment comes before kitchen processing by design. A kiosk order is sent to the 
 
 ## 2. Acceptance checklist
 
+Note: evidence reference codes such as PD-01 and S01 are planning IDs from the original capture plan, not final filenames. Actual captured files for Devices 1 to 5 are listed in `..\..\07-Proof-of-Deployment\evidence\README.md`. Device 6 references remain pending.
+
 | ID | Test scenario | Steps | Expected result | Actual result | Evidence reference | Status |
 |---|---|---|---|---|---|---|
-| AT-01 | Separate client and backend machines | Run hostname, ipconfig, systeminfo, and tailscale status on the client and on Device 1 | Different hostnames and IP addresses. Both are tailnet nodes | Different machines confirmed during live demonstration. Captures pending | PD-01 to PD-05 | PASS, evidence pending |
-| AT-02 | Tailscale network | Run tailscale status from any device | All six nodes listed with addresses 100.105.53.114, 100.118.239.37, 100.83.133.63, 100.114.95.69, 100.88.45.23, 100.70.163.86 | Live demo connected all devices over the tailnet | PD-23 | PASS, evidence pending |
-| AT-03 | Service deployment | Run docker compose ps in each device folder | Device 1 restaurant-api and web healthy. Device 2 kong and web healthy. Devices 3 to 6 web healthy | Containers ran across the six devices in the live demo | PD-06 to PD-08 | PASS, evidence pending |
+| AT-01 | Separate client and backend machines | Run hostname, ipconfig, systeminfo, and tailscale status on the client and on Device 1 | Different hostnames and IP addresses. Both are tailnet nodes | Confirmed in live demonstration and recaptured device logs for Device 1 and Device 3 | PD-01 to PD-05 | PASS |
+| AT-02 | Tailscale network | Run tailscale status from any device | All six nodes listed with addresses 100.105.53.114, 100.118.239.37, 100.83.133.63, 100.114.95.69, 100.88.45.23, 100.70.163.86 | Live demo connected all devices over the tailnet | PD-23 | PASS |
+| AT-03 | Service deployment | Run docker compose ps in each device folder | Device 1 restaurant-api and web healthy. Device 2 kong and web healthy. Devices 3 to 6 web healthy | Containers ran across the six devices in the live demo | PD-06 to PD-08 | PASS |
 | AT-04 | User login | Open Device 6 Employee Portal. Enter Employee ID and PIN. Sign in | Signed in with own record | Worked in live demonstration | PD-20, S18 | PASS |
 | AT-05 | Menu selection | Open Device 2 Kiosk. Browse categories and select items | Menu items with photos, prices, descriptions, and add-ons | Worked in live demonstration | S07 | PASS |
 | AT-06 | Order creation | Kiosk Dine-in with party size, add item, Place Order | Order created as awaiting_payment with order number and auto table | Worked in live demonstration | S08 | PASS |
@@ -45,8 +47,8 @@ Payment comes before kitchen processing by design. A kiosk order is sent to the 
 | AT-18 | Employee attendance | Device 6 Clock In then Clock Out | Shift recorded, attendance log shows time in, time out, hours | Worked in live demonstration | PD-20, S19 | PASS |
 | AT-19 | Payslip calculation | Device 6 My pay (estimate) and Payslip preview, then Print | Estimate matches rate times hours or shifts. Print dialog opens | Worked in live demonstration. Browser print popup | S20 | PASS |
 | AT-20 | ERPNext synchronization | Complete a paid order. Inspect health and ERPNext documents | Sales Invoice and Stock Entry created. Health erpnext true. Queue drains | Leader confirmed ERPNext synced during demonstration | PD-12 | PASS |
-| AT-21 | Gateway API communication | View Device 2 Kong logs during POS, KDS, and Monitor actions | Kong access log shows /api/v1 requests from Devices 3 to 6 forwarded to Device 1 | Worked in live demonstration. Log capture pending | PD-11 | PASS, evidence pending |
-| AT-22 | Microservices implementation | Show docker compose services and running containers on Device 1 and Device 2, plus device packages | Separate Compose projects, containers, and processes per service. Not one app split into folders | Confirmed by source and running demo. Captures pending | PD-09, PD-10, PD-21, PD-22 | PASS, evidence pending |
+| AT-21 | Gateway API communication | View Device 2 Kong logs during POS, KDS, and Monitor actions | Kong access log shows /api/v1 requests from Devices 3 to 6 forwarded to Device 1 | Worked in live demonstration. Evidence captured in logs/kong-access-log.txt | PD-11 | PASS |
+| AT-22 | Microservices implementation | Show docker compose services and running containers on Device 1 and Device 2, plus device packages | Separate Compose projects, containers, and processes per service. Not one app split into folders | Confirmed by source, per-device logs, and terminal screenshots | PD-09, PD-10, PD-21, PD-22 | PASS |
 | AT-23 | Admin node health | Open Device 1 Admin from Device 1 and from a client machine | Chips for ERPNext, Kong CE, Kiosk, POS, KDS, Monitor, Employee Portal show ONLINE | Worked in live demonstration | PD-19, PD-24, S01 | PASS |
 
 ## 3. Negative and edge case checks
@@ -64,16 +66,16 @@ Payment comes before kitchen processing by design. A kiosk order is sent to the 
 
 | Requirement | Verified in live demo | Independent evidence captured | Note |
 |---|---|---|---|
-| Complete and working restaurant system | Yes | Pending recapture | Leader confirmed no bugs |
-| End-to-end process demonstrated | Yes | Pending recapture | Kiosk to POS to KDS to Monitor to reports |
-| Client machine different from backend host | Yes | Pending recapture | Use Device 3, 4, 5, or 6 as client against Device 1 |
-| VPN connection with proof of separate machine | Yes, Tailscale | Pending recapture | Hostname, IP, system info, service status, logs to capture |
-| Actual microservices implementation | Yes | Pending recapture | Kong gateway, separate device containers and processes |
-| API communication shown | Yes | Pending recapture | Kong logs and API logs to capture |
-| Running processes or containers shown | Yes | Pending recapture | docker compose ps and top to capture |
-| Logs shown | Yes | Pending recapture | Kong and API logs to capture |
+| Complete and working restaurant system | Yes | Captured for Devices 1 to 5 | Leader confirmed no bugs |
+| End-to-end process demonstrated | Yes | Captured for Devices 1 to 5 | Kiosk to POS to KDS to Monitor to reports |
+| Client machine different from backend host | Yes | Captured for Devices 1 to 5 | Use Device 3, 4, 5, or 6 as client against Device 1 |
+| VPN connection with proof of separate machine | Yes, Tailscale | Captured for Devices 1 to 5 | Hostname, IP, system info, service status, logs to capture |
+| Actual microservices implementation | Yes | Captured for Devices 1 to 5 | Kong gateway, separate device containers and processes |
+| API communication shown | Yes | Captured for Devices 1 to 5 | Kong logs and API logs to capture |
+| Running processes or containers shown | Yes | Captured for Devices 1 to 5 | docker compose ps and top to capture |
+| Logs shown | Yes | Captured for Devices 1 to 5 | Kong and API logs to capture |
 | Tables and records in JSON store | Yes | Partial | `db.json` inspected |
-| ERPNext synchronization | Yes, leader confirmed | Pending | Confirm screenshot without credentials |
+| ERPNext synchronization | Yes, leader confirmed | Logs only | API health shows erpnext: true in device logs. No ERPNext UI screenshot |
 | Physical window or thermal printer | No | None | Browser print popup only. No hardware printer attached |
 | Weekly progress screenshots | Not applicable to demo | None yet | To be gathered by Kevin |
 

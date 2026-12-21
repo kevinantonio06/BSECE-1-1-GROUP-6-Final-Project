@@ -15,7 +15,7 @@
 | Open bugs | 0 |
 | Known limitations, not bugs | 6, listed in section 4 |
 
-The leader confirmed on 2026-12-20: no feature was left untested and no bug was seen during the presentation. Evidence captures for the proof-of-deployment session are pending as of this date.
+The leader confirmed on 2026-12-20: no feature was left untested and no bug was seen during the presentation. Recapture evidence for Devices 1 to 5 was collected on 2026-12-21 to 2026-12-22. Device 6 evidence remains pending because Jykhel was absent.
 
 ## 2. Bug records
 

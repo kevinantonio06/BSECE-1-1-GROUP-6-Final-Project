@@ -2,7 +2,7 @@
 
 **System:** Freddy Fazbear's Pizzeria Restaurant Management System
 **Group:** BSECE 1-1, Group 6, Presenter #1
-**Document date:** 2026-12-20
+**Document date:** 2026-12-22
 **Status:** Evidence captured for Devices 1 to 5 on 2026-12-21 to 2026-12-22. Device 6 pending because its owner was absent.
 
 ## 1. Requirement
@@ -13,7 +13,7 @@ The classroom instruction states:
 > A VPN connection to a home computer is allowed, but you must prove that it is a separate machine. Show its hostname, IP address, system information, service status, or deployment logs.
 > Demonstrate actual microservices implementation. Identify the services and show their API communication, running processes or containers, and logs.
 
-This document defines what will be captured, which machine proves which claim, and where each file goes.
+This document lists the actual evidence captured in the `evidence/` folder and what each file proves. All paths below are relative to `07-Proof-of-Deployment/evidence/`.
 
 ## 2. Current status
 
@@ -22,9 +22,9 @@ This document defines what will be captured, which machine proves which claim, a
 | Live demonstration | Completed on 2026-12-19. All six devices worked, all features were shown, and no bugs were observed |
 | Screenshots and logs saved during the live demo | None. The group leader confirmed no captures were saved |
 | Recapture session | Held 2026-12-21 late night to 2026-12-22 early morning. Devices 1 to 5 captured. Device 6 absent and offline, pending |
-| Evidence files in this folder | 5 device evidence logs, 1 combined connectivity log, 1 Kong access log, 30 screenshots in `evidence/`. See `evidence/README.md` for the full index |
+| Evidence files in this folder | 7 log files and 30 screenshots in `evidence/`. Full index in `evidence/README.md` |
 
-No screenshot, log, or machine output in this folder is fabricated. Every file added under `evidence/` must come from a real run.
+No screenshot, log, or machine output in this folder is fabricated. Every file under `evidence/` comes from a real device run.
 
 ## 3. Machines used for proof
 
@@ -37,133 +37,127 @@ Backend host:
 | Tailscale IP | 100.105.53.114 |
 | Services | `restaurant-api` on port 4000, Admin `web` nginx on port 3000 |
 
-Client and presentation candidate:
+Client machine used in the captured evidence:
 
 | Device | Hostname | Tailscale IP | OS | Client interface |
 |---|---|---|---|---|
-| Device 3 | johns-macbook-air | 100.83.133.63 | macOS | Cashier POS |
-| Device 4 | laptop-4fi9pue0 | 100.114.95.69 | Windows | Kitchen Display |
-| Device 5 | desktop-bg8kfd4 | 100.88.45.23 | Windows | Customer Monitor |
-| Device 6 | desktop-mi4au3c | 100.70.163.86 | Windows | Employee Portal |
-| Device 2 | laptop-j78aqhmc | 100.118.239.37 | Windows | Kong gateway and Kiosk |
+| Device 3 | johns-macbook-air | 100.83.133.63 | macOS 15.7.7 arm64 | Cashier POS |
 
-The strongest proof is the Device 3 or Device 4 browser opening a page served from its own IP while the backend runs on Device 1, plus the Device 1 and Device 2 terminal outputs showing the containers and logs. Use any non-Device-1 machine as the client. Device 2 can also serve as the client for the gateway role, but the cleanest backend versus client split is Device 1 against Device 3, 4, 5, or 6.
+Other devices captured in the same session:
 
-## 4. Evidence checklist
-
-Note: the 2026-12-21 recapture used the simplified list: machine identity, service status, logs, and selected screenshots for Devices 1 to 5. The longer checklist below is kept as reference for an optional complete capture. The files actually captured are listed in `evidence/README.md`.
-
-Capture every item below. Suggested file names use the pattern `PD-<number>-<slug>.png` or `.txt`.
-
-### 4.1 Client machine identity
-
-| ID | Machine | Capture | Command or view | What it proves | File name | Status |
-|---|---|---|---|---|---|---|
-| PD-01 | Client, for example Device 4 | Hostname and IPv4 configuration | `hostname` and `ipconfig /all` on Windows, or `hostname` and `ifconfig` on macOS | Client machine identity and local network address | PD-01-client-hostname-ip.png | PENDING |
-| PD-02 | Client | Tailscale address and peer list | `tailscale ip -4` and `tailscale status` | Client is a separate tailnet node, not Device 1 | PD-02-client-tailscale.png | PENDING |
-| PD-03 | Client | System information | `systeminfo` on Windows, or `sw_vers` plus `uname -a` on macOS | Operating system and machine profile | PD-03-client-systeminfo.png | PENDING |
-| PD-04 | Device 1 | Hostname and IPv4 configuration | `hostname` and `ipconfig /all` | Backend host is a different machine from the client | PD-04-backend-hostname-ip.png | PENDING |
-| PD-05 | Device 1 | Tailscale address and peer list | `tailscale ip -4` and `tailscale status` | Both machines appear as separate tailnet nodes with different addresses | PD-05-backend-tailscale.png | PENDING |
-
-### 4.2 Service status and containers
-
-| ID | Machine | Capture | Command or view | What it proves | File name | Status |
-|---|---|---|---|---|---|---|
-| PD-06 | Device 1 | Container status | `docker compose ps` in `device1-erpnext-admin-build4` | `restaurant-api` and `web` are running and healthy | PD-06-device1-compose-ps.png | PENDING |
-| PD-07 | Device 2 | Container status | `docker compose ps` in `device2-kong-kiosk-build4` | `kong` and `web` are running and healthy | PD-07-device2-compose-ps.png | PENDING |
-| PD-08 | Devices 3 to 6 | Container status | `docker compose ps` in each device folder | Each frontend container is running and healthy | PD-08-device3-6-compose-ps.png | PENDING |
-| PD-09 | Device 1 | Running processes inside container | `docker compose top` or `docker compose exec restaurant-api ps` | The API is a separate Node.js process inside its own container | PD-09-device1-processes.png | PENDING |
-| PD-10 | Device 2 | Kong service route state | `curl.exe http://127.0.0.1:8001/routes` and `curl.exe http://127.0.0.1:8001/services` | Kong has the `restaurant-api` service and `api-v1` route | PD-10-kong-routes.png | PENDING |
-
-### 4.3 API communication and logs
-
-| ID | Machine | Capture | Command or view | What it proves | File name | Status |
-|---|---|---|---|---|---|---|
-| PD-11 | Device 2 | Gateway logs during an order flow | `docker compose logs --tail 50 kong` | Requests from Devices 3 to 6 hit `/api/v1` through Kong | PD-11-kong-logs.png | PENDING |
-| PD-12 | Device 1 | API logs during an order flow | `docker compose logs --tail 50 restaurant-api` | API receives the forwarded requests and writes `db.json` | PD-12-api-logs.png | PENDING |
-| PD-13 | Client | Gateway health from the client | `curl.exe -m 5 http://100.118.239.37:8000/api/v1/health` | Client reaches the gateway over Tailscale | PD-13-client-gateway-health.png | PENDING |
-| PD-14 | Client | Direct backend health from the client | `curl.exe -m 5 http://100.105.53.114:4000/api/v1/health` | Client reaches Device 1 API over Tailscale and gets `ok: true` | PD-14-client-backend-health.png | PENDING |
-| PD-15 | Device 1 | Database file after an order | `Get-Content api-data\db.json -Raw` or Admin evidence | Data is stored only on Device 1 | PD-15-db-json.png | PENDING |
-
-### 4.4 Separate-machine browser proof
-
-| ID | Client | Capture | What it proves | File name | Status |
-|---|---|---|---|---|---|
-| PD-16 | Device 4 KDS | Browser address bar showing `http://100.114.95.69:3000` or `http://localhost:3000` on Device 4 with an active order paid from Device 3 | KDS runs on its own machine and reads data from Device 1 through Kong on Device 2 | PD-16-kds-on-device4.png | PENDING |
-| PD-17 | Device 3 POS | Browser address bar showing `http://localhost:3000` on Device 3 with the Kiosk order lobby listing an order placed on Device 2 | POS on a different machine sees the kiosk order through Kong | PD-17-pos-on-device3.png | PENDING |
-| PD-18 | Device 5 Monitor | Browser view of the Monitor page with the order moving from PREPARING to READY FOR PICKUP | The monitor on a third machine reflects KDS actions in real time | PD-18-monitor-on-device5.png | PENDING |
-| PD-19 | Device 1 Admin | Admin health bar showing Kong CE, Kiosk, POS, KDS, Monitor, and Employee Portal ONLINE | All six devices are reachable as separate nodes | PD-19-admin-health-bar.png | PENDING |
-| PD-20 | Device 6 Portal | Employee Portal signed in and clocked in on Device 6 | Employee frontend on its own machine writes attendance to Device 1 | PD-20-portal-on-device6.png | PENDING |
-
-### 4.5 Microservice boundary evidence
-
-| ID | Capture | What it proves | File name | Status |
+| Device | Hostname | Tailscale IP | OS | Role |
 |---|---|---|---|---|
-| PD-21 | Screenshot of each device's `docker-compose.yml` services section or `docker compose config --services` output | Each device is its own Compose project with its own containers | PD-21-compose-services.png | PENDING |
-| PD-22 | `docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"` on Device 1 and Device 2 | Containers are distinct processes with distinct published ports | PD-22-docker-ps.png | PENDING |
-| PD-23 | Tailscale status from any device showing all six nodes | Six separate hosts on the private network | PD-23-tailscale-six-nodes.png | PENDING |
-| PD-24 | Browser view of Device 1 Admin `http://100.105.53.114:3000` opened from Device 2 or another client | Admin interface is reachable from a remote client machine | PD-24-admin-from-client.png | PENDING |
+| Device 2 | laptop-j78aqhmc | 100.118.239.37 | Windows | Kong gateway and Kiosk |
+| Device 4 | laptop-4fi9pue0 | 100.114.95.69 | Windows | Kitchen Display System |
+| Device 5 | desktop-bg8kfd4 | 100.88.45.23 | Windows | Customer Order Monitor |
+| Device 6 | desktop-mi4au3c | 100.70.163.86 | Windows | Employee Portal, pending capture |
 
-## 5. Order of capture during the session
+Device 1 and Device 3 are separate machines: Device 1 has hostname WIN10-04192025 and address 100.105.53.114, while Device 3 has hostname Johns-MacBook-Air, local Wi-Fi address 172.20.10.2, and Tailscale address 100.83.133.63.
 
-1. Power on Device 1 and Device 2 first. Start Tailscale and Docker Desktop on both.
-2. Run PD-04, PD-05, PD-06, PD-09, PD-10 on Device 1 and Device 2.
-3. Power on the client device, for example Device 4, and Device 3. Capture PD-01, PD-02, PD-03 on the client and PD-13, PD-14.
-4. Start all device packages. Capture PD-07, PD-08, PD-19, PD-21, PD-22, PD-23.
-5. Run the end-to-end order flow: Kiosk order on Device 2, payment on Device 3, ticket on Device 4, monitor update on Device 5. Capture PD-11, PD-12 as the flow runs, and PD-16, PD-17, PD-18.
-6. Open Admin from a client machine PD-24 and capture PD-15, PD-19.
-7. Sign in on the Employee Portal on Device 6 and clock in. Capture PD-20.
-8. Copy every file into `evidence/` with the suggested file names.
+## 4. Captured evidence
 
-## 6. Commands reference
+### 4.1 Log files in `evidence/logs/`
 
-```powershell
-# Client machine identity
-hostname
-ipconfig /all
-systeminfo
-tailscale ip -4
-tailscale status
+| File | Device and owner | What the file shows | Status |
+|---|---|---|---|
+| `device-evidence-Device1-WIN10-04192025.txt` | Device 1, Rolando | Host WIN10-04192025, Tailscale 100.105.53.114, Windows systeminfo, six-node Tailscale status, `restaurant-api` and `web` Up healthy on ports 4000 and 3000, local UI HTTP 200, API health `ok:true`, ERPNext true, orders 5, queue 5 | Captured |
+| `device-evidence-Device2-LAPTOP-J78AQHMC.txt` | Device 2, Kevin | Host LAPTOP-J78AQHMC, Tailscale 100.118.239.37, `kong` and `web` Up healthy on ports 8000, 127.0.0.1:8001, and 3000, local UI HTTP 200, API health `ok:true` | Captured |
+| `device-evidence-Device3-johns-macbook-air.txt` | Device 3, Carlo | Host Johns-MacBook-Air, macOS 15.7.7 build 24G720 arm64, local IP 172.20.10.2, Tailscale 100.83.133.63, six-node Tailscale status, `device3-pos-build4-web-1` Up healthy on port 3000, UI HTTP 200, device-to-Kong and device-to-Device-1 health both `ok:true` | Captured |
+| `device-evidence-Device4-LAPTOP-4FI9PUE0.txt` | Device 4, James | Host LAPTOP-4FI9PUE0, Tailscale 100.114.95.69, UI HTTP 200, API health `ok:true`. The `docker compose ps` section shows only a header because the running container is named `device4-kds-web-1`. The `docker ps` table in the same file shows that container Up healthy on port 3000 | Captured |
+| `device-evidence-Device5-DESKTOP-BG8KFD4.txt` | Device 5, Eliza, Windows user Jenell Martinez | Host DESKTOP-BG8KFD4, Tailscale 100.88.45.23, `device5-monitor-build4-web-1` Up healthy on port 3000, UI HTTP 200, API health `ok:true` | Captured |
+| `combined-connectivity-log.txt` | Observer Kevin, laptop LAPTOP-J78AQHMC | Timestamp 2026-12-22 00:43 PHT. Tailscale peer list, Device 2 containers healthy, HTTP status of all six device pages on port 3000, API health for Device 1 and Kong, Device 1 server-side health probe for all six targets, and ERPNext queue summary | Captured |
+| `kong-access-log.txt` | Device 2, Kevin | Timestamp 2026-12-21 23:57 PHT, last 15 minutes of Kong CE logs. Contains 511 request lines to `/api/v1` from the device browsers | Captured |
+| `device-evidence-Device6-DESKTOP-MI4AU3C.txt` | Device 6, Jykhel | Expected file name when Device 6 is captured | Pending |
 
-# macOS client equivalents
-hostname
-ifconfig
-sw_vers
-uname -a
-tailscale ip -4
-tailscale status
+Key results in `combined-connectivity-log.txt`:
 
-# Container status and processes
-docker compose ps
-docker compose top
-docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+| Check | Result |
+|---|---|
+| Device 1 to Device 5 pages on port 3000 | HTTP 200 each |
+| Device 6 page on port 3000 | HTTP 000, offline |
+| Device 1 server-side probe | `kong: true`, `kiosk: true`, `pos: true`, `kds: true`, `monitor: true`, `portal: false` |
+| Device 1 API health and Kong health | `ok:true`, `api:true`, `erpnext:true`, `erpnext_enabled:true`, orders 5, queue 5 |
 
-# Logs during an order flow
-docker compose logs --tail 50 kong
-docker compose logs --tail 50 restaurant-api
+### 4.2 Screenshots in `evidence/screenshots/`
 
-# Gateway and backend checks from the client
-curl.exe -m 5 http://100.118.239.37:8000/api/v1/health
-curl.exe -m 5 http://100.105.53.114:4000/api/v1/health
-curl.exe -m 5 http://100.118.239.37:8000/api/v1/menu
+There are 30 screenshots, renamed `Device#-description.png`. The original filename for each is in `evidence/README.md`.
 
-# Kong admin routes and services on Device 2
-curl.exe http://127.0.0.1:8001/routes
-curl.exe http://127.0.0.1:8001/services
-```
+#### `screenshots/localhost-url/` 7 files
 
-On macOS replace `curl.exe` with `curl` and `ipconfig /all` with `ifconfig`.
+Browser address bar visibly shows `localhost:3000`, showing the interface running on the device itself while it reaches the backend over Tailscale.
 
-## 7. What must not appear in evidence
+| File | What it shows |
+|---|---|
+| `Device1-Admin-dashboard-localhost-url.png` | Device 1 Admin dashboard at localhost:3000. Health chips: ERPNext, Kong CE, Kiosk, POS, KDS, Monitor ONLINE. Employee Portal OFFLINE because Device 6 was absent. Daily Sales Z-Read and live orders |
+| `Device2-Kiosk-welcome-localhost-url.png` | Device 2 Customer Kiosk welcome screen at localhost:3000 |
+| `Device3-POS-main-screen-localhost-url.png` | Device 3 Cashier POS main screen at localhost:3000 with menu grid and New Order panel |
+| `Device4-KDS-active-queue-localhost-url.png` | Kitchen Display System at localhost:3000 with active tickets and Prep stock. Original file name was carlodevice3_7.png, but the screen is the KDS page |
+| `Device4-KDS-active-ticket-localhost-url.png` | Device 4 KDS at localhost:3000 with active ticket order 006 |
+| `Device5-Monitor-order-009-ready-announcement-localhost-url.png` | Device 5 Monitor at localhost:3000, PREPARING 5, READY FOR PICKUP 3, and the toast Order 009 is ready for pickup |
+| `Device5-Monitor-preparing-5-ready-3-call-buttons-localhost-url.png` | Device 5 Monitor at localhost:3000 with ready orders 009, 010, 013 and their Please collect and Call buttons |
 
-- No `.env` contents, API key, API secret, or token. Blur or omit any ERPNext credential panel.
-- No personal account email addresses if the instructor requires them hidden. Tailscale account names are acceptable machine identity data.
-- No launcher log that contains private paths or credentials.
-- No edited or staged screenshots. Capture the real screen.
+#### `screenshots/terminal-docker/` 2 files
+
+| File | What it shows |
+|---|---|
+| `Device1-VSCode-tailscale-and-docker-compose-ps.png` | Device 1 VS Code terminal with `tailscale status` showing the six nodes, then `docker compose ps` showing `restaurant-api` and `web` Up and healthy on ports 4000 and 3000 |
+| `Device2-VSCode-docker-compose-ps.png` | Device 2 VS Code terminal with `docker compose ps` showing `kong` and `web` Up and healthy on ports 8000, 127.0.0.1:8001, and 3000 |
+
+#### `screenshots/device-interfaces/` 21 files
+
+| File | What it shows |
+|---|---|
+| `Device1-Admin-live-orders-reports.png` | Admin live orders 006 to 014 with statuses, Peak hour report, and Top-selling items today |
+| `Device1-Admin-menu-availability-inventory.png` | Admin Menu availability switches and Inventory stock levels with Instant Restock on low stock, for example Mushrooms |
+| `Device1-Admin-restocks-employees.png` | Admin inventory lower rows, Load sample orders buttons, Recent restocks, and Employees Directory with employee EMP-001 |
+| `Device2-Kiosk-item-customization.png` | Kiosk item modal for Fazbear Pepperoni Supreme with options, Special instructions, quantity, and Add to order at P420 |
+| `Device2-Kiosk-order-review.png` | Kiosk Your order panel, Dine In, Subtotal 420, VAT 50.40, Total 470.40, Place Order |
+| `Device2-Kiosk-order-007-confirmation.png` | Kiosk order placed confirmation, order 007, pay at the cashier, total P470.40 including VAT, Table 2 |
+| `Device3-POS-empty-order.png` | Cashier POS with an empty New Order panel, lower resolution capture |
+| `Device3-POS-empty-order-hires.png` | Cashier POS with an empty New Order panel, high resolution capture |
+| `Device3-POS-unpaid-kiosk-orders.png` | POS Unpaid Kiosk Orders modal listing orders 006 to 012 with Load and Void buttons |
+| `Device3-POS-order-006-loaded.png` | POS with kiosk order 006 loaded, 1 Fazbear Pepperoni Supreme, Table 1, Guests 2, total P470.40 |
+| `Device3-POS-cash-payment-dialog.png` | POS Take Payment dialog, Cash selected, cash received 470.4, keypad, change P0.00 |
+| `Device3-POS-payment-received-receipt.png` | POS Payment Received receipt for order 006, Dine-in, party size 2, subtotal 420, VAT 50.40, total 470.40, paid by Cash, Print receipt button |
+| `Device4-KDS-idle-empty-queue.png` | KDS idle screen: No open orders. Enjoy the quiet while it lasts. Prep stock sidebar visible |
+| `Device4-KDS-active-queue-5-tickets.png` | KDS queue with 5 preparing tickets, orders 006 to 010, Rush and Bump buttons, Prep stock sidebar |
+| `Device4-KDS-active-queue-8-tickets.png` | KDS queue with 8 tickets, orders 006 to 013, including Unrush state and Prep stock |
+| `Device4-KDS-queue-with-ready-footer.png` | KDS queue with the Ready for Pickup footer showing orders 009, 010, and 013 with Picked up buttons |
+| `Device5-Monitor-idle-empty.png` | Customer Order Monitor with no orders: PREPARING 0 and READY FOR PICKUP 0 |
+| `Device5-Monitor-preparing-1-order.png` | Monitor showing order 006, Table 1, in PREPARING |
+| `Device5-Monitor-preparing-4-orders.png` | Monitor showing orders 006 to 009 on Tables 1 to 4 in PREPARING |
+| `Device5-Monitor-preparing-8-orders.png` | Monitor showing orders 006 to 013 on Tables 1 to 8 in PREPARING |
+| `Device5-Monitor-preparing-5-ready-3.png` | Monitor showing PREPARING 5, orders 006 to 008, 011, and 012, and READY FOR PICKUP 3, orders 009, 010, and 013 |
+
+## 5. Requirement coverage
+
+| Classroom proof point | How the captured evidence covers it |
+|---|---|
+| Client machine is different from backend host | Device 1 log shows WIN10-04192025 at 100.105.53.114. Device 3 log shows Johns-MacBook-Air, local IP 172.20.10.2, Tailscale 100.83.133.63, macOS 15.7.7. `tailscale status` in both logs lists the separate peers |
+| Hostname and IP address | Device 1 and Device 3 evidence logs, plus `Device1-VSCode-tailscale-and-docker-compose-ps.png` and `Device3-POS-main-screen-localhost-url.png` |
+| System information | Windows `systeminfo` in Device 1, 2, 4, 5 logs. macOS `sw_vers` and `uname -a` in Device 3 log |
+| Service status | Per-device `docker compose ps` and `docker ps` sections in logs, plus the two terminal screenshots. Device 4 uses its `docker ps` row as noted |
+| Deployment logs | `kong-access-log.txt`, container log tails in each device evidence file, and `Device2-VSCode-docker-compose-ps.png` |
+| API communication | `combined-connectivity-log.txt` direct API and Kong health plus six-target probe. Device 3 log curls Kong and Device 1 directly. Kong log shows `/api/v1` requests |
+| Separate web interfaces on separate machines | `localhost-url` screenshots for Devices 1, 2, 3, 4, and 5, plus the per-device logs and device interface screenshots |
+| Microservices implementation | Six separate hostnames and addresses, per-device Compose stacks, Device 2 Kong gateway routing to Device 1, and container status in each log |
+
+## 6. Pending evidence and notes
+
+- **Device 6, Employee Portal, pending.** Jykhel was absent and the device was offline during the recapture. No Device 6 log or screenshots exist yet. The combined log shows HTTP 000 and `portal: false`, and `Device1-Admin-dashboard-localhost-url.png` shows Employee Portal as OFFLINE. This is a capture gap only. The system was demonstrated live on 2026-12-19 with all six devices working and no bugs observed. Later capture should add `logs/device-evidence-Device6-DESKTOP-MI4AU3C.txt`, Device 6 screenshots, and a fresh combined log.
+- **Device 4 container name.** In `device-evidence-Device4-LAPTOP-4FI9PUE0.txt` the `docker compose ps` section is empty because the running container is named `device4-kds-web-1`, not the build4 project name. The same file's `docker ps` row shows `device4-kds-web-1 Up 46 minutes healthy` on port 3000, and Local UI returns HTTP 200. The group skipped the optional recapture as not needed.
+- **No credentials.** No password, API key, or access token is in any evidence file. The Device 1 log includes the ERPNext site address inside an ERPNext error message about a missing Valuation Rate, which is site information, not a credential.
+
+## 7. Capture scripts
+
+The evidence was produced with the scripts in the working `ps1/` folder outside the repo:
+
+- `CAPTURE-EVIDENCE-Device1.ps1`, `-Device2.ps1`, `-Device4.ps1`, `-Device5.ps1`, `-Device6.ps1` with `.cmd` wrappers
+- `CAPTURE-EVIDENCE-Device3.command` for macOS
+- `collect-recapture-evidence.ps1` for the combined connectivity log
+- `save-kong-log.ps1` for the Kong access log
 
 ## 8. Sign-off block
-
-Fill after the capture session. This table is the cover page for the evidence folder.
 
 | Field | Value |
 |---|---|
@@ -173,9 +167,9 @@ Fill after the capture session. This table is the cover page for the evidence fo
 | Backend host hostname | win10-04192025 |
 | Backend Tailscale IP | 100.105.53.114 |
 | Captured by | Rolando, Kevin, Carlo, James, Eliza. Jykhel absent |
-| Files placed in evidence/ | 5 device evidence logs, combined-connectivity-log.txt, kong-access-log.txt, 30 screenshots in 3 categories. Index in `evidence/README.md` |
-| Items failed or skipped | Device 6 Employee Portal pending. Device 4 `docker compose ps` empty because its container is named `device4-kds-web-1`; `docker ps` shows it healthy. Recapture skipped, not needed |
+| Files placed in evidence/ | 7 log files and 30 screenshots in 3 categories. Full index in `evidence/README.md` |
+| Items failed or skipped | Device 6 Employee Portal pending. Device 4 `docker compose ps` empty because its container name differs; `docker ps` shows it healthy. Recapture skipped, not needed |
 
 ## 9. Evidence index
 
-`evidence/README.md` lists every file placed in the folder and the claim it supports. Keep file names matching the checklist so the index and the document stay aligned.
+`evidence/README.md` lists every file in this folder, the original screenshot names, and the claim each file supports.

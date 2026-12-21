@@ -9,7 +9,7 @@
 
 | Status | Meaning |
 |---|---|
-| PASS | Worked during the live demonstration. Actual result per group leader confirmation: no bug observed. Screenshot evidence is pending the 2026-12-21 capture session |
+| PASS | Worked during the live demonstration. Actual result per group leader confirmation: no bug observed. Recapture evidence for Devices 1 to 5 is stored in `..\..\07-Proof-of-Deployment\evidence\`; Device 6 evidence is pending |
 | NOT TESTED | Not exercised during the live demonstration. Expected result is derived from source code review only |
 
 The group leader confirmed on 2026-12-20 that no feature was left untested and no bugs were seen in the presentation. Negative validation paths that were not part of the demonstration are marked NOT TESTED instead of assumed.
@@ -92,9 +92,9 @@ The group leader confirmed on 2026-12-20 that no feature was left untested and n
 |---|---|---|---|---|---|---|
 | TC-38 | Tailscale connectivity | All six devices powered on | Run tailscale status on any device | Six nodes present with correct 100.x.x.x addresses | Worked in live demonstration. No defect observed | PASS |
 | TC-39 | Docker deployment on all devices | Packages extracted. Docker Desktop running | Run docker compose up -d --build in each device folder | All containers running and healthy. Pages load on port 3000 | Worked in live demonstration. No defect observed | PASS |
-| TC-40 | Separate client and backend machine | Client is not Device 1 | Open a device UI from another machine and run an order flow | Flow completes across machines. Backend logs show requests on Device 1 | Worked in live demonstration. Leader confirmed separate machines. Screenshot evidence pending recapture | PASS |
-| TC-41 | Kong gateway routing | Kong running on Device 2 | Inspect Device 2 logs during POS or KDS action | Gateway logs show /api/v1 requests forwarded to Device 1 | Worked in live demonstration. No defect observed. Evidence screenshot pending | PASS |
-| TC-42 | Microservices identification | All containers running | Run docker compose ps on Device 1 and Device 2 | Device 1 shows restaurant-api and web. Device 2 shows kong and web. Each device has its own Compose project | Worked in live demonstration. No defect observed. Evidence screenshot pending | PASS |
+| TC-40 | Separate client and backend machine | Client is not Device 1 | Open a device UI from another machine and run an order flow | Flow completes across machines. Backend logs show requests on Device 1 | Worked in live demonstration. Leader confirmed separate machines. Evidence in device-evidence logs for Devices 1 and 3 and combined-connectivity-log.txt | PASS |
+| TC-41 | Kong gateway routing | Kong running on Device 2 | Inspect Device 2 logs during POS or KDS action | Gateway logs show /api/v1 requests forwarded to Device 1 | Worked in live demonstration. No defect observed. Evidence captured in logs and screenshots for Devices 1 to 5 | PASS |
+| TC-42 | Microservices identification | All containers running | Run docker compose ps on Device 1 and Device 2 | Device 1 shows restaurant-api and web. Device 2 shows kong and web. Each device has its own Compose project | Worked in live demonstration. No defect observed. Evidence captured in logs and screenshots for Devices 1 to 5 | PASS |
 
 ## 9. Summary
 

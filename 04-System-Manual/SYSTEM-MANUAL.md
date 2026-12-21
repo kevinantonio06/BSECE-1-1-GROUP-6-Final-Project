@@ -22,7 +22,7 @@ Start order for a full service:
 
 If a page shows `Can't reach the server. Retrying`, the API is unreachable. Check Tailscale on Device 2, then Kong on Device 2, then the Device 1 API.
 
-Screenshots were not yet captured for this manual as of the document date. Section 7 lists the screenshots to take during the proof-of-deployment session.
+Interface screenshots were captured for Devices 1 to 5 during the 2026-12-21 recapture session and are stored in `..\07-Proof-of-Deployment\evidence\screenshots\` using `Device#-description.png` names. Device 6 screenshots are pending. The manual stays text-only, and section 7 keeps the extended checklist for optional extra captures.
 
 ## 1. Administrator on Device 1
 
@@ -307,11 +307,11 @@ Tickets are sorted by rush priority and then by oldest time.
 | `not_clocked_in` | No open shift. Tap Clock In first |
 | `Can't reach the server` | Device 2 Kong or Device 1 API unreachable |
 
-## 7. Screenshots to capture
+## 7. Extended screenshot checklist (optional)
 
-The manual will be illustrated during the proof-of-deployment session. Recommended captures:
+The captured screenshots for Devices 1 to 5 are in `..\07-Proof-of-Deployment\evidence\screenshots\`. The S IDs below are planning IDs from the original capture plan and are not the final filenames. Device 6 items remain pending.
 
-| ID | Screenshot |
+| ID | Planned capture |
 |---|---|
 | S01 | Device 1 Admin dashboard with node health chips all ONLINE |
 | S02 | Device 1 Daily Sales Z-Read with paid orders |
