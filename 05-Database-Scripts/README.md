@@ -246,4 +246,4 @@ docker compose up -d --build
 
 ## 10. Format note for the submission
 
-The Classroom requirement uses the title "Database scripts", which usually means `.sql` files. This build has no SQL database and no SQL scripts are used at runtime. This folder provides the equivalent artifacts for the actual implementation: a JSON Schema file, the seed data, and an initialization and reset script. A documentation-only SQL mirror can be added if the instructor requires `.sql` files.
+The Classroom requirement uses the title "Database scripts", which usually means `.sql` files. This build has no SQL database and no SQL scripts are used at runtime. This folder provides the equivalent artifacts for the actual implementation: a JSON Schema file, the seed data, and an initialization and reset script. The requirement was confirmed through the group leader: the JSON Schema, seed files, and reset script are accepted. No `.sql` files are required.
