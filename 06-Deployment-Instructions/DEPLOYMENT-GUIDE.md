@@ -346,7 +346,7 @@ The Classroom requirement asks for evidence that the client or presentation comp
 | Client view from another machine | Browser on a non-host device opening the UI URL and the Admin health bar showing ONLINE |
 | Network proof | `tailscale status` from the client showing both the client and Device 1 |
 
-Save screenshots and log files in `07-Proof-of-Deployment/evidence/`. The checklist is in `07-Proof-of-Deployment/PROOF-OF-DEPLOYMENT.md`.
+Save screenshots and log files in `07-Proof-of-Deployment/evidence/`. The evidence index is `07-Proof-of-Deployment/evidence/README.md` and the proof record is `07-Proof-of-Deployment/PROOF-OF-DEPLOYMENT.md`.
 
 ## 12. Troubleshooting
 

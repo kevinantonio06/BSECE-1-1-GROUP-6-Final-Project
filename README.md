@@ -3,7 +3,7 @@
 Final Project and Final Examination submission
 BSECE 1-1, Group 6, Presenter #1
 Submitted to: Engr. Dennis Garcia, ECE, MSIT
-Date: 2026-12-20
+Date: 2026-12-22
 
 A six-device, microservice-based restaurant management system for a themed pizza restaurant. It covers the full service cycle: customer self-service ordering, cashier payment, kitchen processing, order status display, inventory and sales reporting, employee time tracking, and ERPNext synchronization.
 
@@ -174,12 +174,12 @@ BSECE 1-1 - GROUP #6 - PRESENTER #1/
     Device1-ERPNext-Admin-Build4.3/
       device1-erpnext-admin-build4/
         api/            server.js, erpnext.js, erp-setup.js, Dockerfile, package.json
-        api-data/       db.json persistent store
+        api-data/       runtime data folder; db.json is created on first run and excluded from the repo and zip
         data/           menu_items.json, inventory_items.json, recipes.json seed files
         web/            index.html, config.js, theme.css, theme.js, logo.png, assets/
         docker-compose.yml, nginx.conf, README.md, START-DEVICE.bat, START-DEVICE.command
         .env.example    Template only. The real .env is excluded from this submission
-      launcher/         Launcher.exe, launcher.ps1, launch.cmd, target.txt, LAUNCHER-README.md
+      launcher/         Launcher.exe, launcher.ps1, launch.cmd, target.txt, LAUNCHER-README.md, build/ with Launcher.cs and icon build scripts
     Device2-Kong-Kiosk-Build4.2/
       device2-kong-kiosk-build4/
         kong/kong.yml   Declarative Kong service and route

@@ -3,7 +3,7 @@
 **System:** Freddy Fazbear's Pizzeria Restaurant Management System
 **Group:** BSECE 1-1, Group 6, Presenter #1
 **Document date:** 2026-12-20
-**Sources:** Device 1 Build 4.3 and Devices 2 to 6 Build 4.2 source, `README-FINAL`, `HANDOFF-20261219-BUILD4.3-LOCKED.md`, live `tailscale status --json`
+**Sources:** Device 1 Build 4.3 and Devices 2 to 6 Build 4.2 source, build notes, live `tailscale status --json`
 
 ## 1. Architecture summary
 

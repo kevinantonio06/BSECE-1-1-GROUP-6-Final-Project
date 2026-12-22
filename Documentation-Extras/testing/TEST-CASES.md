@@ -12,7 +12,7 @@
 | PASS | Worked during the live demonstration. Actual result per group leader confirmation: no bug observed. Evidence for all six devices is stored in `..\..\07-Proof-of-Deployment\evidence\`; the Device 6 log is partial, with screenshots showing the portal |
 | NOT TESTED | Not exercised during the live demonstration. Expected result is derived from source code review only |
 
-The group leader confirmed on 2026-12-20 that no feature was left untested and no bugs were seen in the presentation. Negative validation paths that were not part of the demonstration are marked NOT TESTED instead of assumed.
+The group leader confirmed on 2026-12-20 that all features shown in the demonstration worked and no bugs were seen in the presentation. The 9 negative validation, secondary admin, and ERPNext edge paths listed below as NOT TESTED were not exercised during the demonstration and are not claimed as verified.
 
 ## 1. Customer Kiosk, Device 2
 
@@ -62,7 +62,7 @@ The group leader confirmed on 2026-12-20 that no feature was left untested and n
 | TC-22 | Inventory deduction on payment | Recipes loaded. Stock available | Note stock level. Pay an order with recipe ingredients | Ingredient stock decreases once at payment. Repeated PATCH does not deduct again | Worked in live demonstration. No defect observed | PASS |
 | TC-23 | Instant Restock | An item at or below reorder level | In Admin Inventory tap Instant Restock | Stock rises to normal seed level. Restock request recorded as received. ERPNext Material Receipt queued | Worked in live demonstration. No defect observed | PASS |
 | TC-24 | Manual stock update | Admin Inventory open | Change In stock value and Save | PUT /inventory/:code returns new stock_qty and the table updates | Worked in live demonstration. No defect observed | PASS |
-| TC-25 | ERPNext synchronization | ERPNext enabled with valid credentials | Complete a paid order. Wait for sync loop or PATCH response | Sales Invoice created with po_no reference. Stock Entry Material Issue created. Duplicate retries prevented by reference | Leader confirmed ERPNext synced during demonstration. No defect observed | PASS |
+| TC-25 | ERPNext synchronization | ERPNext enabled with valid credentials | Complete a paid order. Wait for sync loop or PATCH response | Sales Invoice created with po_no reference. Stock Entry Material Issue created. Duplicate retries prevented by reference | Leader confirmed ERPNext synced during the 2026-12-19 demonstration. On 2026-12-22, 5 stock jobs were queued and ERPNext rejected Stock Entries with 417 for missing Valuation Rate | PASS, caveat |
 | TC-26 | ERPNext menu refresh | ERPNext enabled | Start API and inspect menu prices | Item names and prices overlaid from ERPNext while local images remain | Implemented in source. Not separately demonstrated | NOT TESTED |
 | TC-27 | ERPNext unavailable behavior | ERPNext unreachable | Stop network to ERPNext and place an order | Order still created. Health shows erpnext false. Queue retains job for retry | Implemented in source. Not separately demonstrated | NOT TESTED |
 
@@ -92,7 +92,7 @@ The group leader confirmed on 2026-12-20 that no feature was left untested and n
 |---|---|---|---|---|---|---|
 | TC-38 | Tailscale connectivity | All six devices powered on | Run tailscale status on any device | Six nodes present with correct 100.x.x.x addresses | Worked in live demonstration. No defect observed | PASS |
 | TC-39 | Docker deployment on all devices | Packages extracted. Docker Desktop running | Run docker compose up -d --build in each device folder | All containers running and healthy. Pages load on port 3000 | Worked in live demonstration. No defect observed | PASS |
-| TC-40 | Separate client and backend machine | Client is not Device 1 | Open a device UI from another machine and run an order flow | Flow completes across machines. Backend logs show requests on Device 1 | Worked in live demonstration. Leader confirmed separate machines. Evidence in device-evidence logs for Devices 1 and 3 and combined-connectivity-log.txt | PASS |
+| TC-40 | Separate client and backend machine | Client is not Device 1 | Open a device UI from another machine and run an order flow | Flow completes across machines. Device 1 health and data reflect the order, and the Kong gateway log shows forwarded requests | Worked in live demonstration. Leader confirmed separate machines. Evidence in device-evidence logs for Devices 1 and 3 and combined-connectivity-log.txt | PASS |
 | TC-41 | Kong gateway routing | Kong running on Device 2 | Inspect Device 2 logs during POS or KDS action | Gateway logs show /api/v1 requests forwarded to Device 1 | Worked in live demonstration. No defect observed. Evidence captured in logs and screenshots for Devices 1 to 5 | PASS |
 | TC-42 | Microservices identification | All containers running | Run docker compose ps on Device 1 and Device 2 | Device 1 shows restaurant-api and web. Device 2 shows kong and web. Each device has its own Compose project | Worked in live demonstration. No defect observed. Evidence captured in logs and screenshots for Devices 1 to 5 | PASS |
 

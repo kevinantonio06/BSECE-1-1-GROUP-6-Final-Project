@@ -82,8 +82,8 @@ Captured evidence for all six devices is stored in `..\07-Proof-of-Deployment\ev
 
 ### 3.5 Tests that remain unverified by independent evidence
 
-- All PASS results rely on group leader attestation from the live demonstration. Evidence for all six devices is stored in the evidence folder. The Device 6 log is partial, but its screenshots show the portal interface.
-- Ten negative and secondary paths are marked NOT TESTED in `TEST-CASES.md` and listed in `ACCEPTANCE-TEST.md`.
+- All PASS results rely on group leader attestation from the live demonstration. Evidence for all six devices is stored in the evidence folder. The Device 6 log is partial; one screenshot shows localhost:3000 and the other three are page captures.
+- Nine negative and secondary paths are marked NOT TESTED in `TEST-CASES.md` and listed in `ACCEPTANCE-TEST.md`.
 - Physical printer output was not tested because no hardware printer was attached. Receipt and thermal print layouts were verified through the browser print popup.
 
 ### 3.6 Verification checks performed

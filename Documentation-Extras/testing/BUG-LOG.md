@@ -3,7 +3,7 @@
 **System:** Freddy Fazbear's Pizzeria Restaurant Management System
 **Group:** BSECE 1-1, Group 6, Presenter #1
 **Document date:** 2026-12-20
-**Sources:** Build handoff `HANDOFF-20261219-BUILD4.3-LOCKED.md`, Device 1 Build 4.3 source and README, group leader confirmation on 2026-12-20
+**Sources:** Build notes, Device 1 Build 4.3 source and README, group leader confirmation on 2026-12-20
 
 ## 1. Status summary
 
@@ -13,9 +13,9 @@
 | Bugs recorded during development | 5 |
 | Fixed bugs | 5 |
 | Open bugs | 0 |
-| Known limitations, not bugs | 6, listed in section 4 |
+| Known limitations, not bugs | 7, listed in section 4 |
 
-The leader confirmed on 2026-12-20: no feature was left untested and no bug was seen during the presentation. Evidence for Devices 1 to 5 was collected on 2026-12-21 to 2026-12-22. Device 6 log and screenshots were added on 2026-12-22; its log is partial because Docker was not running during the script run, while the screenshots show the portal interface.
+The leader confirmed on 2026-12-20: all features shown in the demonstration worked and no bug was seen during the presentation. Evidence for Devices 1 to 5 was collected on 2026-12-21 to 2026-12-22. Device 6 log and screenshots were added on 2026-12-22; its log is partial because Docker was not running during the script run, while the screenshots show the portal interface.
 
 ## 2. Bug records
 
@@ -109,13 +109,14 @@ The leader confirmed on 2026-12-20: no feature was left untested and no bug was 
 | Browser audio gesture requirement | KDS chime and Monitor announcements need one click inside the page before audio can play |
 | One device package per laptop on port 3000 | Two packages from different builds cannot share a laptop at the same time |
 | ERPNext HRMS optional | Employee and Checkin sync needs the HRMS app. Failures never block local attendance |
+| ERPNext stock sync failed during recapture | At the 2026-12-22 capture, 5 stock jobs were queued and ERPNext rejected Stock Entry requests with 417 ValidationError for missing Valuation Rate. Manual stock posting needs valid valuation rates. The 2026-12-19 live demo synced per leader |
 | macOS launcher verification | Launcher passed syntax and mocked tests. Source handoff noted a real-device run still pending at that time |
 
 ## 5. Documentation defects corrected in this package
 
 | Item | Old text | Corrected text |
 |---|---|---|
-| Storage label | Device 1 README title and `README-FINAL.md` say SQLite | Data is stored in one JSON file `api-data/db.json`. No SQL database and no SQLite driver exist |
+| Storage label | Device 1 README title and older project notes say SQLite | Data is stored in one JSON file `api-data/db.json`. No SQL database and no SQLite driver exist |
 | Leader prompt IP table | Listed stale Device 2 to 6 addresses | Replaced with live Tailscale addresses in the README, network doc, and all device descriptions |
 | Tailnet suffix | Handoff says `tail1fb130.ts.net` | Live MagicDNS suffix is `tailab96a8.ts.net` |
 | Device 3 launcher README | Mentions old Kong IP `100.124.158.98` as an example warning | Current `config.js` uses `100.118.239.37`. Noted for awareness, source README left unmodified |

@@ -4,7 +4,7 @@
 **Group:** BSECE 1-1, Group 6, Presenter #1
 **Document date:** 2026-12-20
 **Status of this document:** Supplementary, separate from the eight Google Classroom items
-**Sources:** live `tailscale status --json` on Kevin's laptop, Device source `web/config.js`, `kong/kong.yml`, `HANDOFF-20261219-BUILD4.3-LOCKED.md`
+**Sources:** live `tailscale status --json` on Kevin's laptop, Device source `web/config.js`, `kong/kong.yml`, build notes
 
 ## 1. Network type
 

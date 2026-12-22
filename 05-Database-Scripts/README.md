@@ -21,7 +21,7 @@
 | Container defaults | Compose sets `DATA_DIR=/data` and `SEED_DIR=/seed` |
 | Concurrency | Single Node.js process. Requests are handled in one event loop with no external lock |
 
-This document replaces the "SQLite" label that appears in the Device 1 `README.md` title and in `README-FINAL.md`. Those notes are inaccurate. `api/package.json` contains no dependencies, and `server.js` stores everything in one JSON file.
+This document replaces the "SQLite" label that appears in the Device 1 `README.md` title and in older project notes. Those notes are inaccurate. `api/package.json` contains no dependencies, and `server.js` stores everything in one JSON file.
 
 ## 2. Files in this folder
 
@@ -113,7 +113,7 @@ Map of inventory item code to number. `GET /inventory` merges this map over the 
 | `code` | string | `EMP-001` format |
 | `name`, `role`, `photo` | string | Directory fields |
 | `rate`, `rate_type` | number, string | Pay rate, `Hourly` or `Daily` |
-| `pin` | string | Private, four digits, optional. Never returned by the API |
+| `pin` | string | Private, four digits, optional. Not returned by the public views; the legacy `/employees/:id/logs` routes return the full internal employee record including the PIN |
 | `salary`, `salary_period` | number, string | `Daily`, `Weekly`, or `Monthly` |
 | `shifts` | array | `{ id, in, out, manual }`. Newest first. Capped at 500 |
 | `logs` | array | Legacy manual attendance entries. Capped at 60 |

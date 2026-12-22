@@ -4,7 +4,7 @@
 **Group:** BSECE 1-1, Group 6, Presenter #1
 **Demonstration date:** 2026-12-19
 **Document date:** 2026-12-20
-**Evidence status:** Live demonstration completed with no bugs observed. Evidence for all six devices is stored in `..\..\07-Proof-of-Deployment\evidence\`. The Device 6 log is partial (Docker was not running), while its screenshots show the portal. Evidence references use the PD checklist in `..\..\07-Proof-of-Deployment\PROOF-OF-DEPLOYMENT.md` and screenshots S01 to S20 in the System Manual.
+**Evidence status:** Live demonstration completed with no bugs observed. Evidence for all six devices is stored in `..\..\07-Proof-of-Deployment\evidence\`. The Device 6 log is partial because Docker was not running; one Device 6 screenshot shows localhost:3000 and the other three are page captures. Captured evidence is indexed in `..\..\07-Proof-of-Deployment\evidence\README.md`.
 
 ## 1. Order of the live workflow
 
@@ -46,8 +46,8 @@ Note: evidence reference codes such as PD-01 and S01 are planning IDs from the o
 | AT-17 | Menu availability control | Admin marks item Sold out. Open Kiosk and POS | Item blocked immediately, then restored when toggled back | Worked in live demonstration | S03 | PASS |
 | AT-18 | Employee attendance | Device 6 Clock In then Clock Out | Shift recorded, attendance log shows time in, time out, hours | Worked in live demonstration | PD-20, S19 | PASS |
 | AT-19 | Payslip calculation | Device 6 My pay (estimate) and Payslip preview, then Print | Estimate matches rate times hours or shifts. Print dialog opens | Worked in live demonstration. Browser print popup | S20 | PASS |
-| AT-20 | ERPNext synchronization | Complete a paid order. Inspect health and ERPNext documents | Sales Invoice and Stock Entry created. Health erpnext true. Queue drains | Leader confirmed ERPNext synced during demonstration | PD-12 | PASS |
-| AT-21 | Gateway API communication | View Device 2 Kong logs during POS, KDS, and Monitor actions | Kong access log shows /api/v1 requests from Devices 3 to 6 forwarded to Device 1 | Worked in live demonstration. Evidence captured in logs/kong-access-log.txt | PD-11 | PASS |
+| AT-20 | ERPNext synchronization | Complete a paid order. Inspect health and ERPNext documents | Sales Invoice and Stock Entry created. Health erpnext true. Queue drains | Passed in the 2026-12-19 live demonstration per leader. On 2026-12-22 capture, 5 stock jobs were queued and ERPNext rejected Stock Entries with 417 for missing Valuation Rate | logs/device-evidence-Device1-WIN10-04192025.txt, logs/combined-connectivity-log.txt | PASS, caveat |
+| AT-21 | Gateway API communication | View Device 2 Kong logs during POS, KDS, and Monitor actions | Kong access log shows /api/v1 requests from Devices 2 to 5 browsers and health probes forwarded to Device 1 | Worked in live demonstration. Evidence captured in logs/kong-access-log.txt | logs/kong-access-log.txt | PASS |
 | AT-22 | Microservices implementation | Show docker compose services and running containers on Device 1 and Device 2, plus device packages | Separate Compose projects, containers, and processes per service. Not one app split into folders | Confirmed by source, per-device logs, and terminal screenshots | PD-09, PD-10, PD-21, PD-22 | PASS |
 | AT-23 | Admin node health | Open Device 1 Admin from Device 1 and from a client machine | Chips for ERPNext, Kong CE, Kiosk, POS, KDS, Monitor, Employee Portal show ONLINE | Worked in live demonstration | PD-19, PD-24, S01 | PASS |
 
@@ -66,19 +66,19 @@ Note: evidence reference codes such as PD-01 and S01 are planning IDs from the o
 
 | Requirement | Verified in live demo | Independent evidence captured | Note |
 |---|---|---|---|
-| Complete and working restaurant system | Yes | Captured for Devices 1 to 5 | Leader confirmed no bugs |
-| End-to-end process demonstrated | Yes | Captured for Devices 1 to 5 | Kiosk to POS to KDS to Monitor to reports |
-| Client machine different from backend host | Yes | Captured for Devices 1 to 5 | Use Device 3, 4, 5, or 6 as client against Device 1 |
-| VPN connection with proof of separate machine | Yes, Tailscale | Captured for Devices 1 to 5 | Hostname, IP, system info, service status, logs to capture |
-| Actual microservices implementation | Yes | Captured for Devices 1 to 5 | Kong gateway, separate device containers and processes |
-| API communication shown | Yes | Captured for Devices 1 to 5 | Kong logs and API logs to capture |
-| Running processes or containers shown | Yes | Captured for Devices 1 to 5 | docker compose ps and top to capture |
-| Logs shown | Yes | Captured for Devices 1 to 5 | Kong and API logs to capture |
+| Complete and working restaurant system | Yes | Captured (Device 6 log partial) | Leader confirmed no bugs |
+| End-to-end process demonstrated | Yes | Captured (Device 6 log partial) | Kiosk to POS to KDS to Monitor to reports |
+| Client machine different from backend host | Yes | Captured (Device 6 log partial) | Use Device 3, 4, 5, or 6 as client against Device 1 |
+| VPN connection with proof of separate machine | Yes, Tailscale | Captured (Device 6 log partial) | Hostname, IP, system info, service status, logs captured |
+| Actual microservices implementation | Yes | Captured (Device 6 log partial) | Kong gateway, separate device containers and processes |
+| API communication shown | Yes | Captured (Device 6 log partial) | Kong logs and API logs captured |
+| Running processes or containers shown | Yes | Captured (Device 6 log partial) | docker compose ps and container logs captured |
+| Logs shown | Yes | Captured (Device 6 log partial) | Kong and API logs captured |
 | Tables and records in JSON store | Yes | Partial | `db.json` inspected |
 | ERPNext synchronization | Yes, leader confirmed | Logs only | API health shows erpnext: true in device logs. No ERPNext UI screenshot |
 | Physical window or thermal printer | No | None | Browser print popup only. No hardware printer attached |
-| Early build or progress screenshots | Not applicable to demo | `Documentation-Extras/evidence/early-builds/early-build-snapshot.png` captured | One early build photo captured; more optional |
+| Early build or progress screenshots | Not applicable to demo | `Documentation-Extras/evidence/early-builds/early-build-snapshot.png` captured | One early build phone screenshot captured; no more optional items required |
 
 ## 5. Acceptance decision
 
-The live demonstration met the classroom requirements for a working system, end-to-end process, separate client machine, Tailscale proof of separate machines by live inspection, and microservices with gateway and logs. The submission package is complete for documentation. Devices 1 to 5 evidence was captured in the 2026-12-21 recapture session, and Device 6 log and screenshots were added on 2026-12-22. All are stored in `07-Proof-of-Deployment/evidence/`. The Device 6 log has empty container and health sections because Docker was not running, but its screenshots show the Employee Portal at localhost:3000. No evidence work remains.
+The live demonstration met the classroom requirements for a working system, end-to-end process, separate client machine, Tailscale proof of separate machines by live inspection, and microservices with gateway and logs. The submission package is complete for documentation. Devices 1 to 5 evidence was captured in the 2026-12-21 recapture session, and Device 6 log and screenshots were added on 2026-12-22. All are stored in `07-Proof-of-Deployment/evidence/`. The Device 6 log has empty container and health sections because Docker was not running, but one of its screenshots shows localhost:3000 and the other three are page captures of the Employee Portal. No evidence work remains.

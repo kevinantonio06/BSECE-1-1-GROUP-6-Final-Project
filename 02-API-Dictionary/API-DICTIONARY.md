@@ -128,16 +128,16 @@ Default port of the API service inside the container: `4000`.
 
 **Employee, public view returned by the API**
 
-Contains `id`, `code`, `name`, `role`, `photo`, `rate`, `rate_type`, `salary`, `salary_period`, `logs`, `shifts`, `has_pin`, `clocked_in`, `since`, `total_hours`, `shift_count`, `gross_pay`, and optional `erp_name`, `erp_sync`, `erp_error`. The `pin`, `fails`, and `lock_until` fields are never returned. Each shift is `{ "id", "in", "out", "manual" }`.
+Contains `id`, `code`, `name`, `role`, `photo`, `rate`, `rate_type`, `salary`, `salary_period`, `logs`, `shifts`, `has_pin`, `clocked_in`, `since`, `total_hours`, `shift_count`, `gross_pay`, and optional `erp_name`, `erp_sync`, `erp_error`. The public employee views omit `pin`, `fails`, and `lock_until`. The legacy `/employees/:id/logs` routes return the full internal employee record, PIN included. Each shift is `{ "id", "in", "out", "manual" }`.
 
 ## 3. Endpoint summary
 
 | # | Method | Path | Purpose | Primary consumer |
 |---|---|---|---|---|
-| 1 | GET | `/api/v1/health` | API health, ERPNext status, counts | Admin, launchers, Devices 3 to 6, Kong checks |
+| 1 | GET | `/api/v1/health` | API health, ERPNext status, counts | Admin, launchers, Kong checks |
 | 2 | POST | `/api/v1/health/probe` | Server-side HTTP 200 probe of device targets | Device 1 Admin health bar |
 | 3 | GET | `/api/v1/erpnext/status` | ERPNext enabled state and error | Diagnostics |
-| 4 | GET | `/api/v1/menu` | Menu list with prices and images | Kiosk, POS, Admin, launchers |
+| 4 | GET | `/api/v1/menu` | Menu list with prices and images | Kiosk, Admin, launchers |
 | 5 | GET | `/api/v1/availability` | Map of sold-out item codes | Kiosk, POS, Admin |
 | 6 | PUT | `/api/v1/availability/:code` | Set item availability | Admin |
 | 7 | GET | `/api/v1/orders` | List orders with filters | Kiosk, POS, KDS, Monitor, Admin |
@@ -145,12 +145,12 @@ Contains `id`, `code`, `name`, `role`, `photo`, `rate`, `rate_type`, `salary`, `
 | 9 | POST | `/api/v1/orders/bulk` | Create demo sample orders | Admin |
 | 10 | DELETE | `/api/v1/orders?sample=1` | Remove sample orders | Admin |
 | 11 | POST | `/api/v1/orders/reset` | Wipe orders and restart numbering | Admin |
-| 12 | PATCH | `/api/v1/orders/:no` | Update payment, status, items, table, or rush | POS, KDS, Admin |
+| 12 | PATCH | `/api/v1/orders/:no` | Update payment, status, items, table, or rush | POS, KDS |
 | 13 | GET | `/api/v1/inventory` | Inventory definitions with stock levels | KDS, Admin |
 | 14 | PUT | `/api/v1/inventory/:code` | Set stock level | Admin |
 | 15 | GET | `/api/v1/restocks` | Restock request history | Admin |
 | 16 | POST | `/api/v1/restocks` | Quick restock a low-stock item | Admin |
-| 17 | PATCH | `/api/v1/restocks/:id` | Update restock status | Admin |
+| 17 | PATCH | `/api/v1/restocks/:id` | Update restock status | No current frontend call found |
 | 18 | GET | `/api/v1/employees` | Employee directory without PINs | Admin |
 | 19 | POST | `/api/v1/employees` | Create an employee | Admin |
 | 20 | PATCH | `/api/v1/employees/:id` | Edit an employee | Admin |
@@ -195,7 +195,7 @@ Response 200:
 
 Status codes: 200.
 
-Used by: Device 1 Admin, Windows and macOS launchers, nginx and Docker health checks, Kong health chip, Devices 3 to 6 diagnostics.
+Used by: Device 1 Admin, Windows and macOS launchers, nginx and Docker health checks, Kong health chip.
 
 #### 2. POST /api/v1/health/probe
 
@@ -276,7 +276,7 @@ Response 200: array of menu items. Example element:
 
 Status codes: 200.
 
-Used by: Device 2 Kiosk, Device 3 POS, Device 1 Admin, launcher connectivity checks.
+Used by: Device 2 Kiosk, Device 1 Admin, launcher connectivity checks.
 
 #### 5. GET /api/v1/availability
 
@@ -617,7 +617,7 @@ Response 200: the updated restock request.
 
 Status codes: 200, 404 `restock_not_found`, 400 `bad_json`.
 
-Used by: Admin restock history when a status change is submitted.
+Used by: no current frontend call found in the submitted source. Retained as an API operation.
 
 ### 4.5 Employees and attendance
 
