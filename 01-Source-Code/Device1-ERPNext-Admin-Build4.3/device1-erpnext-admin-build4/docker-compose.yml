@@ -2,7 +2,9 @@ services:
   restaurant-api:
     build: ./api
     restart: always
-    env_file: .env
+    env_file:
+      - path: .env
+        required: false
     environment:
       PORT: "4000"
       DATA_DIR: /data

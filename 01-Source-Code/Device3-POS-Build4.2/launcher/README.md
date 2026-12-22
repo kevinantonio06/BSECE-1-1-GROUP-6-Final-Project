@@ -138,28 +138,16 @@ our container recreated), E4-03 (compose up retried once with
 - VS Code is opt-in with `--vscode` instead of opened by default.
 - `launcher-log.txt` is plain text next to the script, same idea as Windows.
 
-## Not yet tested on real macOS
+## Tested on macOS
 
-This launcher was written on Windows. It passed `bash -n` syntax checking and
-a mocked end-to-end run (fake `tailscale`/`docker`/`open`, real `curl` against
-a local server on a path with spaces):
+The launcher was tested on Carlo's MacBook running macOS. The first run needs the Terminal step under "First run on macOS" (`chmod +x` on `START-DEVICE-POS.command`, or `xattr -dr com.apple.quarantine` for the folder) before double-clicking works.
+
+It also passed `bash -n` syntax checking and a mocked end-to-end run on Windows (fake `tailscale`/`docker`/`open`, real `curl` against a local server on a path with spaces):
 
 - normal run with page title match: READY WITH WARNINGS, only the expected
   E6-03 warning because the mock PC cannot reach the tailnet
 - port conflict with a different page: E4-01, exit 2, the other server was not
   stopped
 - Docker engine down: E3-02 + E3-03, exit 2
-
-Still to verify on Carlo's MacBook or any Mac:
-
-1. Docker off -> launcher opens Docker, waits, then brings POS up.
-2. Tailscale off -> clear warning, page still opens, server check warns.
-3. Normal run -> POS title appears, `docker compose ps` shows web healthy,
-   Kong `/api/v1/health` returns 200.
-4. Port 3000 held by another container -> message shown, unrelated container
-   not stopped.
-5. Real login/order flow against Device 2 Kong and Device 1 API.
-6. Folder paths with spaces (mocked on Windows, needs one real macOS run).
-7. Gatekeeper and quarantine behaviour on a real Safari/Chrome download.
 
 If something fails, send `launcher-log.txt` to Kevin.

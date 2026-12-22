@@ -13,7 +13,7 @@
 | Bugs recorded during development | 5 |
 | Fixed bugs | 5 |
 | Open bugs | 0 |
-| Known limitations, not bugs | 7, listed in section 4 |
+| Known limitations, not bugs | 8, listed in section 4 |
 
 The leader confirmed on 2026-12-20: all features shown in the demonstration worked and no bug was seen during the presentation. Evidence for Devices 1 to 5 was collected on 2026-12-21 to 2026-12-22. Device 6 log and screenshots were added on 2026-12-22; its log is partial because Docker was not running during the script run, while the screenshots show the portal interface.
 
@@ -110,7 +110,8 @@ The leader confirmed on 2026-12-20: all features shown in the demonstration work
 | One device package per laptop on port 3000 | Two packages from different builds cannot share a laptop at the same time |
 | ERPNext HRMS optional | Employee and Checkin sync needs the HRMS app. Failures never block local attendance |
 | ERPNext stock sync failed during recapture | At the 2026-12-22 capture, 5 stock jobs were queued and ERPNext rejected Stock Entry requests with 417 ValidationError for missing Valuation Rate. Manual stock posting needs valid valuation rates. The 2026-12-19 live demo synced per leader |
-| macOS launcher verification | Launcher passed syntax and mocked tests. Source handoff noted a real-device run still pending at that time |
+
+Future improvements are listed in `03-System-Architecture/SYSTEM-ARCHITECTURE.md` section 14.
 
 ## 5. Documentation defects corrected in this package
 

@@ -22,7 +22,7 @@ Start order for a full service:
 
 If a page shows `Can't reach the server. Retrying`, the API is unreachable. Check Tailscale on Device 2, then Kong on Device 2, then the Device 1 API.
 
-Interface screenshots were captured for all six devices: Devices 1 to 5 in the 2026-12-21 recapture session and Device 6 on 2026-12-22. They are stored in `..\07-Proof-of-Deployment\evidence\screenshots\` using `Device#-description.png` names. The manual stays text-only, and section 7 keeps the extended checklist for optional extra captures.
+Interface screenshots were captured for all six devices: Devices 1 to 5 in the 2026-12-21 recapture session and Device 6 on 2026-12-22. They are stored in `..\07-Proof-of-Deployment\evidence\screenshots\` using `Device#-description.png` names. The manual stays text-only.
 
 ## 1. Administrator on Device 1
 
@@ -306,30 +306,3 @@ Tickets are sorted by rush priority and then by oldest time.
 | `already_clocked_in` | An open shift exists. Tap Clock Out first |
 | `not_clocked_in` | No open shift. Tap Clock In first |
 | `Can't reach the server` | Device 2 Kong or Device 1 API unreachable |
-
-## 7. Extended screenshot checklist (optional)
-
-The captured screenshots for all six devices are in `..\07-Proof-of-Deployment\evidence\screenshots\`. The S IDs below are planning IDs from the original capture plan and are not the final filenames.
-
-| ID | Planned capture |
-|---|---|
-| S01 | Device 1 Admin dashboard with node health chips all ONLINE |
-| S02 | Device 1 Daily Sales Z-Read with paid orders |
-| S03 | Device 1 Menu availability and Inventory panels |
-| S04 | Device 1 Employees Directory with a signed-in employee |
-| S05 | Device 2 Kiosk welcome screen |
-| S06 | Device 2 Dine In party size screen |
-| S07 | Device 2 menu and item customization panel |
-| S08 | Device 2 order confirmation showing the order number |
-| S09 | Device 2 Take Out order flow |
-| S10 | Device 3 POS with an active order and totals |
-| S11 | Device 3 POS Kiosk orders lobby showing an unpaid kiosk order |
-| S12 | Device 3 POS Cash payment dialog |
-| S13 | Device 3 POS Payment received dialog and receipt layout |
-| S14 | Device 3 POS Void order confirmation |
-| S15 | Device 4 KDS board with preparing tickets, Rush and Delayed tags |
-| S16 | Device 4 KDS Ready for Pickup footer and Prep stock sidebar |
-| S17 | Device 5 Monitor with PREPARING and READY FOR PICKUP columns |
-| S18 | Device 6 Employee Portal sign in |
-| S19 | Device 6 Employee Portal Clock In and attendance log |
-| S20 | Device 6 Employee Portal payslip preview |

@@ -137,7 +137,7 @@ Contains `id`, `code`, `name`, `role`, `photo`, `rate`, `rate_type`, `salary`, `
 | 1 | GET | `/api/v1/health` | API health, ERPNext status, counts | Admin, launchers, Kong checks |
 | 2 | POST | `/api/v1/health/probe` | Server-side HTTP 200 probe of device targets | Device 1 Admin health bar |
 | 3 | GET | `/api/v1/erpnext/status` | ERPNext enabled state and error | Diagnostics |
-| 4 | GET | `/api/v1/menu` | Menu list with prices and images | Kiosk, Admin, launchers |
+| 4 | GET | `/api/v1/menu` | Menu list with prices and images | Kiosk, Admin |
 | 5 | GET | `/api/v1/availability` | Map of sold-out item codes | Kiosk, POS, Admin |
 | 6 | PUT | `/api/v1/availability/:code` | Set item availability | Admin |
 | 7 | GET | `/api/v1/orders` | List orders with filters | Kiosk, POS, KDS, Monitor, Admin |
@@ -276,7 +276,7 @@ Response 200: array of menu items. Example element:
 
 Status codes: 200.
 
-Used by: Device 2 Kiosk, Device 1 Admin, launcher connectivity checks.
+Used by: Device 2 Kiosk, Device 1 Admin.
 
 #### 5. GET /api/v1/availability
 
@@ -285,7 +285,7 @@ Purpose: map of item codes marked unavailable. An absent code is available.
 Response 200:
 
 ```json
-{ "item_chica_s_party_cupcake": false }
+{ "item_chicas_party_cupcake": false }
 ```
 
 Status codes: 200.

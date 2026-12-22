@@ -233,6 +233,23 @@ Implemented in `api/erpnext.js`. The integration is active only when `ERPNEXT_UR
 
 `api/erp-setup.js` is a one-time helper that creates missing Item records and the walk-in Customer in ERPNext. It is safe to re-run.
 
+### 10.1 Data mapping between ERPNext and the project model
+
+The Device 1 JSON store `api-data/db.json` is the operational source of truth for orders, availability, inventory cache, employees, restocks, and sync queues. ERPNext serves menu and stock reference data and receives accounting, stock, and HR documents. The mappings below follow `api/erpnext.js`, `api/erp-setup.js`, and `api/server.js`.
+
+| Project data | ERPNext document and fields | Direction | Notes |
+|---|---|---|---|
+| Menu item: `item_code`, `item_name`, `item_group`, `selling_price_in_php`, `item_description`, `image` | `Item`: `item_code`, `item_name`, `item_group`, `standard_rate`, `stock_uom`, `is_stock_item`. `Item Price`: `price_list_rate`, `price_list` | Both | `erp-setup.js` creates missing menu Items with `is_stock_item: 0`, `stock_uom: Nos`, and `standard_rate` equal to the local price. `refreshMenu` updates `item_name` and `selling_price_in_php` from Item Price on price list `ERPNEXT_PRICE_LIST` or `Standard Selling`, falling back to `Item.standard_rate`. Description, group, and image stay local |
+| Inventory item: `item_code`, `item_name`, `uom`, `category`, `stock_qty`, `reorder_level` | `Item`: `item_code`, `item_name`, `stock_uom`, `is_stock_item`. `Bin`: `actual_qty`, `valuation_rate` | Both | `erp-setup.js` creates missing inventory Items with `is_stock_item: 1` and `stock_uom` from pcs to Nos, kg to Kg, L to Litre. `GET /inventory` reads `Bin.actual_qty` for `ERPNEXT_WAREHOUSE` when the ERPNext stock queue is empty. Category and reorder level stay local |
+| Order item lines: `item_code`, `qty`, `rate` | `Sales Invoice.items`: `item_code`, `qty`, `rate` | Project to ERPNext | Sent when a paid, non-sample order reaches `completed`. Reference `po_no = REST-<Date.parse(created)>` prevents duplicates. Customer is `ERPNEXT_CUSTOMER` or `Walk-in Customer`. `remarks` is `Restaurant order #<order_no> (<payment.method>)` |
+| Order discount: `discount.amount` | `Sales Invoice`: `apply_discount_on: Net Total`, `discount_amount` | Project to ERPNext | Only when a Senior or PWD discount exists |
+| Order tax: `tax` | `Sales Invoice.taxes`: `charge_type: Actual`, `account_head: ERPNEXT_VAT_ACCOUNT`, `description: VAT 12%`, `tax_amount` | Project to ERPNext | Only when `ERPNEXT_VAT_ACCOUNT` is set |
+| Ingredient deduction: `stock_used` | `Stock Entry`: `stock_entry_type` and `purpose` `Material Issue`, `company`, `remarks: RST-ISSUE-<order_no>-<timestamp>`, items `item_code`, `qty`, `s_warehouse: ERPNEXT_WAREHOUSE` | Project to ERPNext | Queued once when an order is paid. Duplicate lookup by `remarks` |
+| Restock or void reversal quantity | `Stock Entry`: `stock_entry_type` and `purpose` `Material Receipt`, `remarks: RST-RECEIPT-...`, items `item_code`, `qty`, `t_warehouse: ERPNEXT_WAREHOUSE`, `basic_rate` | Project to ERPNext | `basic_rate` uses `Bin.valuation_rate` for the item or `ERPNEXT_VALUATION_RATE`, default 1. Void removes an unattempted issue job, otherwise queues a receipt |
+| Manual stock value: `stock_qty` | `Stock Reconciliation`: `company`, `purpose: Stock Reconciliation`, `items: [{ item_code, warehouse, qty }]`, `docstatus: 1` | Project to ERPNext | Sent from `PUT /inventory/:code` before the local value changes. A 502 means ERPNext rejected the write |
+| Employee: `name`, `id`, `code`, `role`, `rate`, `pin` | `Employee`: `first_name` from `name`, `gender` from `ERPNEXT_EMP_GENDER` or `Other`, `date_of_birth: 2000-01-01`, `date_of_joining` today, `company`, `status: Active` | Project to ERPNext | Returned name is stored in `employee.erp_name`. Role, pay rate, and PIN stay local. PIN is never sent |
+| Shift clock in and out: `shifts[].in`, `shifts[].out` | `Employee Checkin`: `employee: erp_name`, `log_type` IN or OUT, `time` | Project to ERPNext | `time` is converted with `ERPNEXT_TZ_OFFSET`, default 8, to `YYYY-MM-DD HH:MM:SS`. Requires the HRMS app. Failed jobs drop after 5 attempts |
+
 ## 11. Reliability and failure behavior
 
 | Failure | Behavior |
@@ -255,4 +272,16 @@ All inter-device traffic uses Tailscale addresses in the `100.64.0.0/10` range. 
 - Data storage is a single JSON file. It is suitable for this project scale and not for concurrent multi-server production use.
 - One physical device package per laptop on port 3000.
 - Thermal and receipt output uses the browser print dialog. No physical printer was attached during the final demonstration.
-- Device 3 macOS launcher was validated by syntax check and mocked run. A real-device run was still pending in the source handoff.
+
+## 14. Future improvements
+
+- Split `status` into separate payment status and fulfillment status fields so payment and kitchen state are explicit in the API. Today the API exposes `status` plus a `payment` object.
+- Add a PAYMENT column to the Customer Order Monitor for unpaid kiosk orders.
+- Add a display-safe public endpoint that returns only order number, table label, and status. Today the Monitor reads `GET /orders?active=1`.
+- Add login and action audit for Admin, POS, KDS, and Monitor, or a documented controlled cashier authentication approach.
+- Add Kong authentication and rate limiting for protected routes.
+- Move operational records into ERPNext or add a documented bidirectional sync so ERPNext can act as the primary record of sales and stock.
+- Replace the single JSON file with a transactional database to remove the single-writer limit.
+- Enable TLS between devices instead of plain HTTP on the private tailnet.
+- Execute the 9 NOT TESTED negative and edge cases and record the actual results in `TEST-CASES.md` and `ACCEPTANCE-TEST.md`.
+- Add an ERPNext HRMS end-to-end check with Employee Checkin evidence.

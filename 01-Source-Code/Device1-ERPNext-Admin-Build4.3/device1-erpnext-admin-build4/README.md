@@ -1,4 +1,4 @@
-# Device 1 - ERPNext Link, Core Backend, SQLite API, Admin
+# Device 1 - ERPNext Link, Core Backend, JSON API, Admin
 
 Tailscale IP: `100.105.53.114`
 Runs: Restaurant API (port 4000), Admin web (port 3000). Kong is NOT on this device.

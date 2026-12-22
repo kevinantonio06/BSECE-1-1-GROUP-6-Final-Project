@@ -21,7 +21,7 @@
 | Container defaults | Compose sets `DATA_DIR=/data` and `SEED_DIR=/seed` |
 | Concurrency | Single Node.js process. Requests are handled in one event loop with no external lock |
 
-This document replaces the "SQLite" label that appears in the Device 1 `README.md` title and in older project notes. Those notes are inaccurate. `api/package.json` contains no dependencies, and `server.js` stores everything in one JSON file.
+This document replaces the older "SQLite" label that appeared in the Device 1 `README.md` title and in older project notes. `api/package.json` contains no dependencies, and `server.js` stores everything in one JSON file.
 
 ## 2. Files in this folder
 

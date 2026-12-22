@@ -175,7 +175,7 @@ The evidence was produced with the scripts in the working `ps1/` folder outside 
 | Backend Tailscale IP | 100.105.53.114 |
 | Captured by | Rolando, Kevin, Carlo, James, Eliza; Device 6 log and screenshots by Jykhel on 2026-12-22 |
 | Files placed in evidence/ | 8 log files and 34 screenshots in 3 categories. Full index in `evidence/README.md` |
-| Items failed or skipped | None outstanding. Device 6 log has empty container and UI sections because Docker was not running and the script ran outside the package folder. Device 4 optional recapture skipped, not needed |
+| Items failed or skipped | None outstanding beyond the partial Device 6 log noted in section 6. Device 6 log has empty container and UI sections because Docker was not running and the script ran outside the package folder. Device 4 optional recapture skipped, not needed |
 
 ## 9. Evidence index
 

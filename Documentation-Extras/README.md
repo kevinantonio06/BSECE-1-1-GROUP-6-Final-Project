@@ -16,8 +16,8 @@ Supplementary documentation requested by the group leader in the MASTER PROMPT. 
 | `testing/BUG-LOG.md` | I | Known bugs, symptoms, causes, fixes, status, limitations |
 | `testing/TEST-CASES.md` | I | 42 test cases with expected, actual, and status |
 | `testing/ACCEPTANCE-TEST.md` | I and section 4 | Formal acceptance checklist in restaurant workflow order |
-| `evidence/EVIDENCE-INDEX.md` | section 3 | Evidence categories and capture checklist |
-| `evidence/` | section 3 | Destination folders for screenshots and logs |
+| `evidence/EVIDENCE-INDEX.md` | section 3 | Supplementary photos and project history index |
+| `evidence/` | section 3 | Supplementary photos: early build and final demonstration |
 
 ## 2. Coverage map of the leader MASTER PROMPT
 
@@ -73,17 +73,17 @@ Extras folder `Documentation-Extras\`:
 |---|---|---|
 | Database scripts format | Confirmed through group leader: JSON Schema, seed files, and reset script accepted. No SQL required | Resolved |
 | Screenshot evidence from the recapture session | Group | Captured for all six devices. Device 6 log is partial, see evidence README |
-| Additional early build or progress screenshots | Kevin and group | Optional |
-| Exact final submit upload method, folder or zip | Group leader | Name confirmed, upload method to confirm on submission |
+| Additional early build or progress screenshots | Kevin and group | Captured: early build phone screenshot, presentation-day and after-presentation photos added 2026-12-22 |
+| Final submission method | Group leader and Presenter #1 | GitHub repository link, zip kept as backup. Submission pending |
 
-### 3.4 Missing evidence to capture
+### 3.4 Evidence capture status
 
-Captured evidence for all six devices is stored in `..\07-Proof-of-Deployment\evidence\`. Device 6 log is partial (Docker was not running at capture), while its four screenshots show the Employee Portal. Optional items remain in `evidence\EVIDENCE-INDEX.md`.
+Captured evidence for all six devices is stored in `..\07-Proof-of-Deployment\evidence\`. Device 6 log is partial (Docker was not running at capture), while its four screenshots show the Employee Portal. No required evidence items remain outstanding.
 
 ### 3.5 Tests that remain unverified by independent evidence
 
 - All PASS results rely on group leader attestation from the live demonstration. Evidence for all six devices is stored in the evidence folder. The Device 6 log is partial; one screenshot shows localhost:3000 and the other three are page captures.
-- Nine negative and secondary paths are marked NOT TESTED in `TEST-CASES.md` and listed in `ACCEPTANCE-TEST.md`.
+- Nine negative and secondary paths are marked NOT TESTED in `TEST-CASES.md`, and six summarized acceptance checks are listed in `ACCEPTANCE-TEST.md`.
 - Physical printer output was not tested because no hardware printer was attached. Receipt and thermal print layouts were verified through the browser print popup.
 
 ### 3.6 Verification checks performed
@@ -94,6 +94,6 @@ Captured evidence for all six devices is stored in `..\07-Proof-of-Deployment\ev
 | Build 4.3 `POST /health/probe` included | Passed |
 | Ports match all six Compose files | Passed |
 | Tailscale addresses match live `tailscale status --json` | Passed. Stale addresses removed |
-| Component README claims checked against source | Corrected. Device 1 README title still says SQLite, noted as inaccurate |
+| Component README claims checked against source | Corrected. Device 1 README title updated to JSON API, matching the JSON store |
 | Secret scan of submission folder for `.env` and launcher logs | Passed. No `.env`, no launcher-log.txt |
 | Architecture diagram matches Compose services and routes | Passed |

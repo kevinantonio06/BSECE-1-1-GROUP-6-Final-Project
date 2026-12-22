@@ -16,9 +16,13 @@ A six-device, microservice-based restaurant management system for a themed pizza
 5. [Six-device architecture](#six-device-architecture)
 6. [Repository structure](#repository-structure)
 7. [Installation prerequisites](#installation-prerequisites)
-8. [Documentation index](#documentation-index)
-9. [Contributors](#contributors)
-10. [Security and data notes](#security-and-data-notes)
+8. [Configuration](#configuration)
+9. [Startup and shutdown](#startup-and-shutdown)
+10. [Troubleshooting](#troubleshooting)
+11. [Documentation index](#documentation-index)
+12. [Contributors](#contributors)
+13. [Security and data notes](#security-and-data-notes)
+14. [References](#references)
 
 ## Project overview
 
@@ -238,6 +242,43 @@ BSECE 1-1 - GROUP #6 - PRESENTER #1/
 
 Step-by-step setup, ports, commands, and verification are in `06-Deployment-Instructions/DEPLOYMENT-GUIDE.md`.
 
+## Configuration
+
+| Where | What to set |
+|---|---|
+| Device 1 `device1-erpnext-admin-build4/.env` | Copy `.env.example` to `.env` and fill in `ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET`, `ERPNEXT_COMPANY`, and `ERPNEXT_WAREHOUSE`. The `.env` file is optional. Without it the API starts with ERPNext disabled |
+| Device 1 `web/config.js` | `window.NODES` health target URLs for the other devices |
+| Device 2 `kong/kong.yml` | Upstream `url` for Device 1. Current value is `http://100.105.53.114:4000`, route `/api/v1`, `strip_path: false` |
+| Device 2 `web/config.js` | Uses `location.hostname` on port 8000, no edit needed on the Device 2 host |
+| Devices 3 to 6 `web/config.js` | `KONG_IP = '100.118.239.37'`, the Device 2 Tailscale address |
+
+Optional ERPNext variables use defaults in source. The full variable list is in `06-Deployment-Instructions/DEPLOYMENT-GUIDE.md` section 4 and section 5.
+
+## Startup and shutdown
+
+Start order for a full demonstration:
+
+1. Device 1. In `device1-erpnext-admin-build4` run `docker compose up -d --build`. Confirm `http://localhost:4000/api/v1/health` returns `"ok": true`.
+2. Device 2. In `device2-kong-kiosk-build4` run `docker compose up -d --build`. Confirm `http://localhost:8000/api/v1/health` returns `"ok": true`.
+3. Devices 3 to 6. In `device3-pos-build4`, `device4-kds-build4`, `device5-monitor-build4`, and `device6-employee-portal-build4` run `docker compose up -d --build`. Open `http://localhost:3000` on each.
+
+Windows devices can use `launcher\Launcher.exe` or `START-DEVICE.bat`. Device 3 macOS uses `launcher/START-DEVICE-POS.command`.
+
+To stop a device, run `docker compose down` in its device folder. `docker compose ps` shows container health. Data on Device 1 is kept in `api-data/db.json` and is not deleted by `docker compose down`.
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `Can't reach the server. Retrying` on a frontend | Tailscale, Kong, or Device 1 API is down | Check Tailscale on Device 2, then `docker compose ps` on Device 2 and Device 1 |
+| nginx 500 page or port 3000 bind error | An old container from another package holds port 3000 | Run `docker compose down` in the old folder, then start the correct folder |
+| Kong returns 502 | Device 1 API is down or the Kong upstream IP is wrong | Check `http://100.105.53.114:4000/api/v1/health` and the upstream in `kong/kong.yml` |
+| `/api/v1/health` shows `"erpnext": false` | Missing `.env`, wrong ERPNext URL, key, or secret, or no internet | Check `.env` and `GET /api/v1/erpnext/status` `last_error`. Local features still work |
+| Admin health chip OFFLINE under mobile data | Tailscale relay latency above the 6 second probe timeout | Use a shared hotspot or the same network |
+| Old page still shown after editing `config.js` | Browser cache | Hard refresh with Ctrl+Shift+R, or Cmd+Shift+R on macOS |
+
+Full troubleshooting tables are in `06-Deployment-Instructions/DEPLOYMENT-GUIDE.md` section 12 and in each role section of `04-System-Manual/SYSTEM-MANUAL.md`.
+
 ## Documentation index
 
 | Classroom requirement | Document |
@@ -253,6 +294,8 @@ Step-by-step setup, ports, commands, and verification are in `06-Deployment-Inst
 
 Supplementary documents requested by the group leader are stored in `Documentation-Extras\`: network documentation, component notes, bug log, test cases, acceptance test, and evidence index. They are kept in their own folder, separate from the eight numbered Classroom items.
 
+Testing documentation in `Documentation-Extras\testing\` lists positive and negative cases. The negative and edge cases are source-verified only and remain marked NOT TESTED.
+
 ## Contributors
 
 BSECE 1-1, Group 6.
@@ -264,7 +307,7 @@ BSECE 1-1, Group 6.
 | Prima, John Carlo A. | Device 3 | Cashier POS and macOS launcher |
 | Arias, James Lorenz D. | Device 4 | Kitchen Display System |
 | Cañarejo, Eliza Joni S. | Device 5 | Customer Order Monitor |
-| Zoleta, Mcjykhel Emmanuel, B. | Device 6 | Employee Portal |
+| Zoleta, Mcjykhel Emmanuel B. | Device 6 | Employee Portal |
 
 All members contributed ideas, testing, and debugging. The detailed table is in `08-Members-and-Responsibilities/MEMBERS-AND-RESPONSIBILITIES.md`.
 
@@ -275,3 +318,12 @@ All members contributed ideas, testing, and debugging. The detailed table is in 
 - No password, API key, or access token appears in any submitted document.
 - The system has no login on the Admin, Kiosk, POS, KDS, and Monitor interfaces. Access control relies on the private Tailscale network. The Employee Portal uses Employee ID plus optional four-digit PIN and locks for 60 seconds after five failed attempts.
 - Data lives in one JSON file, not in a SQL database. See `05-Database-Scripts/README.md`.
+
+## References
+
+- Docker Compose documentation: https://docs.docker.com/compose/
+- Kong Gateway documentation: https://docs.konghq.com/gateway/
+- Tailscale documentation: https://tailscale.com/kb
+- ERPNext documentation: https://docs.frappe.io/erpnext
+- Node.js 20 documentation: https://nodejs.org/docs/latest-v20.x/api/
+- MDN Fetch API: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API

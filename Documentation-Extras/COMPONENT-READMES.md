@@ -3,7 +3,7 @@
 **System:** Freddy Fazbear's Pizzeria Restaurant Management System
 **Group:** BSECE 1-1, Group 6, Presenter #1
 **Document date:** 2026-12-20
-**Note:** Each device package already contains its own `README.md`. This consolidated copy documents all six components in one place and corrects the inaccurate "SQLite" label in the Device 1 package README. Source code was not modified.
+**Note:** Each device package already contains its own `README.md`. This consolidated copy documents all six components in one place. Source code was not modified.
 
 ## Device 1 - ERPNext Link, Core Backend, Admin Dashboard
 

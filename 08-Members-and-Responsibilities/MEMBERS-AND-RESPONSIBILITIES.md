@@ -14,7 +14,7 @@
 | Prima, John Carlo A. | Device 3 | Cashier POS Developer | Device 3 Cashier POS interface and macOS launcher | Assigned Device 3 and its macOS launcher. Contributed ideas, testing, and debugging |
 | Arias, James Lorenz D. | Device 4 | Kitchen Display System Developer | Device 4 Kitchen Display System | Assigned Device 4. Contributed ideas, testing, and debugging, noted by the leader as especially active in debugging |
 | Cañarejo, Eliza Joni S. | Device 5 | Customer Order Monitor Developer | Device 5 Customer Order Monitor | Assigned Device 5. Contributed ideas, testing, and debugging |
-| Zoleta, Mcjykhel Emmanuel, B. | Device 6 | Employee Portal Developer | Device 6 Employee Portal | Assigned Device 6. Contributed ideas, testing, and debugging |
+| Zoleta, Mcjykhel Emmanuel B. | Device 6 | Employee Portal Developer | Device 6 Employee Portal | Assigned Device 6. Contributed ideas, testing, and debugging |
 
 ## 2. Shared contributions
 
@@ -37,7 +37,7 @@ The group leader confirmed that all members helped in opinions, testing, and deb
 | 3 | Device3-POS-Build4.2 | Prima, John Carlo A. |
 | 4 | Device4-KDS-Build4.2 | Arias, James Lorenz D. |
 | 5 | Device5-Monitor-Build4.2 | Cañarejo, Eliza Joni S. |
-| 6 | Device6-Employee-Portal-Build4.2 | Zoleta, Mcjykhel Emmanuel, B. |
+| 6 | Device6-Employee-Portal-Build4.2 | Zoleta, Mcjykhel Emmanuel B. |
 
 ## 4. Submission responsibilities
 
