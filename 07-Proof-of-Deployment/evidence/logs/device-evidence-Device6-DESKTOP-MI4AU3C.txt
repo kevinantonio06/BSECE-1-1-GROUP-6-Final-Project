@@ -1,0 +1,191 @@
+﻿
+============================================================
+CMPE Group 6 - Device Evidence Capture
+Timestamp    : 2026-12-22 17:23:18
+Hostname     : DESKTOP-MI4AU3C
+User         : lunar
+Script folder: C:\Users\lunar\Downloads\Device6-Employee-Portal-Build4.2\CAPTURE-EVIDENCE-Device6
+Device folder: NOT FOUND
+============================================================
+
+=== hostname ===
+DESKTOP-MI4AU3C
+
+=== ipconfig /all ===
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-MI4AU3C
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+   DNS Suffix Search List. . . . . . : tailab96a8.ts.net
+
+Ethernet adapter Ethernet:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Realtek PCIe GbE Family Controller
+   Physical Address. . . . . . . . . : 60-18-95-2F-94-AF
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Unknown adapter Tailscale:
+
+   Connection-specific DNS Suffix  . : tailab96a8.ts.net
+   Description . . . . . . . . . . . : Tailscale Tunnel
+   Physical Address. . . . . . . . . : 
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   IPv6 Address. . . . . . . . . . . : fd7a:115c:a1e0::403b:a357(Preferred) 
+   Link-local IPv6 Address . . . . . : fe80::d8ff:5060:f230:9168%41(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 100.70.163.86(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.255
+   Default Gateway . . . . . . . . . : 
+   DNS Servers . . . . . . . . . . . : fec0:0:0:ffff::1%1
+                                       fec0:0:0:ffff::2%1
+                                       fec0:0:0:ffff::3%1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+   Connection-specific DNS Suffix Search List :
+                                       tailab96a8.ts.net
+
+Wireless LAN adapter Local Area Connection* 1:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter
+   Physical Address. . . . . . . . . : F0-9E-4A-05-D7-A1
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Local Area Connection* 2:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter #2
+   Physical Address. . . . . . . . . : F2-9E-4A-05-D7-A0
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Wi-Fi:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Intel(R) Wireless-AC 9462
+   Physical Address. . . . . . . . . : F0-9E-4A-05-D7-A0
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::d9c:7cd9:fbcb:2e6e%20(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 192.168.1.7(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Tuesday, December 22, 2026 4:10:51 PM
+   Lease Expires . . . . . . . . . . : Wednesday, December 23, 2026 4:10:53 PM
+   Default Gateway . . . . . . . . . : 192.168.1.1
+   DHCP Server . . . . . . . . . . . : 192.168.1.1
+   DHCPv6 IAID . . . . . . . . . . . : 166764106
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-0D-27-BC-60-18-95-2F-94-AF
+   DNS Servers . . . . . . . . . . . : 192.168.1.1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Ethernet adapter Bluetooth Network Connection:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Bluetooth Device (Personal Area Network)
+   Physical Address. . . . . . . . . : F0-9E-4A-05-D7-A4
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+=== tailscale ip -4 ===
+100.70.163.86
+
+=== tailscale status ===
+100.70.163.86   desktop-mi4au3c    jykhelzoleta@         windows  -                           
+100.88.45.23    desktop-bg8kfd4    canarejoelizajoni@    windows  offline, last seen 3m ago   
+100.83.133.63   johns-macbook-air  notjohncarlo@         macOS    -                           
+100.114.95.69   laptop-4fi9pue0    sairajames24@         windows  offline, last seen 14h ago  
+100.118.239.37  laptop-j78aqhmc    kevinjamesa060@       windows  offline, last seen 1h ago   
+100.105.53.114  win10-04192025     sumagaysayrolandojr@  windows  -                           
+
+=== systeminfo ===
+
+Host Name:                 DESKTOP-MI4AU3C
+OS Name:                   Microsoft Windows 10 Pro
+OS Version:                10.0.19045 N/A Build 19045
+OS Manufacturer:           Microsoft Corporation
+OS Configuration:          Standalone Workstation
+OS Build Type:             Multiprocessor Free
+Registered Owner:          lunar
+Registered Organization:   
+Product ID:                00331-10000-00001-AA775
+Original Install Date:     8/12/2026, 2:46:42 AM
+System Boot Time:          12/22/2026, 4:10:34 PM
+System Manufacturer:       Dell Inc.
+System Model:              Inspiron 3501
+System Type:               x64-based PC
+Processor(s):              1 Processor(s) Installed.
+                           [01]: Intel64 Family 6 Model 140 Stepping 1 GenuineIntel ~1997 Mhz
+BIOS Version:              Dell Inc. 1.43.0, 12/2/2025
+Windows Directory:         C:\Windows
+System Directory:          C:\Windows\system32
+Boot Device:               \Device\HarddiskVolume1
+System Locale:             en-us;English (United States)
+Input Locale:              en-us;English (United States)
+Time Zone:                 (UTC+08:00) Taipei
+Total Physical Memory:     3,823 MB
+Available Physical Memory: 387 MB
+Virtual Memory: Max Size:  10,479 MB
+Virtual Memory: Available: 3,791 MB
+Virtual Memory: In Use:    6,688 MB
+Page File Location(s):     C:\pagefile.sys
+Domain:                    WORKGROUP
+Logon Server:              \\DESKTOP-MI4AU3C
+Hotfix(s):                 8 Hotfix(s) Installed.
+                           [01]: KB5013624
+                           [02]: KB4562830
+                           [03]: KB4577586
+                           [04]: KB5015684
+                           [05]: KB5033052
+                           [06]: KB5066791
+                           [07]: KB5066790
+                           [08]: KB5000981
+Network Card(s):           4 NIC(s) Installed.
+                           [01]: Realtek PCIe GbE Family Controller
+                                 Connection Name: Ethernet
+                                 Status:          Media disconnected
+                           [02]: Intel(R) Wireless-AC 9462
+                                 Connection Name: Wi-Fi
+                                 DHCP Enabled:    Yes
+                                 DHCP Server:     192.168.1.1
+                                 IP address(es)
+                                 [01]: 192.168.1.7
+                                 [02]: fe80::d9c:7cd9:fbcb:2e6e
+                           [03]: Bluetooth Device (Personal Area Network)
+                                 Connection Name: Bluetooth Network Connection
+                                 Status:          Media disconnected
+                           [04]: Wintun Userspace Tunnel
+                                 Connection Name: Tailscale
+                                 DHCP Enabled:    No
+                                 IP address(es)
+                                 [01]: 100.70.163.86
+                                 [02]: fe80::d8ff:5060:f230:9168
+                                 [03]: fd7a:115c:a1e0::403b:a357
+Hyper-V Requirements:      A hypervisor has been detected. Features required for Hyper-V will not be displayed.
+
+=== docker compose ps skipped ===
+docker-compose.yml not found next to this script or one folder below it.
+
+=== docker ps table ===
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+
+=== Local UI http://localhost:3000/ ===
+HTTP 000
+
+=== API health ===
+Device 1  http://100.105.53.114:4000/api/v1/health
+
+
+Kong      http://100.118.239.37:8000/api/v1/health
+
+
+=== END OF FILE ===

@@ -72,17 +72,17 @@ Extras folder `Documentation-Extras\`:
 | Item | Owner | Status |
 |---|---|---|
 | Database scripts format | Confirmed through group leader: JSON Schema, seed files, and reset script accepted. No SQL required | Resolved |
-| Screenshot evidence from the recapture session | Group | Captured for Devices 1 to 5; Device 6 pending |
+| Screenshot evidence from the recapture session | Group | Captured for all six devices. Device 6 log is partial, see evidence README |
 | Additional early build or progress screenshots | Kevin and group | Optional |
 | Exact final submit upload method, folder or zip | Group leader | Name confirmed, upload method to confirm on submission |
 
 ### 3.4 Missing evidence to capture
 
-Simplified recapture evidence for Devices 1 to 5 is stored in `..\07-Proof-of-Deployment\evidence\`. Still pending: all Device 6 evidence and any optional items in `evidence\EVIDENCE-INDEX.md`.
+Captured evidence for all six devices is stored in `..\07-Proof-of-Deployment\evidence\`. Device 6 log is partial (Docker was not running at capture), while its four screenshots show the Employee Portal. Optional items remain in `evidence\EVIDENCE-INDEX.md`.
 
 ### 3.5 Tests that remain unverified by independent evidence
 
-- All PASS results rely on group leader attestation from the live demonstration. Recapture evidence for Devices 1 to 5 is stored in the evidence folder; Device 6 is pending.
+- All PASS results rely on group leader attestation from the live demonstration. Evidence for all six devices is stored in the evidence folder. The Device 6 log is partial, but its screenshots show the portal interface.
 - Ten negative and secondary paths are marked NOT TESTED in `TEST-CASES.md` and listed in `ACCEPTANCE-TEST.md`.
 - Physical printer output was not tested because no hardware printer was attached. Receipt and thermal print layouts were verified through the browser print popup.
 

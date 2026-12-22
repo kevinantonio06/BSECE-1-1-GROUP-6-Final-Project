@@ -2,33 +2,33 @@
 
 **System:** Freddy Fazbear's Pizzeria Restaurant Management System
 **Group:** BSECE 1-1, Group 6, Presenter #1
-**Captured:** 2026-12-21 late night to 2026-12-22 early morning, Philippine time
-**Devices covered in this folder:** Device 1, Device 2, Device 3, Device 4, Device 5
-**Not yet covered:** Device 6, Employee Portal
+**Captured:** 2026-12-21 late night to 2026-12-22 early morning, plus Device 6 on 2026-12-22 afternoon, Philippine time
+**Devices covered in this folder:** Device 1, Device 2, Device 3, Device 4, Device 5, Device 6
 
 ## 1. Status summary
 
 | Device | Owner | Hostname | Tailscale IP | Local log | Screenshots | Status |
 |---|---|---|---|---|---|---|
-| 1 Backend and Admin | Rolando | WIN10-04192025 | 100.105.53.114 | Yes | 4 | Captured |
-| 2 Kong and Kiosk | Kevin | LAPTOP-J78AQHMC | 100.118.239.37 | Yes | 4 | Captured |
+| 1 Backend and Admin | Rolando | WIN10-04192025 | 100.105.53.114 | Yes | 5 | Captured |
+| 2 Kong and Kiosk | Kevin | LAPTOP-J78AQHMC | 100.118.239.37 | Yes | 5 | Captured |
 | 3 Cashier POS | Carlo | Johns-MacBook-Air | 100.83.133.63 | Yes | 7 | Captured |
 | 4 Kitchen Display | James | LAPTOP-4FI9PUE0 | 100.114.95.69 | Yes | 6 | Captured, see note |
-| 5 Customer Monitor | Eliza | DESKTOP-BG8KFD4 | 100.88.45.23 | Yes | 6 | Captured |
-| 6 Employee Portal | Jykhel | DESKTOP-MI4AU3C | 100.70.163.86 | No | No | Pending |
+| 5 Customer Monitor | Eliza | DESKTOP-BG8KFD4 | 100.88.45.23 | Yes | 7 | Captured |
+| 6 Employee Portal | Jykhel | DESKTOP-MI4AU3C | 100.70.163.86 | Yes, partial | 4 | Captured 2026-12-22, log partial, see section 2 |
 
-Captured count: 5 device evidence files, 1 combined connectivity log, 1 Kong gateway access log, 30 screenshots.
+Captured count: 6 device evidence files, 1 combined connectivity log, 1 Kong gateway access log, 34 screenshots.
 
-## 2. Note about Device 6 being offline during this recapture
+## 2. Device 6 evidence added after the recapture
 
-Jykhel was absent during the recapture session, so Device 6 was not powered on. Evidence from Device 6 is not in this folder yet and stays on the to-do list as unresolved.
+Jykhel was absent during the main recapture on 2026-12-21 to 2026-12-22, so Device 6 was offline at that time. The combined connectivity log captured at 2026-12-22 00:43 PHT shows HTTP 000 for Device 6 and `portal: false`, and the Admin dashboard screenshot from that session shows Employee Portal OFFLINE while ERPNext, Kong CE, Kiosk, POS, KDS, and Monitor are ONLINE.
 
-During the capture:
+Device 6 evidence was added later on 2026-12-22:
 
-- The combined connectivity log shows HTTP 000 for Device 6 and `portal: false` in the Device 1 health probe.
-- The Admin dashboard screenshot shows Employee Portal as OFFLINE while ERPNext, Kong CE, Kiosk, POS, KDS, and Monitor are ONLINE.
+- Log `logs/device-evidence-Device6-DESKTOP-MI4AU3C.txt`, timestamp 2026-12-22 17:23 PHT, host DESKTOP-MI4AU3C, Tailscale IP 100.70.163.86. It records hostname, Windows systeminfo, and the six-node Tailscale status. The script was run from a folder with only the capture script, so Device folder was NOT FOUND, and Docker Desktop was not running. Its `docker compose ps` section is skipped, `docker ps` could not connect to the Docker daemon, Local UI returned HTTP 000, and the API health lines are blank. This log is partial and does not show container status.
+- Four screenshots taken later that afternoon show the Employee Portal running at localhost:3000 on Device 6: browser sign in page with the URL visible, sign in page, clocked-in view with pay estimate, and payslip preview.
+- The combined connectivity log was not rerun because the devices were no longer online. It still records `portal: false` from the earlier capture.
 
-This is only a capture gap, not a defect. The system was already demonstrated live on 2026-12-19 with all six devices working end to end. Every feature was presented and no bug was observed during the demonstration, as confirmed by the group leader. That live demonstration is the basis of the Classroom proof. This folder exists to preserve the supporting deployment evidence, and Device 6 will be added in a follow-up capture.
+This is a capture limitation, not a system defect. The system was demonstrated live on 2026-12-19 with all six devices working end to end. Every feature was shown and no bug was observed, as confirmed by the group leader.
 
 ## 3. Folder layout
 
@@ -41,12 +41,13 @@ evidence/
     device-evidence-Device3-johns-macbook-air.txt
     device-evidence-Device4-LAPTOP-4FI9PUE0.txt
     device-evidence-Device5-DESKTOP-BG8KFD4.txt
+    device-evidence-Device6-DESKTOP-MI4AU3C.txt
     combined-connectivity-log.txt
     kong-access-log.txt
   screenshots/
-    localhost-url/        7 screenshots where the browser shows localhost:3000
+    localhost-url/        8 screenshots where the browser shows localhost:3000
     terminal-docker/      2 VS Code terminal screenshots
-    device-interfaces/    21 page screenshots of the six web interfaces
+    device-interfaces/    24 page screenshots of the six web interfaces
 ```
 
 ## 4. What the log files are
@@ -77,7 +78,7 @@ Each file contains these sections:
 | `device-evidence-Device3-johns-macbook-air.txt` | Device 3, Carlo | Host Johns-MacBook-Air, macOS 15.7.7 arm64, local IP 172.20.10.2, Tailscale 100.83.133.63, `device3-pos-build4-web-1` Up healthy on port 3000, UI HTTP 200, direct API and Kong health both `ok:true`, 200 responses in nginx logs |
 | `device-evidence-Device4-LAPTOP-4FI9PUE0.txt` | Device 4, James | Host LAPTOP-4FI9PUE0, Tailscale 100.114.95.69, UI HTTP 200, API health both `ok:true`. See note in section 6 about the `docker compose ps` section |
 | `device-evidence-Device5-DESKTOP-BG8KFD4.txt` | Device 5, Eliza, Windows profile Jenell Martinez | Host DESKTOP-BG8KFD4, Tailscale 100.88.45.23, `device5-monitor-build4-web-1` Up healthy on port 3000, UI HTTP 200, API health `ok:true` |
-| Device 6 | Device 6, Jykhel | Not captured yet. Pending. |
+| `device-evidence-Device6-DESKTOP-MI4AU3C.txt` | Device 6, Jykhel | Host DESKTOP-MI4AU3C, Windows user lunar, Tailscale 100.70.163.86, six-node Tailscale status, Windows systeminfo. Device folder NOT FOUND at script run and Docker Desktop was not running, so `docker compose ps` was skipped, `docker ps` could not connect, Local UI returned HTTP 000, and API health is blank. Partial log, see section 2 |
 
 ### 4.2 combined-connectivity-log.txt
 
@@ -89,7 +90,7 @@ Contents:
 - Local Docker containers on the observer machine, showing Kong and Kiosk healthy
 - HTTP status of port 3000 on all six devices:
   - Devices 1 to 5: HTTP 200
-  - Device 6: HTTP 000, offline
+  - Device 6: HTTP 000, offline at the time of this snapshot. Device 6 evidence was captured later on 2026-12-22
 - Device 1 API health and Kong health both `ok:true`, `erpnext_enabled: true`, `erpnext: true`, orders 5, queue 5
 - Device 1 server-side `POST /api/v1/health/probe` result for all six devices: `kong: true`, `kiosk: true`, `pos: true`, `kds: true`, `monitor: true`, `portal: false`
 - Pending ERPNext queue summary
@@ -102,7 +103,7 @@ These request lines show the gateway receiving API calls from the other devices 
 
 ## 5. Screenshots
 
-All screenshots were renamed to `Device#-description.png`. The original file name is listed for traceability. The category folder is based on the content of the image.
+All 34 screenshots were renamed to `Device#-description.png`. The original file name is listed for traceability. The category folder is based on the content of the image.
 
 ### 5.1 `screenshots/localhost-url/` — browser address bar shows localhost:3000
 
@@ -117,6 +118,7 @@ These captures include the browser chrome and URL bar, so they show the interfac
 | `Device4-KDS-active-ticket-localhost-url.png` | `jamesdevice4_2.png` | Device 4 KDS at localhost:3000 with one active ticket, order 006 |
 | `Device5-Monitor-order-009-ready-announcement-localhost-url.png` | `elizadevice5_5.png` | Device 5 Monitor at localhost:3000, PREPARING 5, READY FOR PICKUP 3, and the toast Order 009 is ready for pickup |
 | `Device5-Monitor-preparing-5-ready-3-call-buttons-localhost-url.png` | `elizadevice5_6.png` | Device 5 Monitor at localhost:3000 with ready orders 009, 010, and 013 and their Please collect and Call buttons |
+| `Device6-Portal-signin-localhost-url.png` | `jykheldevice6_1.png` | Device 6 Employee Portal sign in page at localhost:3000 with the Employee ID field, PIN field, and Sign in button, browser URL bar visible |
 
 ### 5.2 `screenshots/terminal-docker/` — service status and network logs
 
@@ -150,10 +152,13 @@ These captures include the browser chrome and URL bar, so they show the interfac
 | `Device5-Monitor-preparing-4-orders.png` | `elizadevice5_2.png` | Monitor showing orders 006 to 009 on Tables 1 to 4 in PREPARING |
 | `Device5-Monitor-preparing-8-orders.png` | `elizadevice5_3.png` | Monitor showing orders 006 to 013 on Tables 1 to 8 in PREPARING |
 | `Device5-Monitor-preparing-5-ready-3.png` | `elizadevice5_4.png` | Monitor showing PREPARING 5, orders 006 to 008, 011, and 012, and READY FOR PICKUP 3, orders 009, 010, and 013 |
+| `Device6-Portal-signin.png` | `jykheldevice6_2.png` | Device 6 Employee Portal sign in page with Employee ID EMP-001 entered and a masked PIN field |
+| `Device6-Portal-clocked-in-pay-estimate.png` | `jykheldevice6_3.png` | Device 6 Employee Portal signed in as Carlo (EMP-001), Cashier, Clocked in since Dec 19 07:13 AM, My pay estimate total hours 82.42, shifts 1, rate P750.00 per day, estimated gross P750.00, Payslip preview button |
+| `Device6-Portal-payslip-preview.png` | `jykheldevice6_4.png` | Device 6 Employee Portal attendance row Dec 19 07:13 AM to Dec 22 05:38 PM, 82.43 hours, and Payslip preview for Carlo EMP-001 Cashier, printed 12/22/2026 5:40:02 PM, total hours 82.43, shifts 1, rate P750.00 per day, estimated gross P750.00, Print button |
 
 ## 6. Notes for reviewers
 
-- **Device 4 compose status naming.** In `device-evidence-Device4-LAPTOP-4FI9PUE0.txt` the `docker compose ps` section shows only the table header because the running container is named `device4-kds-web-1`, not `device4-kds-build4-web-1`. The next `docker ps` table in the same file shows `device4-kds-web-1 Up 46 minutes healthy` on port 3000, and the Local UI check returns HTTP 200. Device 4 was deployed and serving the KDS page during the session. The group decided no recapture is needed. The `docker ps` row and the HTTP 200 check are enough to show Device 4 was deployed and serving the KDS page.
+- **Device 4 compose status naming.** In `device-evidence-Device4-LAPTOP-4FI9PUE0.txt` the `docker compose ps` section shows only the table header because the running container is named `device4-kds-web-1`, not `device4-kds-build4-web-1`. The next `docker ps` table in the same file shows `device4-kds-web-1 Up 46 minutes healthy` on port 3000, and the Local UI check returns HTTP 200. The group decided no recapture is needed.
 - **No credentials.** No password, API key, or access token appears in any evidence file. The Device 1 log contains an ERPNext web address inside an ERPNext error message about a missing Valuation Rate, which is site information, not a credential.
-- **Device 6 pending.** Device 6, Jykhel, was not present. To complete the evidence later, run `CAPTURE-EVIDENCE-Device6.ps1` on the Device 6 machine, save the result as `logs/device-evidence-Device6-DESKTOP-MI4AU3C.txt`, rerun `collect-recapture-evidence.ps1` with Device 6 online so `portal` reads true and HTTP 3000 reads 200, take Device 6 screenshots, and update this README and `PROOF-OF-DEPLOYMENT.md`.
+- **Device 6 capture caveat.** Device 6, Jykhel, provided a log at 2026-12-22 17:23 PHT and four screenshots. The log records hostname DESKTOP-MI4AU3C, Windows systeminfo, and Tailscale 100.70.163.86, but the capture script was run from a folder without `docker-compose.yml` and Docker Desktop was not running. Its container, UI, and API health sections are empty or HTTP 000. The screenshots show the Employee Portal working at localhost:3000 on Device 6. `combined-connectivity-log.txt` was captured earlier at 00:43 PHT when Device 6 was offline, so it still records `portal: false` and HTTP 000. The 2026-12-19 live demonstration had all six devices working with no bugs observed.
 - **Earlier live demonstration.** The complete six-device demonstration took place on 2026-12-19. All features worked in that demonstration and no bugs were observed, per group leader confirmation. That event establishes the full six-device operation. This folder is supporting deployment evidence captured later for the submission.

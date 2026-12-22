@@ -3,11 +3,11 @@
 **System:** Freddy Fazbear's Pizzeria Restaurant Management System
 **Group:** BSECE 1-1, Group 6, Presenter #1
 **Document date:** 2026-12-22
-**Status:** Optional extended checklist. Actual captured evidence for Devices 1 to 5 is stored in `..\..\07-Proof-of-Deployment\evidence\`. Device 6 evidence is pending.
+**Status:** Optional extended checklist. Actual captured evidence for all six devices is stored in `..\..\07-Proof-of-Deployment\evidence\`. Device 6 log is partial; see that README.
 
 ## 1. Status after the 2026-12-21 recapture
 
-The simplified recapture produced real artifacts for Devices 1 to 5. They are stored in the Classroom submission evidence folder: `..\..\07-Proof-of-Deployment\evidence\README.md`. Device 6 evidence is pending because Jykhel was absent. This extras index remains the expanded checklist for optional screenshots and the remaining Device 6 items.
+The simplified recapture produced real artifacts for Devices 1 to 5, and Device 6 was captured separately on 2026-12-22. They are stored in the Classroom submission evidence folder: `..\..\07-Proof-of-Deployment\evidence\README.md`. The Device 6 log is partial because Docker was not running during that script run, but its screenshots show the portal working. This extras index remains the expanded checklist for optional screenshots.
 
 ## 1.1 Captured project photos
 
@@ -102,4 +102,4 @@ Source list: `07-Proof-of-Deployment/PROOF-OF-DEPLOYMENT.md` section 4.
 2. Blur or omit API keys, secrets, tokens, and `.env` contents.
 3. Name files with the ID and short slug, for example `S08-kiosk-order-confirmation.png`.
 4. Add one line per file in this index under the matching table with status CAPTURED and the claim it supports.
-5. The simplified recapture for Devices 1 to 5 is already stored in `..\..\07-Proof-of-Deployment\evidence\` with `Device#-description.png` names. Use that folder and its README for the actual captured evidence. This extras checklist remains optional. Device 6 items are still pending.
+5. Actual captured evidence for all six devices is stored in `..\..\07-Proof-of-Deployment\evidence\` with `Device#-description.png` names. Use that folder and its README for the actual captured evidence. This extras checklist remains optional.

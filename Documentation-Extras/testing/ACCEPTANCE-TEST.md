@@ -4,7 +4,7 @@
 **Group:** BSECE 1-1, Group 6, Presenter #1
 **Demonstration date:** 2026-12-19
 **Document date:** 2026-12-20
-**Evidence status:** Live demonstration completed with no bugs observed. Recapture evidence for Devices 1 to 5 is stored in `..\..\07-Proof-of-Deployment\evidence\`. Device 6 evidence is pending. Evidence references use the PD checklist in `..\..\07-Proof-of-Deployment\PROOF-OF-DEPLOYMENT.md` and screenshots S01 to S20 in the System Manual.
+**Evidence status:** Live demonstration completed with no bugs observed. Evidence for all six devices is stored in `..\..\07-Proof-of-Deployment\evidence\`. The Device 6 log is partial (Docker was not running), while its screenshots show the portal. Evidence references use the PD checklist in `..\..\07-Proof-of-Deployment\PROOF-OF-DEPLOYMENT.md` and screenshots S01 to S20 in the System Manual.
 
 ## 1. Order of the live workflow
 
@@ -23,7 +23,7 @@ Payment comes before kitchen processing by design. A kiosk order is sent to the 
 
 ## 2. Acceptance checklist
 
-Note: evidence reference codes such as PD-01 and S01 are planning IDs from the original capture plan, not final filenames. Actual captured files for Devices 1 to 5 are listed in `..\..\07-Proof-of-Deployment\evidence\README.md`. Device 6 references remain pending.
+Note: evidence reference codes such as PD-01 and S01 are planning IDs from the original capture plan, not final filenames. Actual captured files for all six devices are listed in `..\..\07-Proof-of-Deployment\evidence\README.md`.
 
 | ID | Test scenario | Steps | Expected result | Actual result | Evidence reference | Status |
 |---|---|---|---|---|---|---|
@@ -81,4 +81,4 @@ Note: evidence reference codes such as PD-01 and S01 are planning IDs from the o
 
 ## 5. Acceptance decision
 
-The live demonstration met the classroom requirements for a working system, end-to-end process, separate client machine, Tailscale proof of separate machines by live inspection, and microservices with gateway and logs. The submission package is complete for documentation. Devices 1 to 5 evidence was captured in the 2026-12-21 recapture session and is stored in `07-Proof-of-Deployment/evidence/`. The outstanding evidence work is Device 6, because Jykhel was absent.
+The live demonstration met the classroom requirements for a working system, end-to-end process, separate client machine, Tailscale proof of separate machines by live inspection, and microservices with gateway and logs. The submission package is complete for documentation. Devices 1 to 5 evidence was captured in the 2026-12-21 recapture session, and Device 6 log and screenshots were added on 2026-12-22. All are stored in `07-Proof-of-Deployment/evidence/`. The Device 6 log has empty container and health sections because Docker was not running, but its screenshots show the Employee Portal at localhost:3000. No evidence work remains.

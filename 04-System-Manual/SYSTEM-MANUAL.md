@@ -22,7 +22,7 @@ Start order for a full service:
 
 If a page shows `Can't reach the server. Retrying`, the API is unreachable. Check Tailscale on Device 2, then Kong on Device 2, then the Device 1 API.
 
-Interface screenshots were captured for Devices 1 to 5 during the 2026-12-21 recapture session and are stored in `..\07-Proof-of-Deployment\evidence\screenshots\` using `Device#-description.png` names. Device 6 screenshots are pending. The manual stays text-only, and section 7 keeps the extended checklist for optional extra captures.
+Interface screenshots were captured for all six devices: Devices 1 to 5 in the 2026-12-21 recapture session and Device 6 on 2026-12-22. They are stored in `..\07-Proof-of-Deployment\evidence\screenshots\` using `Device#-description.png` names. The manual stays text-only, and section 7 keeps the extended checklist for optional extra captures.
 
 ## 1. Administrator on Device 1
 
@@ -309,7 +309,7 @@ Tickets are sorted by rush priority and then by oldest time.
 
 ## 7. Extended screenshot checklist (optional)
 
-The captured screenshots for Devices 1 to 5 are in `..\07-Proof-of-Deployment\evidence\screenshots\`. The S IDs below are planning IDs from the original capture plan and are not the final filenames. Device 6 items remain pending.
+The captured screenshots for all six devices are in `..\07-Proof-of-Deployment\evidence\screenshots\`. The S IDs below are planning IDs from the original capture plan and are not the final filenames.
 
 | ID | Planned capture |
 |---|---|

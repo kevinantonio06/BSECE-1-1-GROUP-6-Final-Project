@@ -9,7 +9,7 @@
 
 | Status | Meaning |
 |---|---|
-| PASS | Worked during the live demonstration. Actual result per group leader confirmation: no bug observed. Recapture evidence for Devices 1 to 5 is stored in `..\..\07-Proof-of-Deployment\evidence\`; Device 6 evidence is pending |
+| PASS | Worked during the live demonstration. Actual result per group leader confirmation: no bug observed. Evidence for all six devices is stored in `..\..\07-Proof-of-Deployment\evidence\`; the Device 6 log is partial, with screenshots showing the portal |
 | NOT TESTED | Not exercised during the live demonstration. Expected result is derived from source code review only |
 
 The group leader confirmed on 2026-12-20 that no feature was left untested and no bugs were seen in the presentation. Negative validation paths that were not part of the demonstration are marked NOT TESTED instead of assumed.
